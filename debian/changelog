@@ -1,3 +1,12 @@
+deepin-album (6.0.71) unstable; urgency=medium
+
+  * fix(info-dialog): correct title bar height and remove collapsed space
+  * feat: add EXIF metadata reading for image details
+  * feat: support hiding "Set as wallpaper" via DConfig
+  * fix: add missing QElapsedTimer include for Qt 6.12
+
+ -- Wang Yu <wangyu@uniontech.com>  Tue, 01 Dec 2026 19:45:58 +0800
+
 deepin-album (6.0.70) unstable; urgency=medium
 
   * docs(album): add Portuguese help manual
