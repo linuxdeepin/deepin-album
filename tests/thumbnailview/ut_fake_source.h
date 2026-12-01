@@ -91,6 +91,21 @@ public:
 
     void appendItem(const Item &item) { insertItem(m_items.size(), item); }
 
+    void removeItem(int row)
+    {
+        if (row < 0 || row >= m_items.size())
+            return;
+        beginRemoveRows(QModelIndex(), row, row);
+        m_items.removeAt(row);
+        endRemoveRows();
+    }
+
+    void emitLayoutChange()
+    {
+        emit layoutAboutToBeChanged();
+        emit layoutChanged();
+    }
+
     const Item &itemAt(int row) const { return m_items.at(row); }
 
 private:

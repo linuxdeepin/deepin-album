@@ -28,6 +28,7 @@ add_executable(test_thumbnailview
     ${STUB_SHADOW}
     test_ThumbnailModel.cpp
     test_Positioner.cpp
+    test_PositionerExtended.cpp
     test_QImageItem.cpp
     test_EventGenerator.cpp
     test_ItemViewAdapter.cpp
