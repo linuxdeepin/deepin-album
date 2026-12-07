@@ -27,6 +27,7 @@ add_executable(test_thumbnailview
     ${ALBUM_SRCS}
     ${STUB_SHADOW}
     test_ThumbnailModel.cpp
+    test_ThumbnailModelExtended.cpp
     test_Positioner.cpp
     test_PositionerExtended.cpp
     test_QImageItem.cpp
