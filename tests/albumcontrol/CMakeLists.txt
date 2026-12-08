@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.13)
 # ---- 确保依赖包在测试作用域可见 ----
 find_package(GTest REQUIRED)
 find_package(Qt${QT_VERSION_MAJOR} CONFIG REQUIRED COMPONENTS
-    Core Gui DBus Concurrent Sql Svg PrintSupport
+    Core Gui DBus Concurrent Sql Svg PrintSupport Test
 )
 find_package(Dtk${DTK_VERSION_MAJOR} REQUIRED COMPONENTS Widget Gui Declarative)
 find_package(PkgConfig REQUIRED)
@@ -28,6 +28,7 @@ add_executable(test_albumcontrol
     ${STUB_SHADOW}
     test_albumcontrol.cpp
     test_albumcontrol_extra.cpp
+    test_albumcontrol_extended.cpp
 )
 
 target_include_directories(test_albumcontrol PRIVATE
@@ -40,7 +41,6 @@ target_include_directories(test_albumcontrol PRIVATE
 
 target_link_libraries(test_albumcontrol PRIVATE
     GTest::gtest
-    GTest::gtest_main
     Qt${QT_VERSION_MAJOR}::Core
     Qt${QT_VERSION_MAJOR}::Gui
     Qt${QT_VERSION_MAJOR}::DBus
@@ -48,6 +48,7 @@ target_link_libraries(test_albumcontrol PRIVATE
     Qt${QT_VERSION_MAJOR}::Sql
     Qt${QT_VERSION_MAJOR}::Svg
     Qt${QT_VERSION_MAJOR}::PrintSupport
+    Qt${QT_VERSION_MAJOR}::Test
     Dtk${DTK_VERSION_MAJOR}::Widget
     Dtk${DTK_VERSION_MAJOR}::Gui
     Dtk${DTK_VERSION_MAJOR}::Declarative
@@ -65,5 +66,6 @@ target_link_libraries(test_albumcontrol PRIVATE
 # ---- GTest 发现 ----
 include(GoogleTest)
 gtest_discover_tests(test_albumcontrol
+    DISCOVERY_MODE PRE_TEST
     PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
 )
