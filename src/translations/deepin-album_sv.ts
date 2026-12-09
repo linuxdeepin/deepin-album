@@ -9,7 +9,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="306"/>
         <source>Disk is busy, cannot eject now</source>
-        <translation>Disken är upptagen och kan inte matas ut just nu.</translation>
+        <translation>Disken är upptagen och kan inte matas ut just nu</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="307"/>
@@ -469,7 +469,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="56"/>
         <source>Are you sure you want to permanently delete this file?</source>
-        <translation>Vill du ta bort filen permanent?</translation>
+        <translation>Är du säker på att du vill ta bort filen permanent?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="57"/>
@@ -479,7 +479,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="59"/>
         <source>Are you sure you want to permanently delete %1 files?</source>
-        <translation>Vill du ta bort %1 filer permanent?</translation>
+        <translation>Är du säker på att du vill ta bort %1 filer permanent?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="60"/>
@@ -567,7 +567,7 @@
     <message>
         <location filename="../qml/Control/DeviceLoadDialog.qml" line="61"/>
         <source>Loading...</source>
-        <translation>Laddar...</translation>
+        <translation>Laddar…</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeviceLoadDialog.qml" line="70"/>
@@ -798,7 +798,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="962"/>
         <source>Live Text</source>
-        <translation>Live Text</translation>
+        <translation>Textigenkänning</translation>
     </message>
 </context>
 <context>
