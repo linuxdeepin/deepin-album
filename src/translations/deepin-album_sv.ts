@@ -1391,7 +1391,7 @@
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="144"/>
         <source>The files will be permanently deleted after the days shown on them</source>
-        <translation>Filerna tas bort permanent efter det antal dagar som visas för dem.</translation>
+        <translation>Filerna tas bort permanent efter det antal dagar som visas för dem</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="159"/>
@@ -2045,7 +2045,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="88"/>
         <source>Date captured</source>
-        <translation>Datum då bilden togs</translation>
+        <translation>Inspelningsdatum</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="95"/>
@@ -2247,7 +2247,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="193"/>
         <source>%1 is released under %2.</source>
-        <translation>%1 ges ut under %2. {1 ?}</translation>
+        <translation>%1 distribueras under %2. {1 ?}</translation>
     </message>
 </context>
 <context>
