@@ -989,7 +989,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="132"/>
         <source>Date captured</source>
-        <translation>Datum då bilden togs</translation>
+        <translation>Fotograferingsdatum</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="139"/>
@@ -1077,7 +1077,7 @@
     <message>
         <location filename="../qml/MainAlbumView.qml" line="245"/>
         <source>Importing...</source>
-        <translation>Importerar...</translation>
+        <translation>Importerar…</translation>
     </message>
     <message>
         <location filename="../qml/MainAlbumView.qml" line="246"/>
@@ -1110,7 +1110,7 @@
     <message>
         <location filename="../qml/MainAlbumView.qml" line="283"/>
         <source>Deleting...</source>
-        <translation>Tar bort...</translation>
+        <translation>Tar bort…</translation>
     </message>
 </context>
 <context>
@@ -1243,7 +1243,7 @@
         <location filename="../src/albumControl.cpp" line="635"/>
         <location filename="../src/albumControl.cpp" line="684"/>
         <source>%1/%2/%3 %4:%5</source>
-        <translation>&apos;%1/%2/%3 %4:%5&apos;</translation>
+        <translation>%1/%2/%3 %4:%5</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="666"/>
@@ -1391,7 +1391,7 @@
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="144"/>
         <source>The files will be permanently deleted after the days shown on them</source>
-        <translation>Filerna tas bort permanent när antalet dagar som visas på dem har gått</translation>
+        <translation>Filerna tas bort permanent efter det antal dagar som visas för dem.</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="159"/>
@@ -1455,27 +1455,27 @@
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="51"/>
         <source>1 photo found</source>
-        <translation>1 bild hittad</translation>
+        <translation>1 bild hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="53"/>
         <source>%1 photos found</source>
-        <translation>%1 bilder hittade</translation>
+        <translation>%1 bilder hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="57"/>
         <source>1 video found</source>
-        <translation>1 video hittad</translation>
+        <translation>1 video hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="59"/>
         <source>%1 videos found</source>
-        <translation>%1 videor hittade</translation>
+        <translation>%1 videor hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="64"/>
         <source>%1 items found</source>
-        <translation>%1 objekt hittade</translation>
+        <translation>%1 objekt hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="99"/>
