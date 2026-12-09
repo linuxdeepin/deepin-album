@@ -4,12 +4,12 @@
     <message>
         <location filename="../src/albumControl.cpp" line="278"/>
         <source>All photos and videos</source>
-        <translation>Alla bilder och videor</translation>
+        <translation>Alla foton och videor</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="306"/>
         <source>Disk is busy, cannot eject now</source>
-        <translation>Disken är upptagen, kan inte avlägsnas nu</translation>
+        <translation>Disken är upptagen och kan inte matas ut just nu</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="307"/>
@@ -24,7 +24,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="931"/>
         <source>Exit fullscreen/slideshow</source>
-        <translation>Avsluta fullskärm/slideshow</translation>
+        <translation>Avsluta helskärmsläge eller bildspel</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="937"/>
@@ -34,7 +34,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="940"/>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtaster</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="943"/>
@@ -44,7 +44,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="946"/>
         <source>Slide show</source>
-        <translation>Slideshow</translation>
+        <translation>Bildspel</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="949"/>
@@ -54,17 +54,17 @@
     <message>
         <location filename="../src/albumControl.cpp" line="952"/>
         <source>Export photos</source>
-        <translation>Exportera bilder</translation>
+        <translation>Exportera foton</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="955"/>
         <source>Import photos/videos</source>
-        <translation>Importera bilder/vidoeor</translation>
+        <translation>Importera foton/videor</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="958"/>
         <source>Select all</source>
-        <translation>Välj alla</translation>
+        <translation>Markera alla</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="961"/>
@@ -74,27 +74,27 @@
     <message>
         <location filename="../src/albumControl.cpp" line="964"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="967"/>
         <source>Photo/Video info</source>
-        <translation>Bild/Videoinformation</translation>
+        <translation>Info om foto/video</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="970"/>
         <source>Set as wallpaper</source>
-        <translation>Ställ in som bakgrundsbild</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="973"/>
         <source>Rotate clockwise</source>
-        <translation>Vänd medurs</translation>
+        <translation>Rotera medurs</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="976"/>
         <source>Rotate counterclockwise</source>
-        <translation>Vänd moturs</translation>
+        <translation>Rotera moturs</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="982"/>
@@ -124,7 +124,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="997"/>
         <source>Unfavorite</source>
-        <translation>Ta bort favorit</translation>
+        <translation>Ta bort från favoriter</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1000"/>
@@ -144,17 +144,17 @@
     <message>
         <location filename="../src/albumControl.cpp" line="1009"/>
         <source>Page down</source>
-        <translation>Sida ner</translation>
+        <translation>Sida ned</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1051"/>
         <source>Photos</source>
-        <translation>Bilder</translation>
+        <translation>Foton</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1054"/>
         <source>Albums</source>
-        <translation>Albumar</translation>
+        <translation>Album</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1057"/>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="1631"/>
         <source>Screen Capture</source>
-        <translation>Skärmläggning</translation>
+        <translation>Skärmbilder</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1633"/>
@@ -184,13 +184,13 @@
     <message>
         <location filename="../src/albumControl.cpp" line="1728"/>
         <source>Unnamed</source>
-        <translation>Omdömd</translation>
+        <translation>Namnlös</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="2173"/>
         <location filename="../src/albumControl.cpp" line="2177"/>
         <source>%1Year%2Month%3Day</source>
-        <translation>&apos;%1År%2Månad%3Dag&apos;</translation>
+        <translation>%1 år %2 månad %3 dag</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="2227"/>
@@ -223,7 +223,7 @@
     <message>
         <location filename="../qml/AlbumTitle.qml" line="133"/>
         <source>Album is a stylish management tool for viewing and organizing photos and videos.</source>
-        <translation>Album är ett stilfullt hanteringstöj för att visa och organisera bilder och videor.</translation>
+        <translation>Album är ett stilrent verktyg för att visa och organisera foton och videor.</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="177"/>
@@ -238,18 +238,18 @@
     <message>
         <location filename="../qml/AlbumTitle.qml" line="222"/>
         <source>Original ratio</source>
-        <translation>Originalförhållande</translation>
+        <translation>Ursprungligt bildförhållande</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="222"/>
         <source>Square thumbnails</source>
-        <translation>Kvadratiska miniatyrer</translation>
+        <translation>Kvadratiska miniatyrbilder</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="262"/>
         <location filename="../qml/AlbumTitle.qml" line="340"/>
         <source>Y</source>
-        <translation>&apos;Y&apos;</translation>
+        <translation>Å</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="274"/>
@@ -277,7 +277,7 @@
     <message>
         <location filename="../qml/AlbumTitle.qml" line="483"/>
         <source>Import Photos and Videos</source>
-        <translation>Importera Bilder och Videor</translation>
+        <translation>Importera foton och videor</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="514"/>
@@ -287,7 +287,7 @@
     <message>
         <location filename="../qml/AlbumTitle.qml" line="514"/>
         <source>Unfavorite</source>
-        <translation>Avfavorit</translation>
+        <translation>Ta bort från favoriter</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="546"/>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../qml/AlbumTitle.qml" line="566"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
 </context>
 <context>
@@ -305,12 +305,12 @@
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/AllCollection.qml" line="73"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/AllCollection.qml" line="75"/>
         <source>%1 photos</source>
-        <translation>&apos;%1 bilder&apos;</translation>
+        <translation>%1 foton</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/AllCollection.qml" line="83"/>
@@ -333,17 +333,17 @@
     <message>
         <location filename="../qml/ThumbnailImageView/CustomAlbum/CustomAlbum.qml" line="87"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CustomAlbum/CustomAlbum.qml" line="89"/>
         <source>%1 photos</source>
-        <translation>%1 bilder</translation>
+        <translation>%1 foton</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CustomAlbum/CustomAlbum.qml" line="97"/>
         <source>1 video</source>
-        <translation>1 videoklipp</translation>
+        <translation>1 video</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CustomAlbum/CustomAlbum.qml" line="99"/>
@@ -368,7 +368,7 @@
         <location filename="../src/dbmanager/dbmanager.cpp" line="497"/>
         <location filename="../src/dbmanager/dbmanager.cpp" line="522"/>
         <source>Screen Capture</source>
-        <translation>Skärmläggning</translation>
+        <translation>Skärmbilder</translation>
     </message>
     <message>
         <location filename="../src/dbmanager/dbmanager.cpp" line="481"/>
@@ -398,22 +398,22 @@
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/DayCollection.qml" line="116"/>
         <source>Successfully added to “%1”</source>
-        <translation>Lades till i ”%1”</translation>
+        <translation>Har lagts till i ”%1”</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/DayCollection.qml" line="181"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/DayCollection.qml" line="183"/>
         <source>%1 photos</source>
-        <translation>%1 bilder</translation>
+        <translation>%1 foton</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/DayCollection.qml" line="191"/>
         <source>1 video</source>
-        <translation>1 videoklipp</translation>
+        <translation>1 video</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/DayCollection.qml" line="193"/>
@@ -449,12 +449,12 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="48"/>
         <source>Are you sure you want to delete this file locally?</source>
-        <translation>Är du säker på att du vill ta bort den här filen lokalt?</translation>
+        <translation>Är du säker på att du vill ta bort filen lokalt?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="49"/>
         <source>You can restore it in the trash</source>
-        <translation>Du kan återställa det i papperskorgen</translation>
+        <translation>Du kan återställa filen från papperskorgen</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="51"/>
@@ -464,27 +464,27 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="52"/>
         <source>You can restore them in the trash</source>
-        <translation>Du kan återställa dem i papperskorgen</translation>
+        <translation>Du kan återställa filerna från papperskorgen</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="56"/>
         <source>Are you sure you want to permanently delete this file?</source>
-        <translation>Är du säker på att du vill permanent ta bort den här filen?</translation>
+        <translation>Är du säker på att du vill ta bort filen permanent?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="57"/>
         <source>You cannot restore it any longer</source>
-        <translation>Du kan inte återställa det längre</translation>
+        <translation>Det går inte längre att återställa filen</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="59"/>
         <source>Are you sure you want to permanently delete %1 files?</source>
-        <translation>Är du säker på att du vill permanent ta bort %1 filer?</translation>
+        <translation>Är du säker på att du vill ta bort %1 filer permanent?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="60"/>
         <source>You cannot restore them any longer</source>
-        <translation>Du kan inte återställa dem längre</translation>
+        <translation>Det går inte längre att återställa filerna</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="111"/>
@@ -494,7 +494,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="128"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
 </context>
 <context>
@@ -502,22 +502,22 @@
     <message>
         <location filename="../qml/ThumbnailImageView/DeviceAlbum/DeviceAlbum.qml" line="66"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/DeviceAlbum/DeviceAlbum.qml" line="68"/>
         <source>%1 photos</source>
-        <translation>%1 bilder</translation>
+        <translation>%1 foton</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/DeviceAlbum/DeviceAlbum.qml" line="75"/>
         <source>1 video</source>
-        <translation>1 videofil</translation>
+        <translation>1 video</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/DeviceAlbum/DeviceAlbum.qml" line="77"/>
         <source>%1 videos</source>
-        <translation>%1 videofiler</translation>
+        <translation>%1 videor</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/DeviceAlbum/DeviceAlbum.qml" line="179"/>
@@ -554,7 +554,7 @@
     <message>
         <location filename="../qml/ThumbnailImageView/DeviceAlbum/DeviceAlbum.qml" line="225"/>
         <source>Import successful</source>
-        <translation>Import lyckades</translation>
+        <translation>Importen lyckades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/DeviceAlbum/DeviceAlbum.qml" line="276"/>
@@ -567,7 +567,7 @@
     <message>
         <location filename="../qml/Control/DeviceLoadDialog.qml" line="61"/>
         <source>Loading...</source>
-        <translation>Laddar...</translation>
+        <translation>Laddar…</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeviceLoadDialog.qml" line="70"/>
@@ -633,7 +633,7 @@
     <message>
         <location filename="../qml/Control/ExportDialog.qml" line="125"/>
         <source>Videos</source>
-        <translation>Videofiler</translation>
+        <translation>Videor</translation>
     </message>
     <message>
         <location filename="../qml/Control/ExportDialog.qml" line="126"/>
@@ -669,12 +669,12 @@
     <message>
         <location filename="../qml/Control/ExportDialog.qml" line="280"/>
         <source>Export successful</source>
-        <translation>Export lyckades</translation>
+        <translation>Exporten lyckades</translation>
     </message>
     <message>
         <location filename="../qml/Control/ExportDialog.qml" line="282"/>
         <source>Export failed</source>
-        <translation>Export misslyckades</translation>
+        <translation>Exporten misslyckades</translation>
     </message>
 </context>
 <context>
@@ -687,7 +687,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="842"/>
         <source>Exit fullscreen</source>
-        <translation>Avsluta fullskärm</translation>
+        <translation>Avsluta helskärmsläge</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="846"/>
@@ -697,7 +697,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="850"/>
         <source>Slide show</source>
-        <translation>Slideshow</translation>
+        <translation>Bildspel</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="854"/>
@@ -713,7 +713,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="862"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="866"/>
@@ -728,7 +728,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="874"/>
         <source>Set as wallpaper</source>
-        <translation>Ställ in som bakgrund</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="878"/>
@@ -783,7 +783,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="938"/>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtangenterna</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="946"/>
@@ -793,12 +793,12 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="954"/>
         <source>Select all</source>
-        <translation>Välj allt</translation>
+        <translation>Markera alla</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="962"/>
         <source>Live Text</source>
-        <translation>Live Text</translation>
+        <translation>Textigenkänning</translation>
     </message>
 </context>
 <context>
@@ -811,12 +811,12 @@
     <message>
         <location filename="../qml/Control/FilterComboBox.qml" line="21"/>
         <source>Photos</source>
-        <translation>Fotografier</translation>
+        <translation>Foton</translation>
     </message>
     <message>
         <location filename="../qml/Control/FilterComboBox.qml" line="22"/>
         <source>Videos</source>
-        <translation>Video</translation>
+        <translation>Videor</translation>
     </message>
 </context>
 <context>
@@ -844,7 +844,7 @@
     <message>
         <location filename="../src/globalstatus.cpp" line="871"/>
         <source>%1 item selected (1 photo, 1 video)</source>
-        <translation>&apos;%1 objekt valt (1 bild, 1 video)</translation>
+        <translation>%1 objekt markerat (1 foto, 1 video)</translation>
     </message>
     <message>
         <location filename="../src/globalstatus.cpp" line="873"/>
@@ -867,13 +867,13 @@
     <message>
         <location filename="../qml/GlobalVar.qml" line="30"/>
         <source>The photo/video already exists</source>
-        <translation>Bilden/video finns redan</translation>
+        <translation>Fotot/videon finns redan</translation>
     </message>
     <message>
         <location filename="../qml/GlobalVar.qml" line="38"/>
         <location filename="../qml/GlobalVar.qml" line="46"/>
         <source>The file format is not supported</source>
-        <translation>التنسيق الذي تم تحديده غير مدعوم</translation>
+        <translation>Det här filformatet stöds inte</translation>
     </message>
 </context>
 <context>
@@ -881,17 +881,17 @@
     <message>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/HaveImportedView.qml" line="98"/>
         <source>Successfully added to “%1”</source>
-        <translation>Lades till i ”%1”</translation>
+        <translation>Har lagts till i ”%1”</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/HaveImportedView.qml" line="153"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/HaveImportedView.qml" line="155"/>
         <source>%1 photos</source>
-        <translation>&apos;%1 bilder&apos;</translation>
+        <translation>%1 foton</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/HaveImportedView.qml" line="163"/>
@@ -901,7 +901,7 @@
     <message>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/HaveImportedView.qml" line="165"/>
         <source>%1 videos</source>
-        <translation>&apos;%1 videos&apos;</translation>
+        <translation>%1 videor</translation>
     </message>
 </context>
 <context>
@@ -915,12 +915,12 @@
     <message>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="341"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="343"/>
         <source>1 video</source>
-        <translation>1 videoklipp</translation>
+        <translation>1 video</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="345"/>
@@ -944,7 +944,7 @@
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="150"/>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="423"/>
         <source>Imported on</source>
-        <translation>Importeras på</translation>
+        <translation>Importerad den</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="150"/>
@@ -956,7 +956,7 @@
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="150"/>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="423"/>
         <source>%1 items</source>
-        <translation>&apos;%1 objekt&apos;</translation>
+        <translation>%1 objekt</translation>
     </message>
 </context>
 <context>
@@ -989,7 +989,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="132"/>
         <source>Date captured</source>
-        <translation>Datum för inspelning</translation>
+        <translation>Fotograferingsdatum</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="139"/>
@@ -1077,40 +1077,40 @@
     <message>
         <location filename="../qml/MainAlbumView.qml" line="245"/>
         <source>Importing...</source>
-        <translation>Importerar...</translation>
+        <translation>Importerar…</translation>
     </message>
     <message>
         <location filename="../qml/MainAlbumView.qml" line="246"/>
         <location filename="../qml/MainAlbumView.qml" line="252"/>
         <source>Imported:</source>
-        <translation>&apos;Importeras:&apos;</translation>
+        <translation>Importerade:</translation>
     </message>
     <message>
         <location filename="../qml/MainAlbumView.qml" line="253"/>
         <location filename="../qml/MainAlbumView.qml" line="290"/>
         <source>%1/%2</source>
-        <translation>&apos;%1/%2&apos;</translation>
+        <translation>%1/%2</translation>
     </message>
     <message>
         <location filename="../qml/MainAlbumView.qml" line="263"/>
         <source>Import successful</source>
-        <translation>Import lyckades</translation>
+        <translation>Importen lyckades</translation>
     </message>
     <message>
         <location filename="../qml/MainAlbumView.qml" line="270"/>
         <location filename="../qml/MainAlbumView.qml" line="276"/>
         <source>Import failed</source>
-        <translation>Import misslyckades</translation>
+        <translation>Importen misslyckades</translation>
     </message>
     <message>
         <location filename="../qml/MainAlbumView.qml" line="281"/>
         <source>Deleted:</source>
-        <translation>&apos;Raderad:&apos;</translation>
+        <translation>Borttagna:</translation>
     </message>
     <message>
         <location filename="../qml/MainAlbumView.qml" line="283"/>
         <source>Deleting...</source>
-        <translation>Raderar...</translation>
+        <translation>Tar bort…</translation>
     </message>
 </context>
 <context>
@@ -1118,7 +1118,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/MainStack.qml" line="125"/>
         <source>Select pictures</source>
-        <translation>Välj bilder</translation>
+        <translation>Välj foton</translation>
     </message>
 </context>
 <context>
@@ -1126,12 +1126,12 @@
     <message>
         <location filename="../qml/MenuItemStates.qml" line="120"/>
         <source>Export successful</source>
-        <translation>Export lyckades</translation>
+        <translation>Exporten lyckades</translation>
     </message>
     <message>
         <location filename="../qml/MenuItemStates.qml" line="122"/>
         <source>Export failed</source>
-        <translation>Export misslyckades</translation>
+        <translation>Exporten misslyckades</translation>
     </message>
 </context>
 <context>
@@ -1139,7 +1139,7 @@
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/MonthCollection.qml" line="154"/>
         <source>%1/%2</source>
-        <translation>&apos;%1/%2&apos;</translation>
+        <translation>%1/%2</translation>
     </message>
 </context>
 <context>
@@ -1147,7 +1147,7 @@
     <message>
         <location filename="../qml/Control/NewAlbumDialog.qml" line="25"/>
         <source>Unnamed</source>
-        <translation>Onamnat</translation>
+        <translation>Namnlös</translation>
     </message>
     <message>
         <location filename="../qml/Control/NewAlbumDialog.qml" line="56"/>
@@ -1157,7 +1157,7 @@
     <message>
         <location filename="../qml/Control/NewAlbumDialog.qml" line="72"/>
         <source>Name:</source>
-        <translation>&apos;Namn:&apos;</translation>
+        <translation>Namn:</translation>
     </message>
     <message>
         <location filename="../qml/Control/NewAlbumDialog.qml" line="103"/>
@@ -1183,12 +1183,12 @@
     <message>
         <location filename="../qml/ThumbnailImageView/NoPictureView.qml" line="60"/>
         <source>Import Photos and Videos</source>
-        <translation>Importera Bilder och Videor</translation>
+        <translation>Importera foton och videor</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/NoPictureView.qml" line="69"/>
         <source>No photos or videos found</source>
-        <translation>Inga bilder eller videos hittades</translation>
+        <translation>Inga foton eller videor hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/NoPictureView.qml" line="69"/>
@@ -1234,7 +1234,7 @@
         <location filename="../qml/PreviewImageViewer/PropertyActionItemDelegate.qml" line="67"/>
         <location filename="../qml/PreviewImageViewer/InformationDialog/PropertyActionItemDelegate.qml" line="95"/>
         <source>The file already exists, please use another name</source>
-        <translation>Filen finns redan, vänligen använd ett annat namn</translation>
+        <translation>Filen finns redan – välj ett annat namn</translation>
     </message>
 </context>
 <context>
@@ -1243,12 +1243,12 @@
         <location filename="../src/albumControl.cpp" line="635"/>
         <location filename="../src/albumControl.cpp" line="684"/>
         <source>%1/%2/%3 %4:%5</source>
-        <translation>&apos;%1/%2/%3 %4:%5&apos;</translation>
+        <translation>%1/%2/%3 %4:%5</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="666"/>
         <source>%1</source>
-        <translation>&apos;%1&apos;</translation>
+        <translation>%1</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="672"/>
@@ -1274,18 +1274,18 @@
         <location filename="../src/widgets/timelineview/timelineview.cpp" line="376"/>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="412"/>
         <source>Photos</source>
-        <translation>Fotografier</translation>
+        <translation>Foton</translation>
     </message>
     <message>
         <location filename="../src/widgets/timelineview/timelineview.cpp" line="383"/>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="419"/>
         <source>Videos</source>
-        <translation>Video</translation>
+        <translation>Videor</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1355"/>
         <source>Trash</source>
-        <translation>Papperskorgen</translation>
+        <translation>Papperskorg</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="65"/>
@@ -1296,7 +1296,7 @@
         <location filename="../main.cpp" line="68"/>
         <source>Main</source>
         <comment>Album is a fashion manager for viewing and organizing photos and videos.</comment>
-        <translation>Huvud</translation>
+        <translation>Huvudalbum</translation>
     </message>
     <message>
         <location filename="../src/unionimage/unionimage_global.h" line="269"/>
@@ -1306,7 +1306,7 @@
     <message>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="322"/>
         <source>Imported on</source>
-        <translation>Importeras på</translation>
+        <translation>Importerad den</translation>
     </message>
     <message>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="322"/>
@@ -1316,7 +1316,7 @@
     <message>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="325"/>
         <source>Imported on </source>
-        <translation>Importeras den </translation>
+        <translation>Importerad den </translation>
     </message>
     <message>
         <location filename="../src/widgets/timelineview/timelineview.cpp" line="236"/>
@@ -1328,7 +1328,7 @@
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="2121"/>
         <location filename="../src/widgets/importtimelineview/importtimelineview.cpp" line="440"/>
         <source>Select</source>
-        <translation>Välj</translation>
+        <translation>Markera</translation>
     </message>
     <message>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="1360"/>
@@ -1348,7 +1348,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ReName.qml" line="81"/>
         <source>The file already exists, please use another name</source>
-        <translation>Filnamnet finns redan, använd ett annat namn</translation>
+        <translation>Filen finns redan – välj ett annat namn</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ReName.qml" line="137"/>
@@ -1366,12 +1366,12 @@
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="52"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="54"/>
         <source>%1 photos</source>
-        <translation>%1 bilder</translation>
+        <translation>%1 foton</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="62"/>
@@ -1381,32 +1381,32 @@
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="64"/>
         <source>%1 videos</source>
-        <translation>%1 videos</translation>
+        <translation>%1 videor</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="123"/>
         <source>Trash</source>
-        <translation>Papperskorgen</translation>
+        <translation>Papperskorg</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="144"/>
         <source>The files will be permanently deleted after the days shown on them</source>
-        <translation>Filerna kommer att permanent raderas efter de dagar som visas på dem</translation>
+        <translation>Filerna tas bort permanent efter det antal dagar som visas för dem</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="159"/>
         <source>Delete All</source>
-        <translation>Radera Alla</translation>
+        <translation>Ta bort alla</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="199"/>
         <source>Delete Selected (%1)</source>
-        <translation>Radera Markera (%1)</translation>
+        <translation>Ta bort markerade (%1)</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="219"/>
         <source>Restore Selected (%1)</source>
-        <translation>Återställ Markera (%1)</translation>
+        <translation>Återställ markerade (%1)</translation>
     </message>
 </context>
 <context>
@@ -1414,7 +1414,7 @@
     <message>
         <location filename="../qml/Control/RemoveAlbumDialog.qml" line="42"/>
         <source>Are you sure you want to delete this album?</source>
-        <translation>Är du säker på att du vill radera detta album?</translation>
+        <translation>Är du säker på att du vill ta bort albumet?</translation>
     </message>
     <message>
         <location filename="../qml/Control/RemoveAlbumDialog.qml" line="55"/>
@@ -1424,7 +1424,7 @@
     <message>
         <location filename="../qml/Control/RemoveAlbumDialog.qml" line="72"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
 </context>
 <context>
@@ -1432,12 +1432,12 @@
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="66"/>
         <source>Cannot move &quot;%1&quot; to the trash. Do you want to permanently delete it?</source>
-        <translation>Kan inte flytta &quot;%1&quot; till papperskorgen. Vill du permanent radera den?</translation>
+        <translation>Det går inte att flytta ”%1” till papperskorgen. Vill du ta bort den permanent?</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="84"/>
         <source>This action cannot be undone</source>
-        <translation>Detta åtgärd kan inte återkallas</translation>
+        <translation>Den här åtgärden kan inte ångras</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="96"/>
@@ -1455,27 +1455,27 @@
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="51"/>
         <source>1 photo found</source>
-        <translation>1 bild hittad</translation>
+        <translation>1 bild hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="53"/>
         <source>%1 photos found</source>
-        <translation>%1 bilder hittade</translation>
+        <translation>%1 bilder hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="57"/>
         <source>1 video found</source>
-        <translation>1 video hittad</translation>
+        <translation>1 video hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="59"/>
         <source>%1 videos found</source>
-        <translation>%1 videor hittade</translation>
+        <translation>%1 videor hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="64"/>
         <source>%1 items found</source>
-        <translation>%1 objekt hittade</translation>
+        <translation>%1 objekt hittades</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="99"/>
@@ -1485,7 +1485,7 @@
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="112"/>
         <source>Slide Show</source>
-        <translation>Slideshow</translation>
+        <translation>Bildspel</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/SearchView.qml" line="189"/>
@@ -1499,7 +1499,7 @@
         <location filename="../qml/SideBar/Sidebar.qml" line="127"/>
         <location filename="../qml/SideBar/Sidebar.qml" line="151"/>
         <source>Album “%1” removed</source>
-        <translation>Album “%1” borttaget</translation>
+        <translation>Albumet ”%1” har tagits bort</translation>
     </message>
     <message>
         <location filename="../qml/SideBar/Sidebar.qml" line="205"/>
@@ -1544,7 +1544,7 @@
     <message>
         <location filename="../qml/SideBar/Sidebar.qml" line="340"/>
         <source>Screen Capture</source>
-        <translation>Skärmlappning</translation>
+        <translation>Skärmbilder</translation>
     </message>
     <message>
         <location filename="../qml/SideBar/Sidebar.qml" line="344"/>
@@ -1561,7 +1561,7 @@
         <location filename="../qml/SideBar/Sidebar.qml" line="480"/>
         <location filename="../qml/SideBar/Sidebar.qml" line="534"/>
         <source>Slide show</source>
-        <translation>Slideshow</translation>
+        <translation>Bildspel</translation>
     </message>
     <message>
         <location filename="../qml/SideBar/Sidebar.qml" line="466"/>
@@ -1574,7 +1574,7 @@
         <location filename="../qml/SideBar/Sidebar.qml" line="500"/>
         <location filename="../qml/SideBar/Sidebar.qml" line="576"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../qml/SideBar/Sidebar.qml" line="543"/>
@@ -1604,7 +1604,7 @@
         <location filename="../qml/PreviewImageViewer/SliderShow.qml" line="181"/>
         <location filename="../qml/PreviewImageViewer/SliderShow.qml" line="232"/>
         <source>Play</source>
-        <translation>Spela</translation>
+        <translation>Spela upp</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/SliderShow.qml" line="197"/>
@@ -1644,7 +1644,7 @@
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="948"/>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="965"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ThumbnailListView.qml" line="171"/>
@@ -1696,7 +1696,7 @@
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="839"/>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="970"/>
         <source>Unfavorite</source>
-        <translation>Avfavorit</translation>
+        <translation>Ta bort från favoriter</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ThumbnailListView.qml" line="591"/>
@@ -1758,7 +1758,7 @@
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="897"/>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="960"/>
         <source>Slide show</source>
-        <translation>Slideshow</translation>
+        <translation>Bildspel</translation>
     </message>
     <message>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="749"/>
@@ -1799,7 +1799,7 @@
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="906"/>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="973"/>
         <source>Rotate clockwise</source>
-        <translation>Vänd medurs</translation>
+        <translation>Rotera medurs</translation>
     </message>
     <message>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="780"/>
@@ -1828,7 +1828,7 @@
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="919"/>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="977"/>
         <source>Set as wallpaper</source>
-        <translation>Ställ in som bakgrundsbild</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="949"/>
@@ -1866,7 +1866,7 @@
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="841"/>
         <source>Slide show</source>
-        <translation>Slideshow</translation>
+        <translation>Bildspel</translation>
     </message>
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="867"/>
@@ -1881,7 +1881,7 @@
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="902"/>
         <source>Successfully added to “%1”</source>
-        <translation>Lades till i ”%1”</translation>
+        <translation>Har lagts till i ”%1”</translation>
     </message>
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="911"/>
@@ -1896,7 +1896,7 @@
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="939"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="949"/>
@@ -1911,12 +1911,12 @@
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="974"/>
         <source>Unfavorite</source>
-        <translation>Avfavorit</translation>
+        <translation>Ta bort från favoriter</translation>
     </message>
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="988"/>
         <source>Rotate clockwise</source>
-        <translation>Vänd medurs</translation>
+        <translation>Rotera medurs</translation>
     </message>
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="997"/>
@@ -1926,7 +1926,7 @@
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="1006"/>
         <source>Set as wallpaper</source>
-        <translation>Ställ in som bakgrundsbild</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="1025"/>
@@ -1954,12 +1954,12 @@
     <message>
         <location filename="../src/widgets/timelineview/timelineview.cpp" line="304"/>
         <source>1 photo</source>
-        <translation>1 bild</translation>
+        <translation>1 foto</translation>
     </message>
     <message>
         <location filename="../src/widgets/timelineview/timelineview.cpp" line="306"/>
         <source>1 video</source>
-        <translation>1 videoklipp</translation>
+        <translation>1 video</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/widgets/timelineview/timelineview.cpp" line="308"/>
@@ -2017,7 +2017,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ToolBarThumbnailListView.qml" line="290"/>
         <source>Unfavorite</source>
-        <translation>Avfavorit</translation>
+        <translation>Ta bort från favoriter</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ToolBarThumbnailListView.qml" line="431"/>
@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ToolBarThumbnailListView.qml" line="458"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
 </context>
 <context>
@@ -2045,7 +2045,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="88"/>
         <source>Date captured</source>
-        <translation>Datum för inspelning</translation>
+        <translation>Inspelningsdatum</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="95"/>
@@ -2055,7 +2055,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="100"/>
         <source>Duration</source>
-        <translation>Varaktid</translation>
+        <translation>Varaktighet</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="105"/>
@@ -2070,18 +2070,18 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="122"/>
         <source>Codec info</source>
-        <translation>Codec-information</translation>
+        <translation>Information om kodek</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="130"/>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="170"/>
         <source>Video CodecID</source>
-        <translation>Video CodecID</translation>
+        <translation>Videokodekens ID</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="136"/>
         <source>Video CodeRate</source>
-        <translation>Video CodeRate</translation>
+        <translation>Videons bithastighet</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="142"/>
@@ -2091,7 +2091,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="153"/>
         <source>Proportion</source>
-        <translation>Proportion</translation>
+        <translation>Bildförhållande</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="160"/>
@@ -2101,17 +2101,17 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="178"/>
         <source>Audio CodecID</source>
-        <translation>Ljud CodecID</translation>
+        <translation>Ljudkodekens ID</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="184"/>
         <source>Audio CodeRate</source>
-        <translation>Ljud CodeRate</translation>
+        <translation>Ljudets bithastighet</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="190"/>
         <source>Audio digit</source>
-        <translation>Ljud digit</translation>
+        <translation>Ljudets bitdjup</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="201"/>
@@ -2121,7 +2121,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="208"/>
         <source>Sampling</source>
-        <translation>Samplings</translation>
+        <translation>Samplingsfrekvens</translation>
     </message>
 </context>
 <context>
@@ -2134,7 +2134,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="40"/>
         <source>Exit fullscreen</source>
-        <translation>Avsluta fullskärm</translation>
+        <translation>Avsluta helskärmsläge</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="60"/>
@@ -2149,7 +2149,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="103"/>
         <source>Slide show</source>
-        <translation>Slideshow</translation>
+        <translation>Bildspel</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="128"/>
@@ -2169,7 +2169,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="189"/>
         <source>Delete</source>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="218"/>
@@ -2179,17 +2179,17 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="228"/>
         <source>Unfavorite</source>
-        <translation>Ta bort favorit</translation>
+        <translation>Ta bort från favoriter</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="245"/>
         <source>Rotate clockwise</source>
-        <translation>Vänd i klockryttning</translation>
+        <translation>Rotera medurs</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="267"/>
         <source>Rotate counterclockwise</source>
-        <translation>Vänd mot klockryttningen</translation>
+        <translation>Rotera moturs</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="297"/>
@@ -2204,7 +2204,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="309"/>
         <source>Set as wallpaper</source>
-        <translation>Sätt som bakgrundsbild</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="331"/>
@@ -2227,12 +2227,12 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="184"/>
         <source>Image Viewer is an image viewing tool with fashion interface and smooth performance.</source>
-        <translation>Bildvisaren är ett bildvisningsverktyg med modegränssnitt och smidig prestanda.</translation>
+        <translation>Bildvisaren är ett bildvisningsverktyg med ett elegant gränssnitt och smidig prestanda.</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="185"/>
         <source>Album is a stylish management tool for viewing and organizing photos and videos.</source>
-        <translation>Album är ett stilfullt hanteringsverktyg för att visa och organisera bilder och videor.</translation>
+        <translation>Album är ett stilrent verktyg för att visa och organisera foton och videor.</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="188"/>
@@ -2247,7 +2247,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="193"/>
         <source>%1 is released under %2.</source>
-        <translation>%1 ges ut under %2. {1 ?}</translation>
+        <translation>%1 distribueras under %2. {1 ?}</translation>
     </message>
 </context>
 <context>
@@ -2255,12 +2255,12 @@
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/YearCollection.qml" line="126"/>
         <source>%1</source>
-        <translation>&apos;%1&apos;</translation>
+        <translation>%1</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/YearCollection.qml" line="139"/>
         <source>%1 items</source>
-        <translation>&apos;%1 objekt&apos;</translation>
+        <translation>%1 objekt</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/CollecttionView/YearCollection.qml" line="139"/>
@@ -2273,7 +2273,7 @@
     <message>
         <location filename="../qml/main.qml" line="130"/>
         <source>All photos and videos</source>
-        <translation>Alla bilder och videor</translation>
+        <translation>Alla foton och videor</translation>
     </message>
 </context>
 </TS>
