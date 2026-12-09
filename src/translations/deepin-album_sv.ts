@@ -9,7 +9,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="306"/>
         <source>Disk is busy, cannot eject now</source>
-        <translation>Disken är upptagen och kan inte matas ut nu</translation>
+        <translation>Disken är upptagen och kan inte matas ut just nu.</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="307"/>
@@ -24,7 +24,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="931"/>
         <source>Exit fullscreen/slideshow</source>
-        <translation>Avsluta helskärmsläge/bildspel</translation>
+        <translation>Avsluta helskärmsläge eller bildspel</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="937"/>
@@ -144,7 +144,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="1009"/>
         <source>Page down</source>
-        <translation>Sida ner</translation>
+        <translation>Sida ned</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1051"/>
