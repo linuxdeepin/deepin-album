@@ -28,6 +28,7 @@ add_executable(test_thumbnaillistview
     ${STUB_SHADOW}
     test_ThumbnailListView.cpp
     test_ThumbnailListViewExtended.cpp
+    test_ThumbnailListViewEvents.cpp
 )
 
 target_include_directories(test_thumbnaillistview PRIVATE
