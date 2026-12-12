@@ -11,4 +11,6 @@ add_album_gtest(test_imagedata
     test_ProviderCache.cpp
     test_PathViewProxyModelExtended.cpp
     test_ImageInfoExtended.cpp
+    test_ImageInfoCache.cpp
+    test_PathViewProxyModelDeep.cpp
 )
