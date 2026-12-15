@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Sil</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Tam ekran</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Slayt gösterisi</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Dışa aktar</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Kopyala</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Favori</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Saat yönünde döndür</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Saat yönünün tersine döndür</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Duvar kağıdı yap</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Dosya yöneticisinde görüntüle</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Fotoğraf bilgisi</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Video bilgisi</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Kurtar</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Delete</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Fullscreen</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Slide show</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Export</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Copy</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Favorite</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Rotate clockwise</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Rotate counterclockwise</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Set as wallpaper</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Display in file manager</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Photo info</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Video info</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Restore</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

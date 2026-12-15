@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ms">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Padam</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Skrin penuh</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Persembahan slaid</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Eksport</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Salin</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Kegemaran</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Putar ikut jam</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Putar lawan jam</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Tetap sebagai kertas dinding</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Papar dalam pengurus fail</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Maklumat foto</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Pulih</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

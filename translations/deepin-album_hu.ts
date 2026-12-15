@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Törlés</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Teljes képernyő</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Diavetítés</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Exportálás</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Másolás</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Kedvenc</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Forgatás az óramutató járásával megegyezően</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Forgatás az óramutató járásával ellentétes irányba</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Beállítás háttérképként</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Megjelenítés a fájlkezelőben</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Kép tulajdonságai</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Videó tulajdonságai</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Helyreállítás</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

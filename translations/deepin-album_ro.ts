@@ -2,41 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro">
 <context>
-    <name></name>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Ecran complet</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Exportă</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Favorit</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Rotește în sensul acelor de ceasornic</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Rotește în sens opus acelor de ceasornic </translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Setează ca imagine de fundal</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Restabilire</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Informații poză</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

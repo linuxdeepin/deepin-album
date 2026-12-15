@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Supprimer</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Plein écran</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Diaporama</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Exporter</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Copier</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Favoris</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Rotation dans le sens horaire</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Définir comme fond d&apos;écran</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Afficher dans le gestionnaire de fichiers</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Informations sur la photo</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Restaurer</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Rotation dans le sens inverse</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

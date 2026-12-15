@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ne">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">हटाउनुहोस्</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">पूर्णस्क्रीन</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">स्लाइड शो</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">प्रतिलिपि / कपी </translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">मनपर्ने</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">घडीको दिशामा घुमाउनुहोस्</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">घडिको उल्टो दिशामा घुमाउनुहोस्</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">वालपेपरको रूपमा सेट गर्नुहोस्</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">फाइल म्यानेजरमा देखाउनु गर्नुहोस्</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">फोटो जानकारी</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">पुनर्स्थापना गर्नुहोस्</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">निर्यात</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

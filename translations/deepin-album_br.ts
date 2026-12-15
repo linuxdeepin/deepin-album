@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="br">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Dilemel</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Skramm-leun</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Diaporama</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Ezporzhiañ</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Eilañ</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Sined</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Treiñ er memes tu hag an horolaj</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Treiñ en tu enep eus an horolaj</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Termeniñ evel paper-moger</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Diskouez er merer restroù</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Titouroù ar skeudenn</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Adsevel</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

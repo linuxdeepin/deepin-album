@@ -2,45 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="id">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Hapus</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Tampilan slide</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Ekspor</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Duplikat</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Putar searah jarum jam</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Putar berlawanan jarum jam</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Tampilkan di manajer file</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Informasi Foto</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Kembalikan</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

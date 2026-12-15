@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sr">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Обриши</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Цео екран</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Покретни приказ</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Извези</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Копирај</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">У омиљено</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Ротирај удесно</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Ротирај улево</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Постави као позадину</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Прикажи у управнику података</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Подаци слике</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Подаци видеа</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Врати</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

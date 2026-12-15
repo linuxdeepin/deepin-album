@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sq">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Fshije</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Sa krejt ekrani</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Shfaqje si diapozitiva</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Eksporto</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Kopjoje</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Vëre si të parapëlqyer</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Rrotulloje në kahun orar</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Rrotulloje në kahun anti-orar</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Vëre si sfond</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Shfaqe te përgjegjës kartelash</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Të dhëna fotoje</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Hollësi videoje</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Riktheje</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

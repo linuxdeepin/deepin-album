@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="gl_ES">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Eliminar</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Pantalla completa</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Presentación das diapositivas</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Exportar</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Copiar</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Favorito</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Xira en sentido horario</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Xire en sentido antihorario</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Establecer como fondo de pantalla</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Amosar no xestor de ficheiros</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Información da foto</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Restaurar</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>
