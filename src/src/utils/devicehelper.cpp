@@ -36,8 +36,10 @@ DeviceHelper::DeviceHelper(QObject *parent)
 {
     qCDebug(albumLog) << "Initializing DeviceHelper";
     // DFM 设备管理接口，访问文件挂载信息
-    if (DSysInfo::majorVersion() == "25") {
-        qCDebug(albumLog) << "Using V25 file manager daemon interface";
+    const QString majorVersion = DSysInfo::majorVersion();
+    if (majorVersion == QStringLiteral("25")
+            || majorVersion == QStringLiteral("27")) {
+        qCDebug(albumLog) << "Using V25/V27 file manager daemon interface";
         m_dfmDeviceManager.reset(new QDBusInterface(QStringLiteral(V25_FILEMANAGER_DAEMON_SERVICE),
                                                     QStringLiteral(V25_FILEMANAGER_DAEMON_PATH),
                                                     QStringLiteral(V25_FILEMANAGER_DAEMON_INTERFACE)));
@@ -48,7 +50,7 @@ DeviceHelper::DeviceHelper(QObject *parent)
                                                     QStringLiteral(V23_FILEMANAGER_DAEMON_INTERFACE)));
     }
 
-    qCInfo(albumLog) << "DeviceHelper initialized - majorVersion:" << DSysInfo::majorVersion()
+    qCInfo(albumLog) << "DeviceHelper initialized - majorVersion:" << majorVersion
              << "dbus service:" << m_dfmDeviceManager.data()->service()
              << "interface:" << m_dfmDeviceManager.data()->interface()
              << "object:" << m_dfmDeviceManager.data()->objectName()

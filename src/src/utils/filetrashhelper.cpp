@@ -38,8 +38,10 @@ FileTrashHelper::FileTrashHelper(QObject *parent)
 {
     qCDebug(albumLog) << "Initializing FileTrashHelper";
     // DFM 设备管理接口，访问文件挂载信息
-    if (DSysInfo::majorVersion() == "25") {
-        qCDebug(albumLog) << "Using V25 file manager daemon interface";
+    const QString majorVersion = DSysInfo::majorVersion();
+    if (majorVersion == QStringLiteral("25")
+            || majorVersion == QStringLiteral("27")) {
+        qCDebug(albumLog) << "Using V25/V27 file manager daemon interface";
         m_dfmDeviceManager.reset(new QDBusInterface(QStringLiteral(V25_FILEMANAGER_DAEMON_SERVICE),
                                                     QStringLiteral(V25_FILEMANAGER_DAEMON_PATH),
                                                     QStringLiteral(V25_FILEMANAGER_DAEMON_INTERFACE)));
@@ -50,7 +52,7 @@ FileTrashHelper::FileTrashHelper(QObject *parent)
                                                     QStringLiteral(V23_FILEMANAGER_DAEMON_INTERFACE)));
     }
 
-    qCInfo(albumLog) << "FileTrashHelper initialized - majorVersion:" << DSysInfo::majorVersion()
+    qCInfo(albumLog) << "FileTrashHelper initialized - majorVersion:" << majorVersion
             << "dbus service:" << m_dfmDeviceManager.data()->service() 
             << "interface:" << m_dfmDeviceManager.data()->interface()
             << "object:" << m_dfmDeviceManager.data()->objectName() 
