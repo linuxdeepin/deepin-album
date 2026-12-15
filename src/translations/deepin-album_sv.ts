@@ -19,7 +19,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="928"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="931"/>
@@ -79,7 +79,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="967"/>
         <source>Photo/Video info</source>
-        <translation>Info om foto/video</translation>
+        <translation>Information om foto eller video</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="970"/>
@@ -190,7 +190,7 @@
         <location filename="../src/albumControl.cpp" line="2173"/>
         <location filename="../src/albumControl.cpp" line="2177"/>
         <source>%1Year%2Month%3Day</source>
-        <translation>%1 år %2 månad %3 dag</translation>
+        <translation>%1 år %2 mån %3 dag</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="2227"/>
@@ -223,7 +223,7 @@
     <message>
         <location filename="../qml/AlbumTitle.qml" line="133"/>
         <source>Album is a stylish management tool for viewing and organizing photos and videos.</source>
-        <translation>Album är ett stilrent verktyg för att visa och organisera foton och videor.</translation>
+        <translation>Album är ett verktyg för att visa och organisera foton och videor.</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="177"/>
@@ -682,7 +682,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="838"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="842"/>
@@ -1044,7 +1044,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="215"/>
         <source>Max aperture</source>
-        <translation>Största bländare</translation>
+        <translation>Största bländaröppning</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="222"/>
@@ -1054,7 +1054,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="229"/>
         <source>Metering mode</source>
-        <translation>Ljusmätarläge</translation>
+        <translation>Ljusmätningsmetod</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="236"/>
@@ -1069,7 +1069,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="254"/>
         <source>Lens model</source>
-        <translation>Linsmodell</translation>
+        <translation>Objektivmodell</translation>
     </message>
 </context>
 <context>
@@ -1749,7 +1749,7 @@
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="877"/>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="958"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/widgets/thumbnail/thumbnaillistview.cpp" line="748"/>
@@ -1856,7 +1856,7 @@
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="805"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../qml/Control/ListView/ThumbnailListViewAlbum.qml" line="822"/>
@@ -2129,7 +2129,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="40"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="40"/>
@@ -2227,12 +2227,12 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="184"/>
         <source>Image Viewer is an image viewing tool with fashion interface and smooth performance.</source>
-        <translation>Bildvisaren är ett bildvisningsverktyg med ett elegant gränssnitt och smidig prestanda.</translation>
+        <translation>Bildvisaren är ett verktyg för att visa bilder med ett modernt gränssnitt och god prestanda.</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="185"/>
         <source>Album is a stylish management tool for viewing and organizing photos and videos.</source>
-        <translation>Album är ett stilrent verktyg för att visa och organisera foton och videor.</translation>
+        <translation>Album är ett verktyg för att visa och organisera foton och videor.</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="188"/>
