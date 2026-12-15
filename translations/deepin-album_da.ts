@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Slet</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Fuldskærm</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Slideshow</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Eksportér</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Kopiér</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Drej med urets retning</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Drej modsat urets retning</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Indstil som tapet</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Vis i filhåndtering</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Billedinformation</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Gendan</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Indstil som favorit</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

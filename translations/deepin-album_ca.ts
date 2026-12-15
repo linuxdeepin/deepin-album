@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ca">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Elimina</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Pantalla completa</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Presentació</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Exporta-ho</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Copia</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Preferits</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Gira-la a la dreta</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Gira-la a l&apos;esquerra</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Estableix com a fons de pantalla</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Mostra-ho al gestor de fitxers.</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Informació de la fotografia</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Informació del vídeo</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Restaura</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

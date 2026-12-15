@@ -1,159 +1,108 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="hi_IN">
-<context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">मिटाए</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">पूर्ण स्क्रीन</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">स्लाइड शो</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">निर्यात</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">नकल करे</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">पसंदीदा</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">घड़ी की सुई की दिशा में घुमाए</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">घड़ी की सुई के विपरीत दिशा में घुमाइए</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">वॉलपेपर के रूप में सेट करें</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">फ़ाइल प्रबंधक में प्रदर्शित करें</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">फोटो की जानकारी</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">पुनःस्थापन करे</translation>
-    </message>
-</context>
+<TS version="2.1" language="en">
 <context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>
-        <translation>बेनाम</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>रद्द करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Create</source>
-        <translation>बनाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>New Album</source>
-        <translation>नया एल्बम</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>AlbumDeleteDialog</name>
     <message>
         <source>Cancel</source>
-        <translation>रद्द करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>मिटाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Are you sure you want to delete this album?</source>
-        <translation>क्या आप वाकई इस एल्बम को हटाना चाहते हैं?</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>AlbumLeftTabItem</name>
     <message>
         <source>Trash</source>
-        <translation>कचरा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Favorites</source>
-        <translation>पसंदीदा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Import</source>
-        <translation>आयात</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>AlbumView</name>
     <message>
         <source>Trash</source>
-        <translation>कचरा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Favorites</source>
-        <translation>पसंदीदा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Or drag photos here</source>
-        <translation>या यहां फोटो लाये</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Import All</source>
-        <translation>सभी आयात करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Import to:</source>
-        <translation>को आयात करे: </translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Import</source>
-        <translation>आयात</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>System Disk</source>
-        <translation>सिस्टम डिस्क</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Gallery</source>
-        <translation>गैलरी</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Disk is busy, cannot eject now</source>
-        <translation>डिस्क व्यस्त है, अब इजेक्ट नहीं कर सकता</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>OK</source>
-        <translation>ठीक</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>New album</source>
-        <translation>नयी एल्बम</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>कैन्सल्</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Ignore</source>
-        <translation>नज़रअंदाज़ करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -172,86 +121,86 @@
     <name>Application</name>
     <message>
         <source>Album</source>
-        <translation>एल्बम</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CExportImageDialog</name>
     <message>
         <source>Cancel</source>
-        <translation>रद्द करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation>बदले</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Export</source>
-        <translation>निर्यात</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Pictures</source>
-        <translation>चित्र</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Documents</source>
-        <translation>दस्तावेज़</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Downloads</source>
-        <translation>डाउनलोडस</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Desktop</source>
-        <translation>डेस्कटॉप</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Videos</source>
-        <translation>चल चित्र</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Music</source>
-        <translation>संगीत</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation>नाम:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Save to:</source>
-        <translation>में सहेजें:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Format:</source>
-        <translation>स्वरूप:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Quality:</source>
-        <translation>गुणवत्ता:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Save</source>
-        <translation>संर्च्छित करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>gif</source>
-        <translation>gif</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Select other directories</source>
-        <translation>अन्य डिरेक्टोरिएस का चयन करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>OK</source>
-        <translation>ठीक</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>File name cannot be empty</source>
-        <translation>फ़ाइल का नाम खाली नहीं हो सकता</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>already exists. Do you want to replace it?</source>
-        <translation>पहले से ही मौजूद है। क्या आप इसे बदलना चाहते हैं?</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -277,45 +226,45 @@
     <name>DeepinStorage</name>
     <message>
         <source>%1 Drive</source>
-        <translation>%1 ड्राइव</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Blank %1 Disc</source>
-        <translation>रिक्त 1% डिस्क</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Encrypted</source>
-        <translation>% 1 एन्क्रिप्ट किया गया</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1 Volume</source>
-        <translation>%1 आवाज</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Exporter</name>
     <message>
         <source>Save</source>
-        <translation>संर्च्छित करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Export Photos</source>
-        <translation>तस्वीरें निर्यात करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>रद्द करें</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>ImageEngineApi</name>
     <message>
         <source>Deleting...</source>
-        <translation>मिटाया जा रहा है...</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Restoring...</source>
-        <translation>पुन: र्स्थापित किया जा रहा है ...</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Classifying...</source>
@@ -326,11 +275,11 @@
     <name>ImgDeleteDialog</name>
     <message>
         <source>Cancel</source>
-        <translation>रद्द करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>मिटाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Are you sure you want to permanently delete this file?</source>
@@ -369,11 +318,11 @@
     <name>ImgInfoDialog</name>
     <message>
         <source>Basic info</source>
-        <translation>बुनियादी जानकारी</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Details</source>
-        <translation>विवरण</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Image info</source>
@@ -384,7 +333,7 @@
     <name>ImportTimeLineView</name>
     <message>
         <source>Import</source>
-        <translation>आयात</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>1 photo</source>
@@ -396,24 +345,15 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
 </context>
 <context>
@@ -439,35 +379,35 @@
     <name>LeftListView</name>
     <message>
         <source>Slide show</source>
-        <translation>स्लाइड शो</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation>नाम बदलें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Export</source>
-        <translation>निर्यात</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>मिटाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Device</source>
-        <translation>यंत्र</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Gallery</source>
-        <translation>गैलरी</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Albums</source>
-        <translation>एल्बमस</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>New album</source>
-        <translation>नयी एल्बम</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -481,139 +421,139 @@
     <name>MainWindow</name>
     <message>
         <source>Photos</source>
-        <translation>तस्वीरें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Fullscreen</source>
-        <translation>पूर्ण स्क्रीन</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Help</source>
-        <translation>मदद</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Display in file manager</source>
-        <translation>फ़ाइल प्रबंधक में प्रदर्शित करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Slide show</source>
-        <translation>स्लाइड शो</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation>नकल करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Set as wallpaper</source>
-        <translation>वॉलपेपर के रूप में सेट करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rotate clockwise</source>
-        <translation>घड़ी की सुई की दिशा में घुमाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rotate counterclockwise</source>
-        <translation>घड़ी की सुई के विपरीत दिशा में घुमाइए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Previous</source>
-        <translation>पीछे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Next</source>
-        <translation>आगे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Favorite</source>
-        <translation>पसंदीदा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Unfavorite</source>
-        <translation>नापसंदीदा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rename album</source>
-        <translation>एल्बम का नाम बदले</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Album “%1” removed</source>
-        <translation>एल्बम &quot;% 1&quot; निकाला गया</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Successfully added to “%1”</source>
-        <translation>सफलतापूर्वक &quot;% 1&quot; में जोड़ा गया</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Import successful</source>
-        <translation>आयात सफल रहा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Import failed</source>
-        <translation>आयात असफल रहा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Export failed</source>
-        <translation>निर्यात असफल रहा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Export successful</source>
-        <translation>निर्यात सफल रहा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>All Photos</source>
-        <translation>सभी तस्वीरें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Timelines</source>
-        <translation>समयसीमा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Albums</source>
-        <translation>एल्बमस</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Exit fullscreen/slideshow</source>
-        <translation>फुलस्क्रीन / स्लाइड शो से बाहर निकलें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Display shortcuts</source>
-        <translation>शॉर्टकट दिखाएं</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>View</source>
-        <translation>देखना</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Select all</source>
-        <translation>सभी का चयन करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Zoom in</source>
-        <translation>आकार बढ़ाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Zoom out</source>
-        <translation>आकार घटाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>New album</source>
-        <translation>नयी एल्बम</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Page up</source>
-        <translation>पृष्ठ ऊपर</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Page down</source>
-        <translation>पृष्ठ नीचे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation>सेटटिंग</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Importing...</source>
-        <translation>निर्यात किया जा रहा है...</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>All photos and videos</source>
@@ -637,7 +577,7 @@
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">मिटाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Photo/Video info</source>
@@ -676,83 +616,83 @@
     <name>MetadataName</name>
     <message>
         <source>Flash</source>
-        <translation>फ़्लैश</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Type</source>
-        <translation>प्रकार</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>फाइल का आकार</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dimensions</source>
-        <translation>आयाम</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Date captured</source>
-        <translation>तिथि  ली</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Date modified</source>
-        <translation>तिथि संशोधित</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Exposure mode</source>
-        <translation>एक्सपोजर मोड</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Exposure program</source>
-        <translation>एक्सपोजर प्रोग्राम</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Exposure time</source>
-        <translation>एक्सपोजर समय</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Aperture</source>
-        <translation>छिद्र</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Focal length</source>
-        <translation>केन्द्र लम्बाई</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>ISO</source>
-        <translation>आइ एस ओ</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Max aperture</source>
-        <translation>अधिकतम छिद्र का आकार</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Metering mode</source>
-        <translation>पैमाइश प्रणाली</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>White balance</source>
-        <translation>श्वेत संतुलन</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Flash compensation</source>
-        <translation>फ्लैश कोम्पेनसेसन</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Camera model</source>
-        <translation>कैमरा मॉडल</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Lens model</source>
-        <translation>लेंस मॉडल</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Colorspace</source>
-        <translation>रंगीन स्थान</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tag</source>
-        <translation>टैग</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Name</source>
@@ -770,34 +710,34 @@
     <name>PathManager</name>
     <message>
         <source>System Disk</source>
-        <translation>सिस्टम डिस्क</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
         <source>Select</source>
-        <translation>चयन करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Unselect</source>
-        <translation>चयन रद्द करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1/%2/%3</source>
-        <translation>%1/%2/%3</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Imported on</source>
-        <translation>आयत किया गया</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source> %1-%2-%3 %4</source>
-        <translation> %1-%2-%3 %4</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Imported on </source>
-        <translation>आयत किया गया</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Select All</source>
@@ -809,15 +749,15 @@
     </message>
     <message>
         <source>Cancel</source>
-        <translation>रद्द करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation>पुनःस्थापन करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>मिटाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>All</source>
@@ -825,11 +765,11 @@
     </message>
     <message>
         <source>Photos</source>
-        <translation>तस्वीरें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Videos</source>
-        <translation>चल चित्र</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>No results</source>
@@ -837,19 +777,19 @@
     </message>
     <message>
         <source>Favorite</source>
-        <translation>पसंदीदा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rotate counterclockwise</source>
-        <translation>घड़ी की सुई के विपरीत दिशा में घुमाइए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rotate clockwise</source>
-        <translation>घड़ी की सुई की दिशा में घुमाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Importing...</source>
-        <translation>निर्यात किया जा रहा है...</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1/%2 items imported</source>
@@ -877,24 +817,15 @@
     </message>
     <message numerus="yes">
         <source>%n photos selected</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos selected</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items selected</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message>
         <source>%1 items imported, %2 items exist already</source>
@@ -941,15 +872,15 @@
     <name>SearchView</name>
     <message>
         <source>No search results</source>
-        <translation>कोई खोज परिणाम नहीं</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Slide Show</source>
-        <translation>स्लाइड शो</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Search results</source>
-        <translation>खोज का परिणाम</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>1 photo found</source>
@@ -957,10 +888,7 @@
     </message>
     <message numerus="yes">
         <source>%n videos found</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message>
         <source>1 video found</source>
@@ -968,17 +896,11 @@
     </message>
     <message numerus="yes">
         <source>%n items found</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n photos found</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
 </context>
 <context>
@@ -993,17 +915,11 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message>
         <source>Importing: %1</source>
@@ -1018,75 +934,75 @@
     <name>ThumbnailListView</name>
     <message>
         <source>View</source>
-        <translation>देखना</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Fullscreen</source>
-        <translation>पूर्ण स्क्रीन</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Export</source>
-        <translation>निर्यात</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Favorite</source>
-        <translation>पसंदीदा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Unfavorite</source>
-        <translation>नापसंदीदा</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rotate clockwise</source>
-        <translation>घड़ी की सुई की दिशा में घुमाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Rotate counterclockwise</source>
-        <translation>घड़ी की सुई के विपरीत दिशा में घुमाइए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Display in file manager</source>
-        <translation>फ़ाइल प्रबंधक में प्रदर्शित करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Set as wallpaper</source>
-        <translation>वॉलपेपर के रूप में सेट करें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>मिटाए</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Slide show</source>
-        <translation>स्लाइड शो</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation>नकल करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Photo info</source>
-        <translation>फोटो की जानकारी</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Add to album</source>
-        <translation>एल्बम में जोड़ें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Remove from album</source>
-        <translation>एल्बम से निकालें</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation>पुनःस्थापन करे</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>New album</source>
-        <translation>नयी एल्बम</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Print</source>
-        <translation>प्रिंट</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Video info</source>
@@ -1094,7 +1010,7 @@
     </message>
     <message>
         <source>days</source>
-        <translation type="unfinished">दिनों</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1109,31 +1025,22 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform></translation>
     </message>
 </context>
 <context>
     <name>VideoInfoDialog</name>
     <message>
         <source>Basic info</source>
-        <translation type="unfinished">बुनियादी जानकारी</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Codec info</source>
@@ -1189,15 +1096,15 @@
     </message>
     <message>
         <source>Date modified</source>
-        <translation type="unfinished">तिथि संशोधित</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">प्रकार</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>File size</source>
-        <translation type="unfinished">फाइल का आकार</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Duration</source>
@@ -1213,7 +1120,7 @@
     </message>
     <message>
         <source>Date captured</source>
-        <translation type="unfinished">तिथि  ली</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Name</source>

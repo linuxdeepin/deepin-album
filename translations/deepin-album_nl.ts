@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nl">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Verwijderen</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Beeldvullende modus</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Diavoorstelling</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Exporteren</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Kopiëren</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Toev. aan favorieten</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Naar rechts draaien</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Naar links draaien</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Instellen als achtergrond</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Tonen in bestandsbeheerder</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Foto-informatie</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Video-informatie</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Herstellen</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

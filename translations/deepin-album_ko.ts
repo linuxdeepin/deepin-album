@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">삭제</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">전체 화면</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">슬라이드 쇼</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">내보내기</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">복사</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">즐겨찾기</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">시계 방향으로 회전</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">시계 반대 방향으로 회전</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">배경화면으로 설정</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">파일 관리자에 표시</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">사진 정보</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">복원</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

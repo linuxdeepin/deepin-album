@@ -2,45 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ar">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">حذف</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">ملء الشاشة</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">عرض الشرائح</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">تصدير</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">نسخ</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">تفضيل</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">عرض في مدير الملفات</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">معلومات الصورة</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">إستعادة</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

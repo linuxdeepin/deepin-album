@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Dzēst</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Pilnekrāna režīms</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Slaidrāde</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Eksportēt</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Kopēt</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Pievienot izlasei</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Pagrieziet pulksteņrādītāja virzienā</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Pagrieziet pretēji pulksteņrādītāja virzienam</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Iestatīt kā fona attēlu</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Apskatīt failu pārvaldniekā</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Fotoattēla informācija</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Atjaunot</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

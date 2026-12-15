@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bo">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">སུབ་པ།</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">ཡོལ་གང་།</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">སྒྲོན་བརྙན་སྟོན་པ།</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">ཕྱིར་འདྲེན།</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">པར་སློག</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">བསྡུ་ཉར།</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">གཡས་སྐོར་བརྒྱབ།</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">གཡོན་སྐོར་བརྒྱབ།</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">རྒྱབ་ཤོག་ཏུ་བྱེད་པ།</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">ཡིག་ཆ་དོ་དམ་བྱེད་ཆས་ཁྲོད་མངོན་སྟོན་བྱེད།</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">པར་གྱི་ཆ་འཕྲིན།</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">བརྙན་གྱི་ཆ་འཕྲིན།</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">སོར་ཆུད།</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

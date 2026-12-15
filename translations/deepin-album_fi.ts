@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Poista</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Koko näyttö</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Diaesitys</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Vie</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Kopioi</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Suosikki</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Käännä myötäpäivään</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Käännä vastapäivään</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Aseta taustakuvaksi</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Näytä tiedostohallinnassa</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Kuvan tiedot</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Videon tiedot</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Palauta</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

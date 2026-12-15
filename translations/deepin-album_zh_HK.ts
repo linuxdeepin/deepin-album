@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_HK">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">刪除</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">全屏</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">幻燈片放映</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">導出</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">複製</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">收藏</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">順時針旋轉</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">逆時針旋轉</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">設為壁紙</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">在檔案管理員中顯示</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">照片訊息</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">影片訊息</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">恢復</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

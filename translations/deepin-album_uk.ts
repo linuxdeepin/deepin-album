@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="uk">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Вилучити</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">На весь екран</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Показ слайдів</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Експортувати</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Копіювати</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Додати до вибраних</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Обертати за годинниковою стрілкою</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Обертати проти годинникової стрілки</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Встановити зображенням тла</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Показати у менеджері файлів</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Дані щодо фотографії</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Дані щодо відео</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Відновити</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

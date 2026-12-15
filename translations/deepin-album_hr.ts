@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hr">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Izbriši</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Cijeli zaslon</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Klizni prikaz</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Izvezi</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Kopiraj</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Favorit</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Rotirajte u smjeru kazaljka na satu</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Rotirajte u smjeru suprotnom od kazaljke na satu</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Postavi kao tapetu</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Prikaži u upravitelju datotekama</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Informacije o fotografiji</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Obnovi</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

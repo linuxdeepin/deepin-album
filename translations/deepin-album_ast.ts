@@ -2,53 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ast">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Desaniciar</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Poner a pantalla completa</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Aniciar una presentación</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Copiar</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Amestar a Favoritos</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Voltiar a la derecha</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Voltiar a la esquierda</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Afitar como fondu de pantalla</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Amosar nel xestor de ficheros</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Información de la semeya</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Restaurar</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

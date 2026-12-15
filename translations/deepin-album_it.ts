@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="it">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Elimina</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Tutto schermo</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Presentazione</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Esporta</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Copia</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Agg. ai preferiti</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Ruota in senso orario</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Ruota in senso antiorario</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Imposta come sfondo</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Visualizza nel File Manager</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Info immagine</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Video info</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Ripristina</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

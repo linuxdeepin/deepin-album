@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ug">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">ئۆچۈرۈش</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">تولۇق ئېكران</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">تام تەسۋىر</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">چىقىرىش</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">كۆچۈرۈش</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">ياقتۇرغانلىرىم</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">سائەت يۆنىلىشىدە ئايلاندۇرۇش</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">سائەتكە قارشى يۆنىلىشنى ئايلاندۇرۇش</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">تام قەغىزى قىلىپ تەڭشەڭ</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">ھۆججەت باشقۇرغۇچتا كۆرسىتىلىدۇ</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">سۈرەت ئۇچۇرى</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">سىن ئۇچۇرى</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">ئەسلىگە كەلتۈرۈش</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

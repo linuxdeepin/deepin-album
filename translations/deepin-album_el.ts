@@ -2,53 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Διαγραφή</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Πλήρης Οθόνη</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Προβολή εικονών</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Εξαγωγή</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Αντιγραφή</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Περιστροφή δεξιόστροφα</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Περιστροφή αριστερόστροφα</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Ορισμός ως ταπετσαρία</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Προβολή στον διαχειριστή αρχείων</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Πληροφορίες φωτογραφίας</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Επαναφορά</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sl">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Izbriši</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Celozaslonsko</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Diaprojekcija</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Izvozi</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Kopiraj</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Priljubljeno</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Obrni proti smeri urinega kazalca</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Obrni proti smeri urinega kazalca</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Določi kot ozadje namizja</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Prikaži v upravljalniku datotek</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Podatki o sliki</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Podatki o videu</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Obnovi</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="et">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">Kustuta</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">Täisekraan</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">Slaidiseanss</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">Ekspordi</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">Kopeeri</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">Lemmik</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">Pööra päripäeva</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">Pööra vastupäeva</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">Määra taustapildiks</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">Näita failihalduris</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">Foto info</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">Taasta</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

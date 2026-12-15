@@ -2,57 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ka">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="obsolete">წაშლა</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="obsolete">მთელს ეკრანზე</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="obsolete">სლაიდშოუ</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="obsolete">ექსპორტი</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="obsolete">კოპირება</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="obsolete">ფავორიტი</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="obsolete">საათის ისრის მიმართულებით დაბრუნება</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="obsolete">საათის ისრის საწინააღმდეგო მიმართულებით დაბრუნება</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="obsolete">ფონად დაყენება</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="obsolete">ფაილების მენეჯერში ნახვა</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="obsolete">ინფორმაცია</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="obsolete">აღდგენა</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

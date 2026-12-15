@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Удалить</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">На весь экран</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Слайд-шоу</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Экспорт</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Копировать</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Добавить в избранное</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Повернуть по часовой стрелке</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Повернуть против часовой стрелки</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Установить в качестве обоев</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Отображать в файловом менеджере</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Информация о фотографии</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Информация о  видео</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Восстановить</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

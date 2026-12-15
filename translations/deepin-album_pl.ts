@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pl">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Usuń</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Pełny ekran</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Pokaz slajdów</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Eksportuj</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Kopiuj</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Ulubione</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Obróć w prawo</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Obróć w lewo</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Ustaw jako tapetę pulpitu</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Wyświetl w menedżerze plików</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Informacje o zdjęciu</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Informacje o filmie</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Przywróć</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>

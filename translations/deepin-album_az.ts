@@ -2,61 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="az">
 <context>
-    <name></name>
-    <message>
-        <source>Delete</source>
-        <translation type="vanished">Silmək</translation>
-    </message>
-    <message>
-        <source>Fullscreen</source>
-        <translation type="vanished">Tam ekran</translation>
-    </message>
-    <message>
-        <source>Slide show</source>
-        <translation type="vanished">Slayd-şou</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">İxrac</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="vanished">Kopyalamaq</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <translation type="vanished">Sevimlilər</translation>
-    </message>
-    <message>
-        <source>Rotate clockwise</source>
-        <translation type="vanished">Saat əqrəbi istiqamətinə döndərmək</translation>
-    </message>
-    <message>
-        <source>Rotate counterclockwise</source>
-        <translation type="vanished">Saat əqrəbinin əksinə döndərmək</translation>
-    </message>
-    <message>
-        <source>Set as wallpaper</source>
-        <translation type="vanished">Divar kağızı kimi təyin etmək</translation>
-    </message>
-    <message>
-        <source>Display in file manager</source>
-        <translation type="vanished">Fayl menecerində göstərmək</translation>
-    </message>
-    <message>
-        <source>Photo info</source>
-        <translation type="vanished">Fotoşəkil məlumatları</translation>
-    </message>
-    <message>
-        <source>Video info</source>
-        <translation type="vanished">Video haqqında</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation type="vanished">Bərpa etmək</translation>
-    </message>
-</context>
-<context>
     <name>AlbumCreateDialog</name>
     <message>
         <source>Unnamed</source>
