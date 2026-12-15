@@ -1,4 +1,4 @@
 # SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-add_album_gtest(test_pathviewrange test_pathviewrange.cpp)
+add_album_gtest(test_pathviewrange test_pathviewrange.cpp test_pathviewrange_handler.cpp)
