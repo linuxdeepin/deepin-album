@@ -223,7 +223,7 @@
     <message>
         <location filename="../qml/AlbumTitle.qml" line="133"/>
         <source>Album is a stylish management tool for viewing and organizing photos and videos.</source>
-        <translation>Album är ett verktyg för att visa och organisera foton och videor.</translation>
+        <translation>Album är ett verktyg med ett modernt gränssnitt för att visa och organisera foton och videor.</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="177"/>
@@ -1432,7 +1432,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="66"/>
         <source>Cannot move &quot;%1&quot; to the trash. Do you want to permanently delete it?</source>
-        <translation>Det går inte att flytta ”%1” till papperskorgen. Vill du ta bort den permanent?</translation>
+        <translation>Det går inte att flytta ”%1” till papperskorgen. Vill du ta bort filen permanent?</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="84"/>
