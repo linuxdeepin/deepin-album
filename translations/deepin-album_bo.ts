@@ -114,7 +114,7 @@
     </message>
     <message>
         <source>Image classification</source>
-        <translation type="unfinished"></translation>
+        <translation>པར་རིས་རྣམ་པར་དབྱེ་བ།</translation>
     </message>
 </context>
 <context>
@@ -268,7 +268,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>རྣམ་པར་དབྱེ་བ་བྱེད་བཞིན་པ།...</translation>
     </message>
 </context>
 <context>
@@ -615,7 +615,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>རྣམ་པར་དབྱེ་བ་བྱེད་བཞིན་པ།...</translation>
     </message>
 </context>
 <context>
@@ -845,39 +845,39 @@
     </message>
     <message>
         <source>%1/%2 items classifyed</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2 རྣམ་པར་དབྱེ་ཟིན།</translation>
     </message>
     <message>
         <source>Scenery</source>
-        <translation type="unfinished"></translation>
+        <translation>ཡུལ་ལྗོངས།</translation>
     </message>
     <message>
         <source>Food</source>
-        <translation type="unfinished"></translation>
+        <translation>ཟ་མ།</translation>
     </message>
     <message>
         <source>Humans</source>
-        <translation type="unfinished"></translation>
+        <translation>མི།</translation>
     </message>
     <message>
         <source>Animals</source>
-        <translation type="unfinished"></translation>
+        <translation>སྲོག་ཆགས།</translation>
     </message>
     <message>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>ལྗོངས་རྣམ།</translation>
     </message>
     <message>
         <source>Plants</source>
-        <translation type="unfinished"></translation>
+        <translation>རྩི་ཤིང་།</translation>
     </message>
     <message>
         <source>Items</source>
-        <translation type="unfinished"></translation>
+        <translation>དངོས་པོ།</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>གཞན་པ།</translation>
     </message>
 </context>
 <context>

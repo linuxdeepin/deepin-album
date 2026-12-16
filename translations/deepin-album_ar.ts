@@ -106,15 +106,15 @@
     </message>
     <message>
         <source>Loading...</source>
-        <translation type="unfinished"></translation>
+        <translation>يحمل الآن ...</translation>
     </message>
     <message>
         <source>The files will be permanently deleted after the days shown on them</source>
-        <translation type="unfinished"></translation>
+        <translation>سيتم حذف الملفات نهائيًا بعد الأيام الموضحة عليها</translation>
     </message>
     <message>
         <source>Image classification</source>
-        <translation type="unfinished"></translation>
+        <translation>تصنيف الصور</translation>
     </message>
 </context>
 <context>
@@ -207,19 +207,19 @@
     <name>DBManager</name>
     <message>
         <source>Screen Capture</source>
-        <translation type="unfinished"></translation>
+        <translation>إلتقاط الشاشة</translation>
     </message>
     <message>
         <source>Camera</source>
-        <translation type="unfinished"></translation>
+        <translation>كاميرا</translation>
     </message>
     <message>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>الرسام</translation>
     </message>
     <message>
         <source>(copy)</source>
-        <translation type="unfinished"></translation>
+        <translation>(نسخة)</translation>
     </message>
 </context>
 <context>
@@ -230,7 +230,7 @@
     </message>
     <message>
         <source>Blank %1 Disc</source>
-        <translation>الفارغ 1% من القرص</translation>
+        <translation>قرص %1 فارغ</translation>
     </message>
     <message>
         <source>%1 Encrypted</source>
@@ -238,7 +238,7 @@
     </message>
     <message>
         <source>%1 Volume</source>
-        <translation>مساحة القرص 1%</translation>
+        <translation>وحدة التخزين %1</translation>
     </message>
 </context>
 <context>
@@ -268,7 +268,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>جارٍ التصنيف...</translation>
     </message>
 </context>
 <context>
@@ -283,35 +283,35 @@
     </message>
     <message>
         <source>Are you sure you want to permanently delete this file?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل أنت متأكد من أنك تريد حذف هذا الملف نهائيًا؟</translation>
     </message>
     <message>
         <source>You cannot restore it any longer</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يعد بإمكانك استعادته</translation>
     </message>
     <message>
         <source>Are you sure you want to permanently delete %1 files?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل أنت متأكد من أنك تريد حذف %1 ملفات نهائيًا؟</translation>
     </message>
     <message>
         <source>You cannot restore them any longer</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يعد بإمكانك استعادتها</translation>
     </message>
     <message>
         <source>Are you sure you want to delete this file locally?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل أنت متأكد من أنك تريد حذف هذا الملف محليًا؟</translation>
     </message>
     <message>
         <source>You can restore it in the trash</source>
-        <translation type="unfinished"></translation>
+        <translation>يمكنك استعادته من سلة المحذوفات</translation>
     </message>
     <message>
         <source>Are you sure you want to delete %1 files locally?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل أنت متأكد من أنك تريد حذف %1 ملفات محليًا؟</translation>
     </message>
     <message>
         <source>You can restore them in the trash</source>
-        <translation type="unfinished"></translation>
+        <translation>يمكنك استعادتها من سلة المحذوفات</translation>
     </message>
 </context>
 <context>
@@ -326,7 +326,7 @@
     </message>
     <message>
         <source>Image info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الصورة</translation>
     </message>
 </context>
 <context>
@@ -337,7 +337,7 @@
     </message>
     <message>
         <source>1 photo</source>
-        <translation type="unfinished"></translation>
+        <translation>صورة واحدة</translation>
     </message>
     <message>
         <source>1 video</source>
@@ -345,55 +345,34 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n صورة</numerusform><numerusform>%n صورة</numerusform><numerusform>%n صورتان</numerusform><numerusform>%n صور</numerusform><numerusform>%n صورة</numerusform><numerusform>%n صورة</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n فيديو</numerusform><numerusform>%n فيديو</numerusform><numerusform>%n فيديوهان</numerusform><numerusform>%n فيديوهات</numerusform><numerusform>%n فيديو</numerusform><numerusform>%n فيديو</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n عنصر</numerusform><numerusform>%n عنصر</numerusform><numerusform>%n عنصران</numerusform><numerusform>%n عناصر</numerusform><numerusform>%n عنصر</numerusform><numerusform>%n عنصر</numerusform></translation>
     </message>
 </context>
 <context>
     <name>ImportView</name>
     <message>
         <source>Import Photos and Videos</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد الصور والفيديوهات</translation>
     </message>
     <message>
         <source>Or drag them here</source>
-        <translation type="unfinished"></translation>
+        <translation>أو اسحبها هنا</translation>
     </message>
     <message>
         <source>All photos and videos</source>
-        <translation type="unfinished"></translation>
+        <translation>جميع الصور والفيديوهات</translation>
     </message>
     <message>
         <source>No photos or videos found</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم العثور على صور أو فيديوهات</translation>
     </message>
 </context>
 <context>
@@ -435,7 +414,7 @@
     <name>Main</name>
     <message>
         <source>Album is a fashion manager for viewing and organizing photos and videos.</source>
-        <translation type="unfinished"></translation>
+        <translation>Album هو مدير أنيق لعرض وتنظيم الصور والفيديوهات.</translation>
     </message>
 </context>
 <context>
@@ -498,11 +477,11 @@
     </message>
     <message>
         <source>Album “%1” removed</source>
-        <translation>تم حذف الإلبوم “1%”</translation>
+        <translation>تم حذف الألبوم “%1”</translation>
     </message>
     <message>
         <source>Successfully added to “%1”</source>
-        <translation>تم الإضافة إلى “1%”</translation>
+        <translation>تمت الإضافة بنجاح إلى “%1”</translation>
     </message>
     <message>
         <source>Import successful</source>
@@ -578,59 +557,59 @@
     </message>
     <message>
         <source>All photos and videos</source>
-        <translation type="unfinished"></translation>
+        <translation>جميع الصور والفيديوهات</translation>
     </message>
     <message>
         <source>Import Photos and Videos</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد الصور والفيديوهات</translation>
     </message>
     <message>
         <source>No photos or videos found</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم العثور على صور أو فيديوهات</translation>
     </message>
     <message>
         <source>Export photos</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير الصور</translation>
     </message>
     <message>
         <source>Import photos/videos</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد الصور/الفيديوهات</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <source>Photo/Video info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الصورة/الفيديو</translation>
     </message>
     <message>
         <source>Import photos and videos</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد الصور والفيديوهات</translation>
     </message>
     <message>
         <source>Import folders</source>
-        <translation type="unfinished"></translation>
+        <translation>استيراد المجلدات</translation>
     </message>
     <message>
         <source>Import interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>تم مقاطعة الاستيراد</translation>
     </message>
     <message>
         <source>Cannot add this path, please try another one</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن إضافة هذا المسار، يرجى تجربة مسار آخر</translation>
     </message>
     <message>
         <source>The path already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>المسار موجود بالفعل</translation>
     </message>
     <message>
         <source>Failed to restore %1 files: file name too long</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل استعادة %1 ملفات: اسم الملف طويل جدًا</translation>
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>جارٍ التصنيف...</translation>
     </message>
 </context>
 <context>
@@ -717,14 +696,14 @@
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>الاسم</translation>
     </message>
 </context>
 <context>
     <name>NoResultWidget</name>
     <message>
         <source>No results</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد نتائج</translation>
     </message>
 </context>
 <context>
@@ -750,23 +729,23 @@
     </message>
     <message>
         <source>Imported on</source>
-        <translation type="unfinished"></translation>
+        <translation>تم الاستيراد في</translation>
     </message>
     <message>
         <source> %1-%2-%3 %4</source>
-        <translation type="unfinished"></translation>
+        <translation> %1-%2-%3 %4</translation>
     </message>
     <message>
         <source>Imported on </source>
-        <translation type="unfinished"></translation>
+        <translation>تم الاستيراد في </translation>
     </message>
     <message>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر الكل</translation>
     </message>
     <message>
         <source>Unselect All</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء تحديد الكل</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -782,7 +761,7 @@
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>الكل</translation>
     </message>
     <message>
         <source>Photos</source>
@@ -794,7 +773,7 @@
     </message>
     <message>
         <source>No results</source>
-        <translation type="unfinished"></translation>
+        <translation>لا توجد نتائج</translation>
     </message>
     <message>
         <source>Favorite</source>
@@ -814,15 +793,15 @@
     </message>
     <message>
         <source>%1/%2 items imported</source>
-        <translation type="unfinished"></translation>
+        <translation>تم استيراد %1/%2 عنصر</translation>
     </message>
     <message>
         <source>%1/%2 items deleted</source>
-        <translation type="unfinished"></translation>
+        <translation>تم حذف %1/%2 عنصر</translation>
     </message>
     <message>
         <source>%1 items imported, %2 items failed</source>
-        <translation type="unfinished"></translation>
+        <translation>تم استيراد %1 عنصر، وفشل %2 عنصر</translation>
     </message>
     <message>
         <source>1 photo selected</source>
@@ -834,80 +813,59 @@
     </message>
     <message>
         <source>The photo/video already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>الصورة/الفيديو موجود بالفعل</translation>
     </message>
     <message numerus="yes">
         <source>%n photos selected</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>تم تحديد %n صورة</numerusform><numerusform>تم تحديد %n صورة</numerusform><numerusform>تم تحديد %n صورتين</numerusform><numerusform>تم تحديد %n صور</numerusform><numerusform>تم تحديد %n صورة</numerusform><numerusform>تم تحديد %n صورة</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos selected</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>تم تحديد %n فيديو</numerusform><numerusform>تم تحديد %n فيديو</numerusform><numerusform>تم تحديد %n فيديوهين</numerusform><numerusform>تم تحديد %n فيديوهات</numerusform><numerusform>تم تحديد %n فيديو</numerusform><numerusform>تم تحديد %n فيديو</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items selected</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>تم تحديد %n عنصر</numerusform><numerusform>تم تحديد %n عنصر</numerusform><numerusform>تم تحديد %n عنصرين</numerusform><numerusform>تم تحديد %n عناصر</numerusform><numerusform>تم تحديد %n عنصر</numerusform><numerusform>تم تحديد %n عنصر</numerusform></translation>
     </message>
     <message>
         <source>%1 items imported, %2 items exist already</source>
-        <translation type="unfinished"></translation>
+        <translation>تم استيراد %1 عنصر، و%2 عنصر موجود بالفعل</translation>
     </message>
     <message>
         <source>%1/%2 items classifyed</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تصنيف %1/%2 عنصر</translation>
     </message>
     <message>
         <source>Scenery</source>
-        <translation type="unfinished"></translation>
+        <translation>المناظر الطبيعية</translation>
     </message>
     <message>
         <source>Food</source>
-        <translation type="unfinished"></translation>
+        <translation>طعام</translation>
     </message>
     <message>
         <source>Humans</source>
-        <translation type="unfinished"></translation>
+        <translation>البشر</translation>
     </message>
     <message>
         <source>Animals</source>
-        <translation type="unfinished"></translation>
+        <translation>الحيوانات</translation>
     </message>
     <message>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>المشهد</translation>
     </message>
     <message>
         <source>Plants</source>
-        <translation type="unfinished"></translation>
+        <translation>النباتات</translation>
     </message>
     <message>
         <source>Items</source>
-        <translation type="unfinished"></translation>
+        <translation>العناصر</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>آخر</translation>
     </message>
 </context>
 <context>
@@ -930,47 +888,26 @@
     </message>
     <message numerus="yes">
         <source>%n videos found</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>تم العثور على %n فيديو</numerusform><numerusform>تم العثور على %n فيديو</numerusform><numerusform>تم العثور على %n فيديوهين</numerusform><numerusform>تم العثور على %n فيديوهات</numerusform><numerusform>تم العثور على %n فيديو</numerusform><numerusform>تم العثور على %n فيديو</numerusform></translation>
     </message>
     <message>
         <source>1 video found</source>
-        <translation type="unfinished"></translation>
+        <translation>تم العثور على فيديو واحد</translation>
     </message>
     <message numerus="yes">
         <source>%n items found</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>تم العثور على %n عنصر</numerusform><numerusform>تم العثور على %n عنصر</numerusform><numerusform>تم العثور على %n عنصرين</numerusform><numerusform>تم العثور على %n عناصر</numerusform><numerusform>تم العثور على %n عنصر</numerusform><numerusform>تم العثور على %n عنصر</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n photos found</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>تم العثور على %n صورة</numerusform><numerusform>تم العثور على %n صورة</numerusform><numerusform>تم العثور على %n صورتين</numerusform><numerusform>تم العثور على %n صور</numerusform><numerusform>تم العثور على %n صورة</numerusform><numerusform>تم العثور على %n صورة</numerusform></translation>
     </message>
 </context>
 <context>
     <name>StatusBar</name>
     <message>
         <source>1 photo</source>
-        <translation type="unfinished"></translation>
+        <translation>صورة واحدة</translation>
     </message>
     <message>
         <source>1 video</source>
@@ -978,33 +915,19 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n صورة</numerusform><numerusform>%n صورة</numerusform><numerusform>%n صورتان</numerusform><numerusform>%n صور</numerusform><numerusform>%n صورة</numerusform><numerusform>%n صورة</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n فيديو</numerusform><numerusform>%n فيديو</numerusform><numerusform>%n فيديوهان</numerusform><numerusform>%n فيديوهات</numerusform><numerusform>%n فيديو</numerusform><numerusform>%n فيديو</numerusform></translation>
     </message>
     <message>
         <source>Importing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>جارٍ الاستيراد: %1</translation>
     </message>
     <message>
         <source>Exporting: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>جارٍ التصدير: %1</translation>
     </message>
 </context>
 <context>
@@ -1083,18 +1006,18 @@
     </message>
     <message>
         <source>Video info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الفيديو</translation>
     </message>
     <message>
         <source>days</source>
-        <translation type="unfinished">الأيام</translation>
+        <translation>أيام</translation>
     </message>
 </context>
 <context>
     <name>TimeLineView</name>
     <message>
         <source>1 photo</source>
-        <translation type="unfinished"></translation>
+        <translation>صورة واحدة</translation>
     </message>
     <message>
         <source>1 video</source>
@@ -1102,127 +1025,106 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n صورة</numerusform><numerusform>%n صورة</numerusform><numerusform>%n صورتان</numerusform><numerusform>%n صور</numerusform><numerusform>%n صورة</numerusform><numerusform>%n صورة</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n فيديو</numerusform><numerusform>%n فيديو</numerusform><numerusform>%n فيديوهان</numerusform><numerusform>%n فيديوهات</numerusform><numerusform>%n فيديو</numerusform><numerusform>%n فيديو</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>%n عنصر</numerusform><numerusform>%n عنصر</numerusform><numerusform>%n عنصران</numerusform><numerusform>%n عناصر</numerusform><numerusform>%n عنصر</numerusform><numerusform>%n عنصر</numerusform></translation>
     </message>
 </context>
 <context>
     <name>VideoInfoDialog</name>
     <message>
         <source>Basic info</source>
-        <translation type="unfinished">المعلومات الأساسية</translation>
+        <translation>المعلومات الأساسية</translation>
     </message>
     <message>
         <source>Codec info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الترميز</translation>
     </message>
     <message>
         <source>Audio info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الصوت</translation>
     </message>
     <message>
         <source>Video CodecID</source>
-        <translation type="unfinished"></translation>
+        <translation>معرّف ترميز الفيديو</translation>
     </message>
     <message>
         <source>Video CodeRate</source>
-        <translation type="unfinished"></translation>
+        <translation>معدل ترميز الفيديو</translation>
     </message>
     <message>
         <source>FPS</source>
-        <translation type="unfinished"></translation>
+        <translation>إطار في الثانية</translation>
     </message>
     <message>
         <source>Proportion</source>
-        <translation type="unfinished"></translation>
+        <translation>المقدار</translation>
     </message>
     <message>
         <source>Resolution</source>
-        <translation type="unfinished"></translation>
+        <translation>الدقة</translation>
     </message>
     <message>
         <source>Audio CodecID</source>
-        <translation type="unfinished"></translation>
+        <translation>معرّف ترميز الصوت</translation>
     </message>
     <message>
         <source>Audio CodeRate</source>
-        <translation type="unfinished"></translation>
+        <translation>معدل ترميز الصوت</translation>
     </message>
     <message>
         <source>Audio digit</source>
-        <translation type="unfinished"></translation>
+        <translation>الصوت الرقمي</translation>
     </message>
     <message>
         <source>Channels</source>
-        <translation type="unfinished"></translation>
+        <translation>القنوات</translation>
     </message>
     <message>
         <source>Channel</source>
-        <translation type="unfinished"></translation>
+        <translation>القناة</translation>
     </message>
     <message>
         <source>Sampling</source>
-        <translation type="unfinished"></translation>
+        <translation>أخذ العينات</translation>
     </message>
     <message>
         <source>Date modified</source>
-        <translation type="unfinished">تاريخ التعديل</translation>
+        <translation>تاريخ التعديل</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">النوع</translation>
+        <translation>النوع</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation type="unfinished">حجم الملف</translation>
+        <translation>حجم الملف</translation>
     </message>
     <message>
         <source>Duration</source>
-        <translation type="unfinished"></translation>
+        <translation>الفترة</translation>
     </message>
     <message>
         <source>Path</source>
-        <translation type="unfinished"></translation>
+        <translation>المسار</translation>
     </message>
     <message>
         <source>Video info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الفيديو</translation>
     </message>
     <message>
         <source>Date captured</source>
-        <translation type="unfinished">تاريخ الإلتقاط</translation>
+        <translation>تاريخ الإلتقاط</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>الاسم</translation>
     </message>
 </context>
 </TS>

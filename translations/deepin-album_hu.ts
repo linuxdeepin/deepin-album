@@ -114,7 +114,7 @@
     </message>
     <message>
         <source>Image classification</source>
-        <translation type="unfinished"></translation>
+        <translation>Képosztályozás</translation>
     </message>
 </context>
 <context>
@@ -268,7 +268,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>Osztályozás...</translation>
     </message>
 </context>
 <context>
@@ -345,21 +345,15 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation>
-            <numerusform>%n kép(ek)</numerusform>
-        </translation>
+        <translation><numerusform>%n kép(ek)</numerusform><numerusform>%n kép(ek)</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation>
-            <numerusform>%n videó(k)</numerusform>
-        </translation>
+        <translation><numerusform>%n videó(k)</numerusform><numerusform>%n videó(k)</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items</source>
-        <translation>
-            <numerusform>%n elem(ek)</numerusform>
-        </translation>
+        <translation><numerusform>%n elem(ek)</numerusform><numerusform>%n elem(ek)</numerusform></translation>
     </message>
 </context>
 <context>
@@ -615,7 +609,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>Osztályozás...</translation>
     </message>
 </context>
 <context>
@@ -823,21 +817,15 @@
     </message>
     <message numerus="yes">
         <source>%n photos selected</source>
-        <translation>
-            <numerusform>%n kép(ek) kijelölve</numerusform>
-        </translation>
+        <translation><numerusform>%n kép(ek) kijelölve</numerusform><numerusform>%n kép(ek) kijelölve</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos selected</source>
-        <translation>
-            <numerusform>%n videó kijelölve</numerusform>
-        </translation>
+        <translation><numerusform>%n videó kijelölve</numerusform><numerusform>%n videó kijelölve</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items selected</source>
-        <translation>
-            <numerusform>%n elem(ek) kijelölve</numerusform>
-        </translation>
+        <translation><numerusform>%n elem(ek) kijelölve</numerusform><numerusform>%n elem(ek) kijelölve</numerusform></translation>
     </message>
     <message>
         <source>%1 items imported, %2 items exist already</source>
@@ -845,39 +833,39 @@
     </message>
     <message>
         <source>%1/%2 items classifyed</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2 elem osztályozva</translation>
     </message>
     <message>
         <source>Scenery</source>
-        <translation type="unfinished"></translation>
+        <translation>Tájkép</translation>
     </message>
     <message>
         <source>Food</source>
-        <translation type="unfinished"></translation>
+        <translation>Étel</translation>
     </message>
     <message>
         <source>Humans</source>
-        <translation type="unfinished"></translation>
+        <translation>Emberek</translation>
     </message>
     <message>
         <source>Animals</source>
-        <translation type="unfinished"></translation>
+        <translation>Állatok</translation>
     </message>
     <message>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>Jelenet</translation>
     </message>
     <message>
         <source>Plants</source>
-        <translation type="unfinished"></translation>
+        <translation>Növények</translation>
     </message>
     <message>
         <source>Items</source>
-        <translation type="unfinished"></translation>
+        <translation>Elemek</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>Egyéb</translation>
     </message>
 </context>
 <context>
@@ -900,9 +888,7 @@
     </message>
     <message numerus="yes">
         <source>%n videos found</source>
-        <translation>
-            <numerusform>%n videót sikerült találni</numerusform>
-        </translation>
+        <translation><numerusform>%n videót sikerült találni</numerusform><numerusform>%n videót sikerült találni</numerusform></translation>
     </message>
     <message>
         <source>1 video found</source>
@@ -910,15 +896,11 @@
     </message>
     <message numerus="yes">
         <source>%n items found</source>
-        <translation>
-            <numerusform>%n elemet sikerült találni</numerusform>
-        </translation>
+        <translation><numerusform>%n elemet sikerült találni</numerusform><numerusform>%n elemet sikerült találni</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n photos found</source>
-        <translation>
-            <numerusform>%n képe(ke)t sikerült találni</numerusform>
-        </translation>
+        <translation><numerusform>%n képe(ke)t sikerült találni</numerusform><numerusform>%n képe(ke)t sikerült találni</numerusform></translation>
     </message>
 </context>
 <context>
@@ -933,15 +915,11 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation>
-            <numerusform>%n kép(ek)</numerusform>
-        </translation>
+        <translation><numerusform>%n kép(ek)</numerusform><numerusform>%n kép(ek)</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation>
-            <numerusform>%n videó(k)</numerusform>
-        </translation>
+        <translation><numerusform>%n videó(k)</numerusform><numerusform>%n videó(k)</numerusform></translation>
     </message>
     <message>
         <source>Importing: %1</source>
@@ -1047,21 +1025,15 @@
     </message>
     <message numerus="yes">
         <source>%n photos</source>
-        <translation>
-            <numerusform>%n kép(ek)</numerusform>
-        </translation>
+        <translation><numerusform>%n kép(ek)</numerusform><numerusform>%n kép(ek)</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n videos</source>
-        <translation>
-            <numerusform>%n videó(k)</numerusform>
-        </translation>
+        <translation><numerusform>%n videó(k)</numerusform><numerusform>%n videó(k)</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n items</source>
-        <translation>
-            <numerusform>%n elem(ek)</numerusform>
-        </translation>
+        <translation><numerusform>%n elem(ek)</numerusform><numerusform>%n elem(ek)</numerusform></translation>
     </message>
 </context>
 <context>

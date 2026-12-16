@@ -114,7 +114,7 @@
     </message>
     <message>
         <source>Image classification</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasifikace obrázků</translation>
     </message>
 </context>
 <context>
@@ -268,7 +268,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasifikace...</translation>
     </message>
 </context>
 <context>
@@ -621,7 +621,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasifikace...</translation>
     </message>
 </context>
 <context>
@@ -857,39 +857,39 @@
     </message>
     <message>
         <source>%1/%2 items classifyed</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasifikováno %1/%2 položek</translation>
     </message>
     <message>
         <source>Scenery</source>
-        <translation type="unfinished"></translation>
+        <translation>Krajina</translation>
     </message>
     <message>
         <source>Food</source>
-        <translation type="unfinished"></translation>
+        <translation>Jídlo</translation>
     </message>
     <message>
         <source>Humans</source>
-        <translation type="unfinished"></translation>
+        <translation>Lidé</translation>
     </message>
     <message>
         <source>Animals</source>
-        <translation type="unfinished"></translation>
+        <translation>Zvířata</translation>
     </message>
     <message>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>Scéna</translation>
     </message>
     <message>
         <source>Plants</source>
-        <translation type="unfinished"></translation>
+        <translation>Rostliny</translation>
     </message>
     <message>
         <source>Items</source>
-        <translation type="unfinished"></translation>
+        <translation>Položky</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>Jiný</translation>
     </message>
 </context>
 <context>
@@ -933,9 +933,9 @@
     <message numerus="yes">
         <source>%n photos found</source>
         <translation>
-            <numerusform>Nalezena %1 fotka</numerusform>
-            <numerusform>Nalezeno %1 fotek</numerusform>
-            <numerusform>Nalezeno %1 fotek</numerusform>
+            <numerusform>Nalezena %n fotka</numerusform>
+            <numerusform>Nalezeno %n fotek</numerusform>
+            <numerusform>Nalezeno %n fotek</numerusform>
         </translation>
     </message>
 </context>
