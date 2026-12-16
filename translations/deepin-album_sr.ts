@@ -110,11 +110,11 @@
     </message>
     <message>
         <source>The files will be permanently deleted after the days shown on them</source>
-        <translation type="unfinished"></translation>
+        <translation>Датотеке ће бити трајно избрисане пошто прође број дана приказан на њима</translation>
     </message>
     <message>
         <source>Image classification</source>
-        <translation type="unfinished"></translation>
+        <translation>Класификација слика</translation>
     </message>
 </context>
 <context>
@@ -207,19 +207,19 @@
     <name>DBManager</name>
     <message>
         <source>Screen Capture</source>
-        <translation type="unfinished"></translation>
+        <translation>Снимак екрана</translation>
     </message>
     <message>
         <source>Camera</source>
-        <translation type="unfinished"></translation>
+        <translation>Камера</translation>
     </message>
     <message>
         <source>Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>Цртање</translation>
     </message>
     <message>
         <source>(copy)</source>
-        <translation type="unfinished"></translation>
+        <translation>(копија)</translation>
     </message>
 </context>
 <context>
@@ -268,7 +268,7 @@
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>Класификовање...</translation>
     </message>
 </context>
 <context>
@@ -283,35 +283,35 @@
     </message>
     <message>
         <source>Are you sure you want to permanently delete this file?</source>
-        <translation type="unfinished"></translation>
+        <translation>Да ли сте сигурни да желите трајно да избришете ову датотеку?</translation>
     </message>
     <message>
         <source>You cannot restore it any longer</source>
-        <translation type="unfinished"></translation>
+        <translation>Више не можете да га вратите</translation>
     </message>
     <message>
         <source>Are you sure you want to permanently delete %1 files?</source>
-        <translation type="unfinished"></translation>
+        <translation>Да ли сте сигурни да желите трајно да избришете %1 датотека?</translation>
     </message>
     <message>
         <source>You cannot restore them any longer</source>
-        <translation type="unfinished"></translation>
+        <translation>Више не можете да их вратите</translation>
     </message>
     <message>
         <source>Are you sure you want to delete this file locally?</source>
-        <translation type="unfinished"></translation>
+        <translation>Да ли сте сигурни да желите локално да избришете ову датотеку?</translation>
     </message>
     <message>
         <source>You can restore it in the trash</source>
-        <translation type="unfinished"></translation>
+        <translation>Можете га вратити из смећа</translation>
     </message>
     <message>
         <source>Are you sure you want to delete %1 files locally?</source>
-        <translation type="unfinished"></translation>
+        <translation>Да ли сте сигурни да желите локално да избришете %1 датотека?</translation>
     </message>
     <message>
         <source>You can restore them in the trash</source>
-        <translation type="unfinished"></translation>
+        <translation>Можете их вратити из смећа</translation>
     </message>
 </context>
 <context>
@@ -326,7 +326,7 @@
     </message>
     <message>
         <source>Image info</source>
-        <translation type="unfinished"></translation>
+        <translation>Својства слике</translation>
     </message>
 </context>
 <context>
@@ -581,11 +581,11 @@
     </message>
     <message>
         <source>Export photos</source>
-        <translation type="unfinished"></translation>
+        <translation>Извези фотографије</translation>
     </message>
     <message>
         <source>Import photos/videos</source>
-        <translation type="unfinished"></translation>
+        <translation>Увези фотографије/видео записе</translation>
     </message>
     <message>
         <source>Delete</source>
@@ -593,35 +593,35 @@
     </message>
     <message>
         <source>Photo/Video info</source>
-        <translation type="unfinished"></translation>
+        <translation>Информације о фотографији/видеу</translation>
     </message>
     <message>
         <source>Import photos and videos</source>
-        <translation type="unfinished"></translation>
+        <translation>Увези фотографије и видео записе</translation>
     </message>
     <message>
         <source>Import folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Увези фасцикле</translation>
     </message>
     <message>
         <source>Import interrupted</source>
-        <translation type="unfinished"></translation>
+        <translation>Увоз прекинут</translation>
     </message>
     <message>
         <source>Cannot add this path, please try another one</source>
-        <translation type="unfinished"></translation>
+        <translation>Није могуће додати ову путању, покушајте другу</translation>
     </message>
     <message>
         <source>The path already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Путања већ постоји</translation>
     </message>
     <message>
         <source>Failed to restore %1 files: file name too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Враћање %1 датотека није успело: назив датотеке је предугачак</translation>
     </message>
     <message>
         <source>Classifying...</source>
-        <translation type="unfinished"></translation>
+        <translation>Класификовање...</translation>
     </message>
 </context>
 <context>
@@ -708,7 +708,7 @@
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Име</translation>
     </message>
 </context>
 <context>
@@ -857,39 +857,39 @@
     </message>
     <message>
         <source>%1/%2 items classifyed</source>
-        <translation type="unfinished"></translation>
+        <translation>Класификовано %1/%2 ставки</translation>
     </message>
     <message>
         <source>Scenery</source>
-        <translation type="unfinished"></translation>
+        <translation>Пејзаж</translation>
     </message>
     <message>
         <source>Food</source>
-        <translation type="unfinished"></translation>
+        <translation>Храна</translation>
     </message>
     <message>
         <source>Humans</source>
-        <translation type="unfinished"></translation>
+        <translation>Људи</translation>
     </message>
     <message>
         <source>Animals</source>
-        <translation type="unfinished"></translation>
+        <translation>Животиње</translation>
     </message>
     <message>
         <source>Scene</source>
-        <translation type="unfinished"></translation>
+        <translation>Сцена</translation>
     </message>
     <message>
         <source>Plants</source>
-        <translation type="unfinished"></translation>
+        <translation>Биљке</translation>
     </message>
     <message>
         <source>Items</source>
-        <translation type="unfinished"></translation>
+        <translation>Ставке</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished"></translation>
+        <translation>Остало</translation>
     </message>
 </context>
 <context>
@@ -932,11 +932,7 @@
     </message>
     <message numerus="yes">
         <source>%n photos found</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
+        <translation><numerusform>Нађена %n фотографија</numerusform><numerusform>Нађене %n фотографије</numerusform><numerusform>Нађено %n фотографија</numerusform></translation>
     </message>
 </context>
 <context>
@@ -967,11 +963,11 @@
     </message>
     <message>
         <source>Importing: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Увоз: %1</translation>
     </message>
     <message>
         <source>Exporting: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Извоз: %1</translation>
     </message>
 </context>
 <context>
@@ -1100,19 +1096,19 @@
     </message>
     <message>
         <source>Codec info</source>
-        <translation type="unfinished"></translation>
+        <translation>Подаци кодека</translation>
     </message>
     <message>
         <source>Audio info</source>
-        <translation type="unfinished"></translation>
+        <translation>Аудио подаци</translation>
     </message>
     <message>
         <source>Video CodecID</source>
-        <translation type="unfinished"></translation>
+        <translation>Видео кодек</translation>
     </message>
     <message>
         <source>Video CodeRate</source>
-        <translation type="unfinished"></translation>
+        <translation>Брзина кода</translation>
     </message>
     <message>
         <source>FPS</source>
@@ -1120,7 +1116,7 @@
     </message>
     <message>
         <source>Proportion</source>
-        <translation type="unfinished"></translation>
+        <translation>Размера</translation>
     </message>
     <message>
         <source>Resolution</source>
@@ -1128,27 +1124,27 @@
     </message>
     <message>
         <source>Audio CodecID</source>
-        <translation type="unfinished"></translation>
+        <translation>Аудио кодек</translation>
     </message>
     <message>
         <source>Audio CodeRate</source>
-        <translation type="unfinished"></translation>
+        <translation>Брзина кода</translation>
     </message>
     <message>
         <source>Audio digit</source>
-        <translation type="unfinished"></translation>
+        <translation>Дигит. звук</translation>
     </message>
     <message>
         <source>Channels</source>
-        <translation type="unfinished"></translation>
+        <translation>Канали</translation>
     </message>
     <message>
         <source>Channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Канал</translation>
     </message>
     <message>
         <source>Sampling</source>
-        <translation type="unfinished"></translation>
+        <translation>Узорковање</translation>
     </message>
     <message>
         <source>Date modified</source>
@@ -1180,7 +1176,7 @@
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Име</translation>
     </message>
 </context>
 </TS>
