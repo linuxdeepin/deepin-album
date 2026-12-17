@@ -36,6 +36,7 @@ add_executable(test_thumbnailview
     test_ItemViewAdapter.cpp
     test_RubberBand.cpp
     test_QImageItemExtended.cpp
+    test_PositionerSignals.cpp
 )
 
 target_compile_definitions(test_thumbnailview PRIVATE BUILD_TESTING)
