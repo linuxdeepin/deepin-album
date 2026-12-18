@@ -477,3 +477,161 @@ TEST_F(AlbumControlTargetsTest, GetDeviceAlbumInfoCountAsync_UncachedDevice_NoEm
     // Assert
     EXPECT_EQ(spy.count(), 0);
 }
+
+// ============ shouldRetryVideo ============
+
+#include <QTemporaryFile>
+#include <QFileInfo>
+
+// First call: file size recorded, returns true
+TEST_F(AlbumControlTargetsTest, ShouldRetryVideo_FirstCall_ReturnsTrue)
+{
+    auto ac = createAC();
+    QTemporaryFile tmpFile;
+    ASSERT_TRUE(tmpFile.open());
+    tmpFile.write("testdata", 8);
+    tmpFile.close();
+    QString path = tmpFile.fileName();
+
+    EXPECT_TRUE(ac->shouldRetryVideo(path));
+    EXPECT_TRUE(ac->m_videoStableSize.contains(path));
+    EXPECT_FALSE(ac->m_videoStableCount.contains(path));
+}
+
+// Size change: resets count, returns true
+TEST_F(AlbumControlTargetsTest, ShouldRetryVideo_SizeChange_ResetsAndReturnsTrue)
+{
+    auto ac = createAC();
+    QTemporaryFile tmpFile;
+    ASSERT_TRUE(tmpFile.open());
+    tmpFile.write("data", 4);
+    tmpFile.close();
+    QString path = tmpFile.fileName();
+
+    ac->shouldRetryVideo(path);
+    EXPECT_TRUE(ac->m_videoStableSize.contains(path));
+
+    // Change file size
+    tmpFile.open();
+    tmpFile.write("more data here!!", 16);
+    tmpFile.close();
+
+    EXPECT_TRUE(ac->shouldRetryVideo(path));
+    EXPECT_FALSE(ac->m_videoStableCount.contains(path));
+    EXPECT_EQ(ac->m_videoStableSize.value(path), QFileInfo(path).size());
+}
+
+// Size unchanged: count increments, returns true until limit
+TEST_F(AlbumControlTargetsTest, ShouldRetryVideo_StableCountIncrement_ReturnsTrueUntilLimit)
+{
+    auto ac = createAC();
+    QTemporaryFile tmpFile;
+    ASSERT_TRUE(tmpFile.open());
+    tmpFile.write("stable", 6);
+    tmpFile.close();
+    QString path = tmpFile.fileName();
+
+    // Call 1: size recorded, returns true (count removed)
+    EXPECT_TRUE(ac->shouldRetryVideo(path));
+
+    // Call 2: same size, count = 0+1 = 1 < 3 → true
+    EXPECT_TRUE(ac->shouldRetryVideo(path));
+    EXPECT_EQ(ac->m_videoStableCount.value(path, 0), 1);
+
+    // Call 3: same size, count = 1+1 = 2 < 3 → true
+    EXPECT_TRUE(ac->shouldRetryVideo(path));
+    EXPECT_EQ(ac->m_videoStableCount.value(path, 0), 2);
+}
+
+// Size unchanged, count reaches limit: returns false and cleans up
+TEST_F(AlbumControlTargetsTest, ShouldRetryVideo_StableCountReachesLimit_ReturnsFalseAndCleansUp)
+{
+    auto ac = createAC();
+    QTemporaryFile tmpFile;
+    ASSERT_TRUE(tmpFile.open());
+    tmpFile.write("stable", 6);
+    tmpFile.close();
+    QString path = tmpFile.fileName();
+
+    // Calls 1-3: returns true
+    ac->shouldRetryVideo(path);
+    ac->shouldRetryVideo(path);
+    ac->shouldRetryVideo(path);
+
+    // Call 4: count = 2+1 = 3, not < 3 → false, cleanup
+    EXPECT_FALSE(ac->shouldRetryVideo(path));
+    EXPECT_FALSE(ac->m_videoStableSize.contains(path));
+    EXPECT_FALSE(ac->m_videoStableCount.contains(path));
+}
+
+// Non-existent file: size is 0, first call records 0, second call with size 0 → count increment
+TEST_F(AlbumControlTargetsTest, ShouldRetryVideo_NonExistentFile_HandlesZeroSize)
+{
+    auto ac = createAC();
+    QString path = "/nonexistent/video/file.mp4";
+
+    // First call: QFileInfo(path).size() = 0, m_videoStableSize default 0 → 0 == 0 → not size change
+    // Actually default value is 0, currentSize is 0, so 0 != 0 is false → goes to count branch
+    // count = 0+1 = 1 < 3 → true
+    EXPECT_TRUE(ac->shouldRetryVideo(path));
+    EXPECT_EQ(ac->m_videoStableCount.value(path, 0), 1);
+}
+
+// ============ getAllBlockDeviceName ============
+
+static QStringList g_blockDeviceIds;
+
+// Non-empty device list: clears map and populates with device names
+TEST_F(AlbumControlTargetsTest, GetAllBlockDeviceName_ClearsMapAndPopulates)
+{
+    auto ac = createAC();
+    ac->m_blkPath2DeviceNameMap.insert("/old/mount", "Old Device");
+
+    g_blockDeviceIds = {"dev1", "dev2"};
+    g_deviceInfo.clear();
+    g_deviceInfo["MountPoints"] = QStringList{"/media/usb1"};
+    g_deviceInfo["IdLabel"] = "MyUSB";
+    g_deviceInfo["SizeTotal"] = (qulonglong)1000000;
+    g_deviceInfo["IdType"] = "ext4";
+
+    stub.set_lamda(ADDR(DeviceHelper, getBlockDeviceIds),
+        [](DeviceHelper *) -> QStringList { return g_blockDeviceIds; });
+
+    ac->getAllBlockDeviceName();
+
+    EXPECT_FALSE(ac->m_blkPath2DeviceNameMap.contains("/old/mount"));
+    EXPECT_TRUE(ac->m_blkPath2DeviceNameMap.contains("/media/usb1"));
+    EXPECT_EQ(ac->m_blkPath2DeviceNameMap.value("/media/usb1").toStdString(), "MyUSB");
+}
+
+// Empty device list: clears map only
+TEST_F(AlbumControlTargetsTest, GetAllBlockDeviceName_EmptyDeviceList_ClearsMapOnly)
+{
+    auto ac = createAC();
+    ac->m_blkPath2DeviceNameMap.insert("/old/mount", "Old Device");
+
+    g_blockDeviceIds = {};
+    stub.set_lamda(ADDR(DeviceHelper, getBlockDeviceIds),
+        [](DeviceHelper *) -> QStringList { return g_blockDeviceIds; });
+
+    ac->getAllBlockDeviceName();
+
+    EXPECT_TRUE(ac->m_blkPath2DeviceNameMap.isEmpty());
+}
+
+// Empty device info: updateBlockDeviceName returns early, map stays cleared
+TEST_F(AlbumControlTargetsTest, GetAllBlockDeviceName_EmptyDeviceInfo_MapClearedNoEntries)
+{
+    auto ac = createAC();
+    ac->m_blkPath2DeviceNameMap.insert("/old/mount", "Old Device");
+
+    g_blockDeviceIds = {"dev1"};
+    g_deviceInfo.clear();
+
+    stub.set_lamda(ADDR(DeviceHelper, getBlockDeviceIds),
+        [](DeviceHelper *) -> QStringList { return g_blockDeviceIds; });
+
+    ac->getAllBlockDeviceName();
+
+    EXPECT_TRUE(ac->m_blkPath2DeviceNameMap.isEmpty());
+}
