@@ -36,6 +36,7 @@ add_executable(test_thumbnailview
     test_ItemViewAdapter.cpp
     test_RubberBand.cpp
     test_QImageItemExtended.cpp
+    test_QImageItemGeometry.cpp
     test_PositionerSignals.cpp
 )
 
