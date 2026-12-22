@@ -15,4 +15,5 @@ add_album_gtest(test_imagedata
     test_PathViewProxyModelDeep.cpp
     test_TextureFactoryForImage.cpp
     test_PathViewProxyModelPrivate.cpp
+    test_LoadImageInfoRunnable.cpp
 )

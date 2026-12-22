@@ -6,4 +6,5 @@ add_album_gtest(test_mouseevent
     test_KDeclarativeMouseEvent.cpp
     test_KDeclarativeWheelEvent.cpp
     test_ScreenForGlobalPos.cpp
+    test_MouseEventListenerUngrab.cpp
 )
