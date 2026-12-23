@@ -1614,13 +1614,20 @@ void DBManager::checkDatabase()
     }
     m_query = new QSqlQuery(db);
 
-    // WAL 模式下读写互不阻塞，提交也只需追加日志；配合 synchronous=NORMAL
-    // 在 WAL 模式下仍能保证数据库不损坏，可显著加快批量导入/删除
-    if (!m_query->exec("PRAGMA journal_mode=WAL")) {
+    // WAL 模式下每次提交只需顺序追加并同步一次日志，比默认的回滚日志模式少一半左右的
+    // 磁盘同步开销，可加快导入/删除时的大量小事务。保持默认的 synchronous=FULL，
+    // 提交返回时数据已落盘（例如回收站记录删除后才会删除对应的恢复文件）。
+    // 某些环境（如网络文件系统、内存数据库）无法启用 WAL，此时 SQLite 会返回实际模式，
+    // 继续使用原来的日志模式即可。
+    if (m_query->exec("PRAGMA journal_mode=WAL") && m_query->next()) {
+        const QString mode = m_query->value(0).toString();
+        if (mode.compare(QLatin1String("wal"), Qt::CaseInsensitive) != 0) {
+            qCInfo(albumLog) << "WAL journal mode not available, using:" << mode;
+        }
+    } else {
         qCWarning(albumLog) << "Failed to enable WAL:" << m_query->lastError().text();
-    } else if (!m_query->exec("PRAGMA synchronous=NORMAL")) {
-        qCWarning(albumLog) << "Failed to set synchronous mode:" << m_query->lastError().text();
     }
+    m_query->finish();
 
     // 创建Table的语句都是加了IF NOT EXISTS的，直接运行就可以了
     // 注释里面的是实际我们希望的类型，而下面的SQL语句是SQLite3接受的类型
