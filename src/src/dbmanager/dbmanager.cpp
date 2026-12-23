@@ -1940,14 +1940,17 @@ void DBManager::checkDatabase()
         qCWarning(albumLog) << "Failed to create trash_hash_index:" << m_query->lastError().text();
     }
 
-    // 几乎所有视图都按 Time / ImportTime 排序或筛选（时间线、年/月/日视图、首屏 LIMIT 80），
+    // 几乎所有视图都按 Time 排序或筛选（时间线、年/月/日视图、首屏 LIMIT 80），
     // 没有索引时每次都要全表扫描加排序
     if (!m_query->exec("CREATE INDEX IF NOT EXISTS image_time_index ON ImageTable3 (Time)")) {
         qCWarning(albumLog) << "Failed to create image_time_index:" << m_query->lastError().text();
     }
 
-    if (!m_query->exec("CREATE INDEX IF NOT EXISTS image_importtime_index ON ImageTable3 (ImportTime)")) {
-        qCWarning(albumLog) << "Failed to create image_importtime_index:" << m_query->lastError().text();
+    // 导入时间线按"分钟"分组查询（getInfosByImportTimeline 中的 STRFTIME 表达式），
+    // 普通的 ImportTime 列索引无法用于该条件，这里建立与查询表达式一致的表达式索引
+    if (!m_query->exec("CREATE INDEX IF NOT EXISTS image_importminute_index ON ImageTable3 "
+                       "(STRFTIME('%Y-%m-%d %H:%M', ImportTime))")) {
+        qCWarning(albumLog) << "Failed to create image_importminute_index:" << m_query->lastError().text();
     }
 
     //新版删除需求的数据表策略

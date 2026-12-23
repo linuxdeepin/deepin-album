@@ -358,6 +358,21 @@ TEST_F(DBManagerExtraTest, GetInfosByImportTimeline_ReturnsMatchingImages)
     EXPECT_GE(result.size(), 1);
 }
 
+TEST_F(DBManagerExtraTest, GetInfosByImportTimeline_FilterUsesExpressionIndex)
+{
+    // getInfosByImportTimeline() filters on STRFTIME(..., ImportTime); a plain column
+    // index cannot serve that, so checkDatabase() creates a matching expression index.
+    QSqlQuery q(QSqlDatabase::database());
+    ASSERT_TRUE(q.exec("EXPLAIN QUERY PLAN SELECT FilePath, FileType, ClassName FROM ImageTable3 "
+                       "WHERE STRFTIME(\"%Y-%m-%d %H:%M\", ImportTime) = STRFTIME(\"%Y-%m-%d %H:%M\", '2024-06-15T10:30') "
+                       "ORDER BY Time DESC"));
+    QString plan;
+    while (q.next()) {
+        plan += q.value(3).toString() + "\n";
+    }
+    EXPECT_TRUE(plan.contains("image_importminute_index")) << plan.toStdString();
+}
+
 // ---- getInfoByPath ----
 TEST_F(DBManagerExtraTest, GetInfoByPath_NonexistentReturnsEmpty)
 {
@@ -1178,9 +1193,13 @@ TEST_F(DBManagerExtraTest, GetInfosByDay_ExcludesAdjacentDaysAndKeepsInsertOrder
 {
     // The day lookup is an indexed range query; make sure the range bounds are exact
     // (midnight on both sides) and the rows keep the original insertion order.
+    // The same-day rows are inserted in an order that is neither ascending nor
+    // descending by time, so a time-sorted result would fail the assertions.
     DBImgInfoList infos;
     infos << makeImgInfo2("/extra/boundary_prev.jpg", ItemTypePic, QString(),
                           QDateTime(QDate(2024, 6, 14), QTime(23, 59, 59, 999)));
+    infos << makeImgInfo2("/extra/boundary_noon.jpg", ItemTypePic, QString(),
+                          QDateTime(QDate(2024, 6, 15), QTime(12, 0)));
     infos << makeImgInfo2("/extra/boundary_late.jpg", ItemTypePic, QString(),
                           QDateTime(QDate(2024, 6, 15), QTime(23, 59, 59, 999)));
     infos << makeImgInfo2("/extra/boundary_early.jpg", ItemTypePic, QString(),
@@ -1190,22 +1209,32 @@ TEST_F(DBManagerExtraTest, GetInfosByDay_ExcludesAdjacentDaysAndKeepsInsertOrder
     m_db->insertImgInfos(infos);
 
     DBImgInfoList result = m_db->getInfosByDay("2024-06-15");
-    ASSERT_EQ(result.size(), 2);
-    EXPECT_EQ(result.at(0).filePath, "/extra/boundary_late.jpg");
-    EXPECT_EQ(result.at(1).filePath, "/extra/boundary_early.jpg");
+    ASSERT_EQ(result.size(), 3);
+    EXPECT_EQ(result.at(0).filePath, "/extra/boundary_noon.jpg");
+    EXPECT_EQ(result.at(1).filePath, "/extra/boundary_late.jpg");
+    EXPECT_EQ(result.at(2).filePath, "/extra/boundary_early.jpg");
 
     QStringList paths = m_db->getDayPaths("2024-06-15");
-    EXPECT_EQ(paths, QStringList({"file:///extra/boundary_late.jpg", "file:///extra/boundary_early.jpg"}));
+    EXPECT_EQ(paths, QStringList({"file:///extra/boundary_noon.jpg",
+                                  "file:///extra/boundary_late.jpg",
+                                  "file:///extra/boundary_early.jpg"}));
 }
 
 TEST_F(DBManagerExtraTest, GetInfoByPath_PathWithDoubleQuote)
 {
-    // Lookups bind the path instead of splicing it into the SQL text
+    // Lookups bind the path instead of splicing it into the SQL text.
+    // Another row with a different time makes sure the lookup matches the path
+    // rather than returning an arbitrary row.
     const QString path = "/extra/quote\"name.jpg";
-    insertTestImage(path);
+    const QDateTime time(QDate(2023, 3, 4), QTime(5, 6, 7));
+    DBImgInfoList infos;
+    infos << makeImgInfo2("/extra/other.jpg", ItemTypePic, QString(),
+                          QDateTime(QDate(2024, 6, 15), QTime(10, 30)));
+    infos << makeImgInfo2(path, ItemTypePic, QString(), time);
+    m_db->insertImgInfos(infos);
 
     EXPECT_EQ(m_db->getInfoByPath(path).filePath, path);
-    EXPECT_TRUE(m_db->getFileImportTime(path).isValid());
+    EXPECT_EQ(m_db->getFileImportTime(path), time);
 }
 
 TEST_F(DBManagerExtraTest, GetInfosByDay_NonMatchingDayReturnsEmpty)
