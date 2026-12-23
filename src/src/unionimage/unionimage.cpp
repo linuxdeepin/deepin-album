@@ -404,8 +404,10 @@ UNIONIMAGESHARED_EXPORT bool loadStaticImageFromFile(const QString &path, QImage
         errorMsg = "error file!";
         return false;
     }
-    QMap<QString, QString> dataMap = getAllMetaData(path);
-    QString file_suffix_upper = dataMap.value("FileFormat").toUpper();
+    // Only the format is needed here. getAllMetaData() would also open a
+    // QImageReader and parse the whole EXIF block on every load (thumbnails
+    // included), and its "FileFormat" entry is exactly getFileFormat(path).
+    QString file_suffix_upper = getFileFormat(path).toUpper();
 
     QByteArray temp_path;
     temp_path.append(path.toUtf8());
@@ -1094,13 +1096,15 @@ UNIONIMAGESHARED_EXPORT bool isImage(const QString &path)
     bool bRet = false;
     //路径为空直接跳出
     if (!path.isEmpty()) {
+        auto isImageMime = [](const QMimeType &mt) {
+            const QString name = mt.name();
+            return name.startsWith("image/") || name.startsWith("video/x-mng");
+        };
         QMimeDatabase db;
-        QMimeType mt = db.mimeTypeForFile(path, QMimeDatabase::MatchContent);
-        QMimeType mt1 = db.mimeTypeForFile(path, QMimeDatabase::MatchExtension);
-        if (mt.name().startsWith("image/") || mt.name().startsWith("video/x-mng") ||
-                mt1.name().startsWith("image/") || mt1.name().startsWith("video/x-mng")) {
-            bRet = true;
-        }
+        // 先按扩展名判断（无需读文件），只有扩展名无法确认时才读取文件内容判断，
+        // 结果与同时做两种判断取“或”一致，但避免了对每个文件都打开读取
+        bRet = isImageMime(db.mimeTypeForFile(path, QMimeDatabase::MatchExtension))
+               || isImageMime(db.mimeTypeForFile(path, QMimeDatabase::MatchContent));
     }
     qCDebug(albumLog) << "File is an image:" << bRet;
     return bRet;
