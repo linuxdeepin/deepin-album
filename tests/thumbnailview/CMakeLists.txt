@@ -29,6 +29,7 @@ add_executable(test_thumbnailview
     test_ThumbnailModel.cpp
     test_ThumbnailModelExtended.cpp
     test_ThumbnailModelSelectUrls.cpp
+    test_ThumbnailModelSelection.cpp
     test_Positioner.cpp
     test_PositionerExtended.cpp
     test_QImageItem.cpp
