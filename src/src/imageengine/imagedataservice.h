@@ -22,6 +22,7 @@
 #define IMAGEDATASERVICE_H
 
 #include <QObject>
+#include <QHash>
 #include <QMap>
 #include <QUrl>
 #include <QMutex>
@@ -85,7 +86,10 @@ private:
     //图片数据锁
     QMutex m_imgDataMutex;
     //QString:原图路径 QImage:缩略图
-    std::deque<std::pair<QString, QImage>> m_AllImageMap;
+    // 用哈希表做 O(1) 查找（缩略图绘制时会频繁查询），m_imageOrder 记录插入顺序，
+    // 超过上限时按先进先出淘汰，与原来 deque 的行为一致
+    QHash<QString, QImage> m_AllImageMap;
+    std::deque<QString> m_imageOrder;
     QMap<QString, QString> m_movieDurationStrMap;
 
     //加载模式控制
