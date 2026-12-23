@@ -1174,6 +1174,40 @@ TEST_F(DBManagerExtraTest, GetInfosByDay_ReturnsInfosForDay)
     }
 }
 
+TEST_F(DBManagerExtraTest, GetInfosByDay_ExcludesAdjacentDaysAndKeepsInsertOrder)
+{
+    // The day lookup is an indexed range query; make sure the range bounds are exact
+    // (midnight on both sides) and the rows keep the original insertion order.
+    DBImgInfoList infos;
+    infos << makeImgInfo2("/extra/boundary_prev.jpg", ItemTypePic, QString(),
+                          QDateTime(QDate(2024, 6, 14), QTime(23, 59, 59, 999)));
+    infos << makeImgInfo2("/extra/boundary_late.jpg", ItemTypePic, QString(),
+                          QDateTime(QDate(2024, 6, 15), QTime(23, 59, 59, 999)));
+    infos << makeImgInfo2("/extra/boundary_early.jpg", ItemTypePic, QString(),
+                          QDateTime(QDate(2024, 6, 15), QTime(0, 0)));
+    infos << makeImgInfo2("/extra/boundary_next.jpg", ItemTypePic, QString(),
+                          QDateTime(QDate(2024, 6, 16), QTime(0, 0)));
+    m_db->insertImgInfos(infos);
+
+    DBImgInfoList result = m_db->getInfosByDay("2024-06-15");
+    ASSERT_EQ(result.size(), 2);
+    EXPECT_EQ(result.at(0).filePath, "/extra/boundary_late.jpg");
+    EXPECT_EQ(result.at(1).filePath, "/extra/boundary_early.jpg");
+
+    QStringList paths = m_db->getDayPaths("2024-06-15");
+    EXPECT_EQ(paths, QStringList({"file:///extra/boundary_late.jpg", "file:///extra/boundary_early.jpg"}));
+}
+
+TEST_F(DBManagerExtraTest, GetInfoByPath_PathWithDoubleQuote)
+{
+    // Lookups bind the path instead of splicing it into the SQL text
+    const QString path = "/extra/quote\"name.jpg";
+    insertTestImage(path);
+
+    EXPECT_EQ(m_db->getInfoByPath(path).filePath, path);
+    EXPECT_TRUE(m_db->getFileImportTime(path).isValid());
+}
+
 TEST_F(DBManagerExtraTest, GetInfosByDay_NonMatchingDayReturnsEmpty)
 {
     insertTestImage("/extra/infobyday_nomatch.jpg");
