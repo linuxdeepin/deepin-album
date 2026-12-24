@@ -32,6 +32,7 @@ add_executable(test_unionimage
     test_exifreader_extended.cpp
     test_imageutils_extra.cpp
     test_baseutils_extra.cpp
+    test_UnionImageCanSave.cpp
 )
 
 target_include_directories(test_unionimage PRIVATE
