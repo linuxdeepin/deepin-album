@@ -24,7 +24,8 @@
 using namespace stub_ext;
 
 // Typedefs to avoid commas inside ACCESS_PRIVATE_* macro arguments
-using ImageMapType = std::deque<std::pair<QString, QImage>>;
+using ImageMapType = QHash<QString, QImage>;
+using ImageOrderType = std::deque<QString>;
 using MovieDurationMapType = QMap<QString, QString>;
 using GetImageReturnType = std::pair<QImage, bool>;
 
@@ -36,6 +37,7 @@ ACCESS_PRIVATE_FUN(ImageDataService, void(const QString &), removeThumbnailFile)
 
 // Access private fields for test cleanup
 ACCESS_PRIVATE_FIELD(ImageDataService, ImageMapType, m_AllImageMap)
+ACCESS_PRIVATE_FIELD(ImageDataService, ImageOrderType, m_imageOrder)
 ACCESS_PRIVATE_FIELD(ImageDataService, MovieDurationMapType, m_movieDurationStrMap)
 ACCESS_PRIVATE_FIELD(ImageDataService, std::atomic_int, m_loadMode)
 
@@ -82,6 +84,7 @@ protected:
 
         // Clean up singleton state between tests
         access_private_field::ImageDataServicem_AllImageMap(*svc).clear();
+        access_private_field::ImageDataServicem_imageOrder(*svc).clear();
         access_private_field::ImageDataServicem_movieDurationStrMap(*svc).clear();
         access_private_field::ImageDataServicem_loadMode(*svc) = 0;
 
