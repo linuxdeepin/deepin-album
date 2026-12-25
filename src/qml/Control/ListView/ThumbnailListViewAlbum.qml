@@ -898,6 +898,8 @@ FocusScope {
 
         MenuSeparator {
             visible: thumnailListType !== Album.Types.ThumbnailTrash
+                     && (menuItemStates.canView || menuItemStates.canFullScreen
+                         || menuItemStates.canPrint || menuItemStates.canSlideShow)
             height: visible ? undefined : 0
         }
 
