@@ -5,8 +5,8 @@
 // 用例计数声明（self-check-structural 验证此块）：
 // | method | level | factors | min | actual |
 // |--------|-------|---------|-----|--------|
-// | enableForward | low | 2 | 1 | 1 |
-// | enableBackward | low | 2 | 1 | 1 |
+// | enableForward | low | 2 | 1 | 3 |
+// | enableBackward | low | 2 | 1 | 3 |
 // | setEnableForward | mid | complexity:3 | 2 | 3 |
 // | setEnableBackward | mid | complexity:3 | 2 | 3 |
 // | setTarget | mid | complexity:5 | 2 | 3 |
@@ -66,9 +66,43 @@ TEST_F(PathViewRangeHandlerPropertyTest, EnableForward_DefaultReturnsTrue)
     EXPECT_TRUE(m_handler->enableForward());
 }
 
+// Getter returns true after explicitly setting to true (no change from default)
+TEST_F(PathViewRangeHandlerPropertyTest, EnableForward_AfterSetTrue_StillTrue)
+{
+    m_handler->setEnableForward(true);
+    EXPECT_TRUE(m_handler->enableForward());
+}
+
+// Getter returns false after setting to false, then true again after toggle
+TEST_F(PathViewRangeHandlerPropertyTest, EnableForward_AfterSetFalse_ReturnsFalse)
+{
+    m_handler->setEnableForward(false);
+    EXPECT_FALSE(m_handler->enableForward());
+
+    m_handler->setEnableForward(true);
+    EXPECT_TRUE(m_handler->enableForward());
+}
+
 // Getter returns default value (true)
 TEST_F(PathViewRangeHandlerPropertyTest, EnableBackward_DefaultReturnsTrue)
 {
+    EXPECT_TRUE(m_handler->enableBackward());
+}
+
+// Getter returns true after explicitly setting to true (no change from default)
+TEST_F(PathViewRangeHandlerPropertyTest, EnableBackward_AfterSetTrue_StillTrue)
+{
+    m_handler->setEnableBackward(true);
+    EXPECT_TRUE(m_handler->enableBackward());
+}
+
+// Getter returns false after setting to false, then true again after toggle
+TEST_F(PathViewRangeHandlerPropertyTest, EnableBackward_AfterSetFalse_ReturnsFalse)
+{
+    m_handler->setEnableBackward(false);
+    EXPECT_FALSE(m_handler->enableBackward());
+
+    m_handler->setEnableBackward(true);
     EXPECT_TRUE(m_handler->enableBackward());
 }
 
