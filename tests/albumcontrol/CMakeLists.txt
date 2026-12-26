@@ -113,3 +113,6 @@ target_link_libraries(test_albumcontrol_targets PRIVATE
 gtest_discover_tests(test_albumcontrol_targets
     PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
 )
+
+# ---- Geometry helper method unit tests ----
+add_album_gtest(test_albumcontrol_geometry test_AlbumControlGeometry.cpp)
