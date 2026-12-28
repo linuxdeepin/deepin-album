@@ -469,7 +469,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="56"/>
         <source>Are you sure you want to permanently delete this file?</source>
-        <translation>Är du säker på att du vill permanentradera filen?</translation>
+        <translation>Är du säker på att du vill radera permanent filen?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="57"/>
@@ -479,7 +479,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="59"/>
         <source>Are you sure you want to permanently delete %1 files?</source>
-        <translation>Är du säker på att du vill permanentradera %1 filer?</translation>
+        <translation>Är du säker på att du vill radera permanent %1 filer?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="60"/>
@@ -1432,7 +1432,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="66"/>
         <source>Cannot move &quot;%1&quot; to the trash. Do you want to permanently delete it?</source>
-        <translation>Det går inte att flytta ”%1” till papperskorgen. Vill du permanentradera den?</translation>
+        <translation>Det går inte att flytta ”%1” till papperskorgen. Vill du radera permanent den?</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="84"/>
