@@ -6,7 +6,7 @@
 // | method | level | factors | min | actual |
 // |--------|-------|---------|-----|--------|
 // | ProviderCache::rotateImageCached | high | complexity:7 | 3 | 6 |
-// | ProviderCache::removeImageCache | mid | complexity:4 | 2 | 1 |
+// | ProviderCache::removeImageCache | mid | complexity:4 | 2 | 4 |
 // | ProviderCache::clearCache | mid | complexity:2 | 1 | 1 |
 // | ThumbnailProvider::requestImage | high | complexity:8 | 3 | 5 |
 // | ThumbnailProvider::requestPixmap | mid | complexity:3 | 1 | 1 |
@@ -158,6 +158,74 @@ TEST_F(ProviderCacheTest, RemoveImageCache_RemovesOnlySpecifiedPath)
     EXPECT_FALSE(cache.imageCache.get("/test/keep.png", 0).isNull());
     EXPECT_TRUE(cache.imageCache.get("/test/remove.png", 0).isNull());
     EXPECT_TRUE(cache.imageCache.get("/test/remove.png", 1).isNull());
+}
+
+
+// === removeImageCache: empty cache does not crash ===
+TEST_F(ProviderCacheTest, RemoveImageCache_EmptyCache_NoCrash)
+{
+    // Arrange
+    TestProviderCache cache;
+
+    // Act
+    cache.removeImageCache("/test/nonexistent.png");
+
+    // Assert
+    EXPECT_TRUE(cache.imageCache.keys().isEmpty());
+}
+
+// === removeImageCache: only other paths remain unaffected ===
+TEST_F(ProviderCacheTest, RemoveImageCache_OnlyOtherPaths_Unaffected)
+{
+    // Arrange
+    TestProviderCache cache;
+    cache.imageCache.add("/test/other.png", 0, makeImage(100, 100, Qt::red));
+
+    // Act
+    cache.removeImageCache("/test/remove.png");
+
+    // Assert
+    QList<ThumbnailCache::Key> keys = cache.imageCache.keys();
+    EXPECT_EQ(keys.size(), 1);
+    EXPECT_FALSE(cache.imageCache.get("/test/other.png", 0).isNull());
+}
+
+// === removeImageCache: same path multiple frames all removed ===
+TEST_F(ProviderCacheTest, RemoveImageCache_MultipleFramesAllRemoved)
+{
+    // Arrange
+    TestProviderCache cache;
+    cache.imageCache.add("/test/multi.png", 0, makeImage(100, 100, Qt::red));
+    cache.imageCache.add("/test/multi.png", 1, makeImage(200, 200, Qt::green));
+    cache.imageCache.add("/test/multi.png", 2, makeImage(300, 300, Qt::blue));
+    cache.imageCache.add("/test/keep.png", 0, makeImage(50, 50, Qt::yellow));
+
+    // Act
+    cache.removeImageCache("/test/multi.png");
+
+    // Assert
+    EXPECT_TRUE(cache.imageCache.get("/test/multi.png", 0).isNull());
+    EXPECT_TRUE(cache.imageCache.get("/test/multi.png", 1).isNull());
+    EXPECT_TRUE(cache.imageCache.get("/test/multi.png", 2).isNull());
+    EXPECT_FALSE(cache.imageCache.get("/test/keep.png", 0).isNull());
+}
+
+// === removeImageCache: idempotent — second call has no side effects ===
+TEST_F(ProviderCacheTest, RemoveImageCache_Idempotent_NoSideEffects)
+{
+    // Arrange
+    TestProviderCache cache;
+    cache.imageCache.add("/test/remove.png", 0, makeImage(100, 100, Qt::red));
+    cache.imageCache.add("/test/keep.png", 0, makeImage(200, 200, Qt::blue));
+
+    // Act
+    cache.removeImageCache("/test/remove.png");
+    cache.removeImageCache("/test/remove.png");
+
+    // Assert
+    EXPECT_TRUE(cache.imageCache.get("/test/remove.png", 0).isNull());
+    EXPECT_FALSE(cache.imageCache.get("/test/keep.png", 0).isNull());
+    EXPECT_EQ(cache.imageCache.keys().size(), 1);
 }
 
 // === clearCache: clears all state ===

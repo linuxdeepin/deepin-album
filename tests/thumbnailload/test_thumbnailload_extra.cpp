@@ -5,7 +5,7 @@
 // 用例计数声明（self-check-structural 验证此块）：
 // | method | level | factors | min | actual |
 // |--------|-------|---------|-----|--------|
-// | ThumbnailLoad::requestImage | high | complexity:5 | 3 | 2 |
+// | ThumbnailLoad::requestImage | high | complexity:5 | 3 | 4 |
 // | ThumbnailLoad::requestPixmap | mid | complexity:3 | 1 | 1 |
 // | ThumbnailLoad::imageIsNull | mid | complexity:3 | 2 | 2 |
 // | ThumbnailLoad::removeImageCache | mid | complexity:2 | 1 | 1 |
@@ -122,6 +122,50 @@ TEST_F(ThumbnailLoadExtraTest, ThumbnailLoad_RequestImage_FirstLoadThenCacheHit)
     QImage img2 = loader.requestImage(path, nullptr, QSize());
     ASSERT_FALSE(img2.isNull());
     EXPECT_EQ(loadCallCount, 1); // still 1
+}
+
+// B3: Cache hit returns cached image without calling loadStaticImageFromFile
+TEST_F(ThumbnailLoadExtraTest, ThumbnailLoad_RequestImage_CacheHit_DoesNotReload)
+{
+    // Arrange
+    ThumbnailLoad loader;
+    QString path = "/test/cache_hit.png";
+
+    QImage cachedImg(80, 80, QImage::Format_RGB32);
+    cachedImg.fill(Qt::green);
+    loader.m_imgMap[path] = cachedImg;
+    loadCallCount = 0;
+
+    // Act
+    QImage result = loader.requestImage(path, nullptr, QSize());
+
+    // Assert
+    ASSERT_FALSE(result.isNull());
+    EXPECT_EQ(result.pixelColor(0, 0), QColor(Qt::green));
+    EXPECT_EQ(loadCallCount, 0);
+}
+
+// B4: loadStaticImageFromFile returns error — no crash, returns scaled (null) image
+TEST_F(ThumbnailLoadExtraTest, ThumbnailLoad_RequestImage_LoadError_ReturnsNullImage)
+{
+    // Arrange
+    StubExt errorStub;
+    errorStub.set_lamda(ADDR(LibUnionImage_NameSpace, loadStaticImageFromFile),
+        [](const QString &, QImage &res, QString &error, const QString &) -> bool {
+            error = "Failed to load image";
+            return false;
+        });
+
+    ThumbnailLoad loader;
+    QString path = "/test/error.png";
+    loadCallCount = 0;
+
+    // Act
+    QImage result = loader.requestImage(path, nullptr, QSize());
+
+    // Assert
+    EXPECT_TRUE(result.isNull());
+    EXPECT_EQ(loadCallCount, 0);
 }
 
 // B2: requestPixmap always loads (no cache)
