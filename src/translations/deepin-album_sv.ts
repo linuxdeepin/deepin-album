@@ -34,7 +34,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="940"/>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtangenter</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="943"/>
@@ -783,7 +783,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="938"/>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtangenter</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="946"/>
