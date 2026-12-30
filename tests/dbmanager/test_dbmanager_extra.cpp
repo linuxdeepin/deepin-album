@@ -1026,6 +1026,18 @@ TEST_F(DBManagerExtraTest, GetFileImportTime_ReturnsTimeForExistingFile)
     EXPECT_TRUE(result.isValid());
 }
 
+// ---- journal mode ----
+TEST_F(DBManagerExtraTest, CheckDatabase_UsesWalWithFullSync)
+{
+    // WAL is enabled for cheaper commits, but synchronous stays FULL (2) so a
+    // commit is durable when it returns.
+    QSqlQuery q(QSqlDatabase::database());
+    ASSERT_TRUE(q.exec("PRAGMA journal_mode") && q.next());
+    EXPECT_EQ(q.value(0).toString().toLower(), "wal");
+    ASSERT_TRUE(q.exec("PRAGMA synchronous") && q.next());
+    EXPECT_EQ(q.value(0).toInt(), 2);
+}
+
 // =========================================================================
 // Group 5: Custom auto import
 // =========================================================================
