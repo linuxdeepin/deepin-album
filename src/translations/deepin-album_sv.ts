@@ -59,7 +59,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="955"/>
         <source>Import photos/videos</source>
-        <translation>Importera foton/videor</translation>
+        <translation>Importera foton och videor</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="958"/>
@@ -449,7 +449,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="48"/>
         <source>Are you sure you want to delete this file locally?</source>
-        <translation>Är du säker på att du vill ta bort filen lokalt?</translation>
+        <translation>Är du säker på att du vill ta bort filen från disken?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="49"/>
@@ -459,7 +459,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="51"/>
         <source>Are you sure you want to delete %1 files locally?</source>
-        <translation>Är du säker på att du vill ta bort %1 filer lokalt?</translation>
+        <translation>Är du säker på att du vill ta bort %1 filer från disken?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="52"/>
