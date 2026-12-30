@@ -57,11 +57,7 @@ ImageDataService *ImageDataService::instance(QObject *parent)
 bool ImageDataService::pathInMap(const QString &path)
 {
     // qCDebug(albumLog) << "ImageDataService::pathInMap - Entry";
-    QString loadModePath = getLoadModePath(path);
-    auto iter = std::find_if(m_AllImageMap.begin(), m_AllImageMap.end(), [loadModePath](const std::pair<QString, QImage> &pr) {
-        return pr.first == loadModePath;
-    });
-    bool found = iter != m_AllImageMap.end();
+    bool found = m_AllImageMap.contains(getLoadModePath(path));
     // qCDebug(albumLog) << "ImageDataService::pathInMap - Exit, return found";
     return found;
 }
@@ -71,15 +67,9 @@ std::pair<QImage, bool> ImageDataService::getImageFromMap(const QString &path)
     // qCDebug(albumLog) << "ImageDataService::getImageFromMap - Entry";
     QMutexLocker locker(&m_imgDataMutex);
 
-    QString loadModePath = getLoadModePath(path);
-
-    auto iter = std::find_if(m_AllImageMap.begin(), m_AllImageMap.end(), [loadModePath](const std::pair<QString, QImage> &pr) {
-        // qCDebug(albumLog) << "ImageDataService::getImageFromMap - Entry, pr.first:" << pr.first << "loadModePath:" << loadModePath;
-        return pr.first == loadModePath;
-    });
-    if (iter != m_AllImageMap.end()) {
-        // qCDebug(albumLog) << "ImageDataService::getImageFromMap - Exit, return iter->second";
-        return std::make_pair(iter->second, true);
+    auto iter = m_AllImageMap.constFind(getLoadModePath(path));
+    if (iter != m_AllImageMap.constEnd()) {
+        return std::make_pair(iter.value(), true);
     } else {
         qCDebug(albumLog) << "Image not found in map for path:" << path;
         return std::make_pair(QImage(), false);
@@ -91,21 +81,24 @@ void ImageDataService::removePathFromMap(const QString &path)
     // qCDebug(albumLog) << "ImageDataService::removePathFromMap - Entry";
     QMutexLocker locker(&m_imgDataMutex);
 
-    auto iter = std::find_if(m_AllImageMap.begin(), m_AllImageMap.end(), [path](const std::pair<QString, QImage> &pr) {
-        return pr.first == path;
-    });
-    if (iter != m_AllImageMap.end()) {
+    auto removeKey = [this](const QString &key) {
+        if (m_AllImageMap.remove(key) > 0) {
+            auto orderIter = std::find(m_imageOrder.begin(), m_imageOrder.end(), key);
+            if (orderIter != m_imageOrder.end()) {
+                m_imageOrder.erase(orderIter);
+            }
+            return true;
+        }
+        return false;
+    };
+
+    if (removeKey(path)) {
         qCDebug(albumLog) << "Removing path from map:" << path;
-        m_AllImageMap.erase(iter);
     }
 
     QString scalPath = getScaledPath(path);
-    iter = std::find_if(m_AllImageMap.begin(), m_AllImageMap.end(), [scalPath](const std::pair<QString, QImage> &pr) {
-        return pr.first == scalPath;
-    });
-    if (iter != m_AllImageMap.end()) {
+    if (removeKey(scalPath)) {
         qCDebug(albumLog) << "Removing scaled path from map:" << scalPath;
-        m_AllImageMap.erase(iter);
     }
     // qCDebug(albumLog) << "ImageDataService::removePathFromMap - Exit";
 }
@@ -155,22 +148,18 @@ void ImageDataService::addImage(const QString &path, const QImage &image)
 
     QString loadModePath = getLoadModePath(path);
 
-    auto iter = std::find_if(m_AllImageMap.begin(), m_AllImageMap.end(), [loadModePath](const std::pair<QString, QImage> &pr) {
-        if (pr.first != loadModePath) {
-            return false;
-        }
-        return true;
-    });
-
+    auto iter = m_AllImageMap.find(loadModePath);
     if (iter != m_AllImageMap.end()) {
         qCDebug(albumLog) << "Updating existing image in map for path:" << path;
-        iter->second = image;
+        iter.value() = image;
     } else {
         qCDebug(albumLog) << "Adding new image to map for path:" << path;
-        m_AllImageMap.push_back(std::make_pair(loadModePath, image));
-        if (m_AllImageMap.size() > 500) {
+        m_AllImageMap.insert(loadModePath, image);
+        m_imageOrder.push_back(loadModePath);
+        if (m_imageOrder.size() > 500) {
             qCDebug(albumLog) << "Image map size exceeded 500, removing oldest entry";
-            m_AllImageMap.pop_front();
+            m_AllImageMap.remove(m_imageOrder.front());
+            m_imageOrder.pop_front();
         }
     }
     // qCDebug(albumLog) << "ImageDataService::addImage - Exit";
