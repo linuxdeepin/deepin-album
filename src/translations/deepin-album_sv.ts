@@ -431,7 +431,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="1120"/>
         <source>Blank %1 Disc</source>
-        <translation>Tom skiva (%1)</translation>
+        <translation>Tom %1-skiva</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1124"/>
@@ -2045,7 +2045,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="88"/>
         <source>Date captured</source>
-        <translation>Inspelningsdatum</translation>
+        <translation>Fotograferingsdatum</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="95"/>
@@ -2194,12 +2194,12 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="297"/>
         <source>Show navigation window</source>
-        <translation>Visa navigeringsfönster</translation>
+        <translation>Visa navigeringsfönstret</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="297"/>
         <source>Hide navigation window</source>
-        <translation>Dölj navigeringsfönster</translation>
+        <translation>Dölj navigeringsfönstret</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="309"/>
