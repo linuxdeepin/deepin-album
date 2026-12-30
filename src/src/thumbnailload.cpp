@@ -29,7 +29,7 @@ QImage ThumbnailLoad::requestImage(const QString &id, QSize *size, const QSize &
     QString error;
 
     QMutexLocker _locker(&m_mutex);
-    if (!m_imgMap.keys().contains(tempPath)) {
+    if (!m_imgMap.contains(tempPath)) {
         qCDebug(albumLog) << "Loading new image:" << tempPath;
         LibUnionImage_NameSpace::loadStaticImageFromFile(tempPath, Img, error);
         if (!error.isEmpty()) {
@@ -731,17 +731,17 @@ QImage ImagePublisher::requestImage(const QString &id, QSize *size, const QSize 
         qCDebug(albumLog) << "Device is unmounting, skip loading image:" << localPath;
         return QImage();
     }
-    QString error;
     QImage image;
-    LibUnionImage_NameSpace::loadStaticImageFromFile(localPath, image, error);
-    if (!error.isEmpty()) {
-        qCWarning(albumLog) << "Failed to load image:" << localPath << "Error:" << error;
-    }
-
-    //如果是视频，则采用视频加载
+    //如果是视频，则采用视频加载（不再先把视频文件当作图片解码，结果本来就会被丢弃）
     if (LibUnionImage_NameSpace::isVideo(localPath)) {
         qCDebug(albumLog) << "Loading video cover for:" << localPath;
         image = MovieService::instance()->getMovieCover(url);
+    } else {
+        QString error;
+        LibUnionImage_NameSpace::loadStaticImageFromFile(localPath, image, error);
+        if (!error.isEmpty()) {
+            qCWarning(albumLog) << "Failed to load image:" << localPath << "Error:" << error;
+        }
     }
 
     if (m_loadMode == 0) {
@@ -936,16 +936,16 @@ void AsyncImageResponseAlbum::run()
         emit finished();
         return;
     }
-    QString error;
-    LibUnionImage_NameSpace::loadStaticImageFromFile(localPath, m_image, error);
-    if (!error.isEmpty()) {
-        qCWarning(albumLog) << "Failed to load async image:" << localPath << "Error:" << error;
-    }
-
-    //如果是视频，则采用视频加载
+    //如果是视频，则采用视频加载（不再先把视频文件当作图片解码，结果本来就会被丢弃）
     if (LibUnionImage_NameSpace::isVideo(localPath)) {
         qCDebug(albumLog) << "Loading video cover for:" << localPath;
         m_image = MovieService::instance()->getMovieCover(url);
+    } else {
+        QString error;
+        LibUnionImage_NameSpace::loadStaticImageFromFile(localPath, m_image, error);
+        if (!error.isEmpty()) {
+            qCWarning(albumLog) << "Failed to load async image:" << localPath << "Error:" << error;
+        }
     }
 
     if (m_loadMode == 0) {
