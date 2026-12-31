@@ -25,6 +25,25 @@
 
 static const int kSqlBatchSize = 500;
 
+namespace {
+// 返回比所有以 prefix 开头的字符串都大的最小上界，用于把前缀匹配改写为可走索引的范围查询：
+// s 以 prefix 开头 <=> prefix <= s < prefixUpperBound(prefix)
+QString prefixUpperBound(const QString &prefix)
+{
+    QString upper = prefix;
+    while (!upper.isEmpty()) {
+        const ushort last = upper.at(upper.size() - 1).unicode();
+        if (last < 0xD7FF) {
+            upper[upper.size() - 1] = QChar(last + 1);
+            return upper;
+        }
+        upper.chop(1);
+    }
+    // 空前缀匹配所有字符串，用一个足够大的上界
+    return QString(QChar(0xD7FF));
+}
+}
+
 DBManager *DBManager::m_dbManager = nullptr;
 std::once_flag DBManager::instanceFlag;
 QReadWriteLock DBManager::m_fileMutex;
@@ -1381,9 +1400,25 @@ const DBImgInfoList DBManager::getImgInfos(const QString &key, const QString &va
     DBImgInfoList infos;
     m_query->setForwardOnly(true);
 
+    // FilePath 没有索引，而 PathHash = md5(FilePath) 属于主键索引。
+    // 按路径查询时改用 PathHash 命中索引，同时保留 FilePath 比较以防哈希碰撞。
+    // 取值一律绑定参数，避免路径中含有引号时 SQL 出错。
+    const bool byPath = (key == QLatin1String("FilePath"));
+    const QString whereClause = byPath ? QStringLiteral("WHERE PathHash = :hash AND FilePath = :value ")
+                                       : QStringLiteral("WHERE %1 = :value ").arg(key);
+    auto bindWhere = [&]() {
+        if (byPath) {
+            m_query->bindValue(":hash", LibUnionImage_NameSpace::hashByString(value));
+        }
+        m_query->bindValue(":value", value);
+    };
+
     if (needTimeData) {
-        bool b = m_query->prepare(QString("SELECT FilePath, Time, ChangeTime, ImportTime, FileType, UID, ClassName FROM ImageTable3 "
-                                          "WHERE %1= \"%2\" ORDER BY Time DESC").arg(key).arg(value));
+        bool b = m_query->prepare(QString("SELECT FilePath, Time, ChangeTime, ImportTime, FileType, UID, ClassName FROM ImageTable3 ")
+                                  + whereClause + "ORDER BY Time DESC");
+        if (b) {
+            bindWhere();
+        }
         if (!b || !m_query->exec()) {
         } else {
             while (m_query->next()) {
@@ -1399,8 +1434,11 @@ const DBImgInfoList DBManager::getImgInfos(const QString &key, const QString &va
             }
         }
     } else { //取消读取时间数据以加速
-        bool b = m_query->prepare(QString("SELECT FilePath, FileType, UID, ClassName FROM ImageTable3 "
-                                          "WHERE %1= \"%2\" ORDER BY Time DESC").arg(key).arg(value));
+        bool b = m_query->prepare(QString("SELECT FilePath, FileType, UID, ClassName FROM ImageTable3 ")
+                                  + whereClause + "ORDER BY Time DESC");
+        if (b) {
+            bindWhere();
+        }
         if (!b || !m_query->exec()) {
         } else {
             while (m_query->next()) {
@@ -1900,6 +1938,19 @@ void DBManager::checkDatabase()
 
     if (!m_query->exec("CREATE INDEX IF NOT EXISTS trash_hash_index ON TrashTable3 (PathHash)")) {
         qCWarning(albumLog) << "Failed to create trash_hash_index:" << m_query->lastError().text();
+    }
+
+    // 几乎所有视图都按 Time 排序或筛选（时间线、年/月/日视图、首屏 LIMIT 80），
+    // 没有索引时每次都要全表扫描加排序
+    if (!m_query->exec("CREATE INDEX IF NOT EXISTS image_time_index ON ImageTable3 (Time)")) {
+        qCWarning(albumLog) << "Failed to create image_time_index:" << m_query->lastError().text();
+    }
+
+    // 导入时间线按"分钟"分组查询（getInfosByImportTimeline 中的 STRFTIME 表达式），
+    // 普通的 ImportTime 列索引无法用于该条件，这里建立与查询表达式一致的表达式索引
+    if (!m_query->exec("CREATE INDEX IF NOT EXISTS image_importminute_index ON ImageTable3 "
+                       "(STRFTIME('%Y-%m-%d %H:%M', ImportTime))")) {
+        qCWarning(albumLog) << "Failed to create image_importminute_index:" << m_query->lastError().text();
     }
 
     //新版删除需求的数据表策略
@@ -2669,7 +2720,13 @@ QDateTime DBManager::getFileImportTime(const QString &path)
     QMutexLocker mutex(&m_dbMutex);
     m_query->setForwardOnly(true);
     QDateTime result;
-    if (m_query->exec(QString("SELECT Time FROM ImageTable3 WHERE FilePath=\"%1\"").arg(path))) {
+    // 通过有索引的 PathHash 查找，避免按 FilePath 全表扫描
+    bool ok = m_query->prepare("SELECT Time FROM ImageTable3 WHERE PathHash = :hash AND FilePath = :path");
+    if (ok) {
+        m_query->bindValue(":hash", LibUnionImage_NameSpace::hashByString(path));
+        m_query->bindValue(":path", path);
+    }
+    if (ok && m_query->exec()) {
         m_query->first();
         result = m_query->value(0).toDateTime();
     }
@@ -2777,8 +2834,16 @@ DBImgInfoList DBManager::getInfosByDay(const QString &day)
     QMutexLocker mutex(&m_dbMutex);
     m_query->setForwardOnly(true);
     DBImgInfoList infos;
-    QString str = QString("SELECT FilePath, Time, ChangeTime, ImportTime, FileType FROM ImageTable3 WHERE substr(Time, 0, 11) = \"%1\"").arg(day);
-    if (m_query->exec(str)) {
+    // substr() 无法使用索引；附加一个等价的前缀范围条件，让 SQLite 走 Time 索引
+    bool ok = m_query->prepare("SELECT FilePath, Time, ChangeTime, ImportTime, FileType FROM ImageTable3 "
+                               "WHERE Time >= :low AND Time < :high AND substr(Time, 0, 11) = :day "
+                               "ORDER BY rowid"); // 保持与原先全表扫描相同的返回顺序
+    if (ok) {
+        m_query->bindValue(":low", day);
+        m_query->bindValue(":high", prefixUpperBound(day));
+        m_query->bindValue(":day", day);
+    }
+    if (ok && m_query->exec()) {
         while (m_query->next()) {
             DBImgInfo info;
             info.filePath = m_query->value(0).toString();
@@ -2800,8 +2865,15 @@ QStringList DBManager::getDayPaths(const QString &day)
     QMutexLocker mutex(&m_dbMutex);
     m_query->setForwardOnly(true);
     QStringList result;
-    QString str = QString("SELECT FilePath FROM ImageTable3 WHERE substr(Time, 0, 11) = \"%1\"").arg(day);
-    if (m_query->exec(str)) {
+    bool ok = m_query->prepare("SELECT FilePath FROM ImageTable3 "
+                               "WHERE Time >= :low AND Time < :high AND substr(Time, 0, 11) = :day "
+                               "ORDER BY rowid"); // 保持与原先全表扫描相同的返回顺序
+    if (ok) {
+        m_query->bindValue(":low", day);
+        m_query->bindValue(":high", prefixUpperBound(day));
+        m_query->bindValue(":day", day);
+    }
+    if (ok && m_query->exec()) {
         while (m_query->next()) {
             result.push_back("file://" + m_query->value(0).toString());
         }
