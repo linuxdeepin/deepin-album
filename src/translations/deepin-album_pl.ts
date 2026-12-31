@@ -1069,7 +1069,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="254"/>
         <source>Lens model</source>
-        <translation>Model soczewki</translation>
+        <translation>Model obiektywu</translation>
     </message>
 </context>
 <context>
@@ -1401,12 +1401,12 @@
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="199"/>
         <source>Delete Selected (%1)</source>
-        <translation>Zaznaczono (%1) do usunięcia</translation>
+        <translation>Usuń zaznaczone (%1)</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/RecentlyDeletedView/RecentlyDeletedView.qml" line="219"/>
         <source>Restore Selected (%1)</source>
-        <translation>Zaznaczono (%1) do przywrócenia</translation>
+        <translation>Przywróć zaznaczone (%1)</translation>
     </message>
 </context>
 <context>
@@ -2121,7 +2121,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="208"/>
         <source>Sampling</source>
-        <translation>Próbowanie</translation>
+        <translation>Próbkowanie</translation>
     </message>
 </context>
 <context>
@@ -2227,7 +2227,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="184"/>
         <source>Image Viewer is an image viewing tool with fashion interface and smooth performance.</source>
-        <translation>Przeglądarka obrazów to narzędzie do przeglądania zdjęć z modnym interfejsem i płynną wydajnością.</translation>
+        <translation>Przeglądarka obrazów to program do przeglądania zdjęć posiadający nowoczesny interfejs i płynną wydajność.</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="185"/>

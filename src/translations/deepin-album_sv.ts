@@ -34,7 +34,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="940"/>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtangenter</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="943"/>
@@ -59,7 +59,7 @@
     <message>
         <location filename="../src/albumControl.cpp" line="955"/>
         <source>Import photos/videos</source>
-        <translation>Importera foton/videor</translation>
+        <translation>Importera foton och videor</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="958"/>
@@ -249,7 +249,7 @@
         <location filename="../qml/AlbumTitle.qml" line="262"/>
         <location filename="../qml/AlbumTitle.qml" line="340"/>
         <source>Y</source>
-        <translation>Å</translation>
+        <translation>Y</translation>
     </message>
     <message>
         <location filename="../qml/AlbumTitle.qml" line="274"/>
@@ -426,22 +426,22 @@
     <message>
         <location filename="../src/albumControl.cpp" line="1116"/>
         <source>%1 Drive</source>
-        <translation>%1 enhet</translation>
+        <translation>Enhet: %1</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1120"/>
         <source>Blank %1 Disc</source>
-        <translation>Tom %1 disk</translation>
+        <translation>Tom %1-skiva</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1124"/>
         <source>%1 Encrypted</source>
-        <translation>%1 krypterad</translation>
+        <translation>Krypterad: %1</translation>
     </message>
     <message>
         <location filename="../src/albumControl.cpp" line="1127"/>
         <source>%1 Volume</source>
-        <translation>%1 volym</translation>
+        <translation>Volym: %1</translation>
     </message>
 </context>
 <context>
@@ -449,7 +449,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="48"/>
         <source>Are you sure you want to delete this file locally?</source>
-        <translation>Är du säker på att du vill ta bort filen lokalt?</translation>
+        <translation>Är du säker på att du vill ta bort filen från disken?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="49"/>
@@ -459,7 +459,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="51"/>
         <source>Are you sure you want to delete %1 files locally?</source>
-        <translation>Är du säker på att du vill ta bort %1 filer lokalt?</translation>
+        <translation>Är du säker på att du vill ta bort %1 filer från disken?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="52"/>
@@ -469,7 +469,7 @@
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="56"/>
         <source>Are you sure you want to permanently delete this file?</source>
-        <translation>Är du säker på att du vill ta bort filen permanent?</translation>
+        <translation>Är du säker på att du vill ta bort den här filen permanent?</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeleteDialog.qml" line="57"/>
@@ -567,7 +567,7 @@
     <message>
         <location filename="../qml/Control/DeviceLoadDialog.qml" line="61"/>
         <source>Loading...</source>
-        <translation>Laddar…</translation>
+        <translation>Läser in…</translation>
     </message>
     <message>
         <location filename="../qml/Control/DeviceLoadDialog.qml" line="70"/>
@@ -623,7 +623,7 @@
     <message>
         <location filename="../qml/Control/ExportDialog.qml" line="123"/>
         <source>Downloads</source>
-        <translation>Nedladdningar</translation>
+        <translation>Hämtningar</translation>
     </message>
     <message>
         <location filename="../qml/Control/ExportDialog.qml" line="124"/>
@@ -783,7 +783,7 @@
     <message>
         <location filename="../src/filecontrol.cpp" line="938"/>
         <source>Display shortcuts</source>
-        <translation>Visa snabbtangenter</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/filecontrol.cpp" line="946"/>
@@ -944,7 +944,7 @@
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="150"/>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="423"/>
         <source>Imported on</source>
-        <translation>Importerad</translation>
+        <translation>Importerad den</translation>
     </message>
     <message>
         <location filename="../qml/ThumbnailImageView/HaveImportedView/ImportedlListView.qml" line="150"/>
@@ -989,7 +989,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="132"/>
         <source>Date captured</source>
-        <translation>Fotograferingsdatum</translation>
+        <translation>Fotodatum</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/InformationDialog/InformationDialog.qml" line="139"/>
@@ -1432,7 +1432,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="66"/>
         <source>Cannot move &quot;%1&quot; to the trash. Do you want to permanently delete it?</source>
-        <translation>Det går inte att flytta ”%1” till papperskorgen. Vill du ta bort filen permanent?</translation>
+        <translation>Det går inte att flytta ”%1” till papperskorgen. Vill du ta bort den permanent?</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/Dialog/RemoveDialog.qml" line="84"/>
@@ -2045,7 +2045,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="88"/>
         <source>Date captured</source>
-        <translation>Inspelningsdatum</translation>
+        <translation>Fotograferingsdatum</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="95"/>
@@ -2055,7 +2055,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="100"/>
         <source>Duration</source>
-        <translation>Varaktighet</translation>
+        <translation>Längd</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="105"/>
@@ -2070,13 +2070,13 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="122"/>
         <source>Codec info</source>
-        <translation>Information om kodek</translation>
+        <translation>Kodekinformation</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="130"/>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="170"/>
         <source>Video CodecID</source>
-        <translation>Videokodekens ID</translation>
+        <translation>Videokodek-ID</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="136"/>
@@ -2101,7 +2101,7 @@
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="178"/>
         <source>Audio CodecID</source>
-        <translation>Ljudkodekens ID</translation>
+        <translation>Ljudkodek-ID</translation>
     </message>
     <message>
         <location filename="../qml/Control/VideoInfoDialog.qml" line="184"/>
@@ -2194,12 +2194,12 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="297"/>
         <source>Show navigation window</source>
-        <translation>Visa navigeringsfönster</translation>
+        <translation>Visa navigeringsfönstret</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="297"/>
         <source>Hide navigation window</source>
-        <translation>Dölj navigeringsfönster</translation>
+        <translation>Dölj navigeringsfönstret</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewRightMenu.qml" line="309"/>
@@ -2227,7 +2227,7 @@
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="184"/>
         <source>Image Viewer is an image viewing tool with fashion interface and smooth performance.</source>
-        <translation>Bildvisaren är ett verktyg för att visa bilder med ett modernt gränssnitt och god prestanda.</translation>
+        <translation>Bildvisaren har ett modernt gränssnitt och arbetar smidigt.</translation>
     </message>
     <message>
         <location filename="../qml/PreviewImageViewer/ViewTopTitle.qml" line="185"/>
