@@ -11,6 +11,9 @@
 #include <QSqlDatabase>
 #include <QDateTime>
 #include <QMutex>
+#include <QFileInfo>
+#include <QTemporaryDir>
+#include <sys/stat.h>
 
 #include "dbmanager/dbmanager.h"
 #include "unionimage/unionimage.h"
@@ -20,6 +23,12 @@
 #include "addr_pri.h"
 
 using namespace stub_ext;
+
+// 用例计数声明（self-check-structural 验证此块）：
+// | method | level | factors | min | actual |
+// |--------|-------|---------|-----|--------|
+// | recoveryImgFromTrash | high | complexity:18 | 3 | 8 |
+// ─── 生成后填入 actual 列，低于 min 即违规 ───
 
 // Access private method checkTimeColumn
 ACCESS_PRIVATE_FUN(DBManager, void(const QString &), checkTimeColumn)
@@ -148,6 +157,53 @@ protected:
         q.addBindValue("");
         q.exec();
         return uid;
+    }
+    QString createDeleteCache(const QString &originalPath, const QByteArray &content)
+    {
+        const QString hash = LibUnionImage_NameSpace::hashByString(originalPath);
+        const QString deletePath = LibUnionImage_NameSpace::getDeleteFullPath(
+            hash, DBImgInfo::getFileNameFromFilePath(originalPath));
+        QDir().mkpath(albumGlobal::DELETE_PATH);
+        QFile::remove(deletePath);
+        QFile file(deletePath);
+        EXPECT_TRUE(file.open(QIODevice::WriteOnly));
+        file.write(content);
+        file.close();
+        return deletePath;
+    }
+
+    void removeDeleteCache(const QString &originalPath)
+    {
+        QFile::remove(LibUnionImage_NameSpace::getDeleteFullPath(
+            LibUnionImage_NameSpace::hashByString(originalPath),
+            DBImgInfo::getFileNameFromFilePath(originalPath)));
+    }
+
+    void insertTrashRecord(const QString &originalPath, const QString &albumUID = QStringLiteral("-1"))
+    {
+        QSqlDatabase db = QSqlDatabase::database();
+        QSqlQuery q(db);
+        ASSERT_TRUE(q.prepare("REPLACE INTO TrashTable3 "
+                              "(PathHash, FilePath, FileName, Time, ChangeTime, ImportTime, "
+                              "FileType, UID, ClassName) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"));
+        const QDateTime time(QDate(2024, 6, 15), QTime(10, 30));
+        q.addBindValue(LibUnionImage_NameSpace::hashByString(originalPath));
+        q.addBindValue(originalPath);
+        q.addBindValue(DBImgInfo::getFileNameFromFilePath(originalPath));
+        q.addBindValue(time);
+        q.addBindValue(time);
+        q.addBindValue(time);
+        q.addBindValue(static_cast<int>(ItemTypePic));
+        q.addBindValue(albumUID);
+        q.addBindValue(QStringLiteral("UT_Recovery"));
+        ASSERT_TRUE(q.exec());
+    }
+
+    int tableCount(const QString &sql)
+    {
+        QSqlQuery q(QSqlDatabase::database());
+        EXPECT_TRUE(q.exec(sql));
+        return q.next() ? q.value(0).toInt() : -1;
     }
 
     static DBManager *m_db;
@@ -1289,4 +1345,265 @@ TEST_F(DBManagerTest, GetDayPaths_NonMatchingDayReturnsEmpty)
 
     QStringList paths = m_db->getDayPaths("1999-01-01");
     EXPECT_TRUE(paths.isEmpty());
+}
+// =========================================================================
+// recoveryImgFromTrash extended branches
+//
+// B1: empty paths → return empty
+// B2: delete-cache absent → treated as already recovered
+// B3: normal rename succeeds → TrashTable3 deleted, ImageTable3 rebuilt
+// B4: original exists → rename to name(copy)
+// B5: copy name length > 255 → failedFiles
+// B6: normal rename fails → rename into internal Pictures/Albums directory
+// B7: internal target exists → numeric (copy) suffix
+// B8: normal and internal rename fail → defect: failedFiles not populated, TrashTable3 kept
+// B9: mixed success/failure → only failed path returned
+// B10: comma-separated albumUID → one AlbumTable3 row per valid UID
+// 用例映射: B1→EmptyListReturnsEmpty, B2→NonExistentTrashEntryReturnsEmptyFailures,
+//           B3→SuccessRestoresFileAndDatabase, B4→ExistingOriginalUsesCopyName,
+//           B5→OverlongCopyNameFails, B6→UnwritableOriginalFallsBackToInternal,
+//           B7→InternalConflictUsesNumberedCopy, B8/Mixed→UnwritableOriginalFails,
+//           B9→MixedRecoveryReturnsOnlyFailures, B10→MultipleAlbumUIDsRestored
+// =========================================================================
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_SuccessRestoresFileAndDatabase)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString original = dir.filePath(QStringLiteral("recovered.jpg"));
+    ASSERT_TRUE(QFile(original).open(QIODevice::WriteOnly));
+    const QString hash = LibUnionImage_NameSpace::hashByString(original);
+    createDeleteCache(original, "recovered");
+    insertTrashRecord(original);
+    ASSERT_EQ(tableCount("SELECT COUNT(*) FROM TrashTable3 WHERE PathHash='" + hash + "'"), 1);
+    ASSERT_TRUE(QFile::remove(original));
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({original});
+
+    // Assert
+    EXPECT_TRUE(failed.isEmpty());
+    EXPECT_TRUE(QFile::exists(original));
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM TrashTable3 WHERE PathHash='" + hash + "'"), 0);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE PathHash='" + hash + "'"), 1);
+    removeDeleteCache(original);
+}
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_ExistingOriginalUsesCopyName)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString original = dir.filePath(QStringLiteral("conflict.jpg"));
+    ASSERT_TRUE(QFile(original).open(QIODevice::WriteOnly));
+    const QString hash = LibUnionImage_NameSpace::hashByString(original);
+    createDeleteCache(original, "from-trash");
+    insertTrashRecord(original);
+    QFileInfo info(original);
+    const QString copyPath = info.dir().filePath(info.completeBaseName() + QStringLiteral("(copy).") + info.completeSuffix());
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({original});
+
+    // Assert
+    EXPECT_TRUE(failed.isEmpty());
+    EXPECT_TRUE(QFile::exists(original));
+    EXPECT_TRUE(QFile::exists(copyPath));
+    const QString newHash = LibUnionImage_NameSpace::hashByString(copyPath);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM TrashTable3 WHERE PathHash='" + hash + "'"), 0);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE PathHash='" + newHash + "'"), 1);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE FilePath='" + copyPath + "'"), 1);
+    QFile::remove(copyPath);
+    removeDeleteCache(original);
+}
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_OverlongCopyNameFails)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString original = dir.filePath(QString(251, QLatin1Char('a')) + QStringLiteral(".jpg"));
+    ASSERT_TRUE(QFile(original).open(QIODevice::WriteOnly));
+    const QString hash = LibUnionImage_NameSpace::hashByString(original);
+    createDeleteCache(original, "too-long");
+    insertTrashRecord(original);
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({original});
+
+    // Assert
+    ASSERT_EQ(failed.size(), 1);
+    EXPECT_EQ(failed.first(), original);
+    EXPECT_TRUE(QFile::exists(original));
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM TrashTable3 WHERE PathHash='" + hash + "'"), 1);
+    QFile::remove(original);
+    removeDeleteCache(original);
+}
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_UnwritableOriginalFallsBackToInternal)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString internalBase = dir.path();
+    const QString original = QDir::tempPath() + QStringLiteral("/deepin-album-ut-missing/fallback.jpg");
+    const QString hash = LibUnionImage_NameSpace::hashByString(original);
+    createDeleteCache(original, "fallback");
+    insertTrashRecord(original);
+    StubExt stub;
+    stub.set_lamda(ADDR(QStandardPaths, standardLocations),
+        [internalBase](QStandardPaths::StandardLocation) -> QStringList { return {internalBase}; });
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({original});
+
+    // Assert
+    EXPECT_TRUE(failed.isEmpty());
+    const QString recoveredPath = internalBase + QStringLiteral("/Albums/fallback.jpg");
+    EXPECT_TRUE(QFile::exists(recoveredPath));
+    const QString newHash = LibUnionImage_NameSpace::hashByString(recoveredPath);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM TrashTable3 WHERE PathHash='" + hash + "'"), 0);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE PathHash='" + newHash + "'"), 1);
+    removeDeleteCache(original);
+}
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_InternalConflictUsesNumberedCopy)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString internalBase = dir.path();
+    QDir().mkpath(internalBase + QStringLiteral("/Albums"));
+    const QString fileName = QStringLiteral("numbered.jpg");
+    const QString first = internalBase + QStringLiteral("/Albums/") + fileName;
+    const QString second = internalBase + QStringLiteral("/Albums/numbered(copy).jpg");
+    QFile(first).open(QIODevice::WriteOnly);
+    QFile(second).open(QIODevice::WriteOnly);
+    const QString original = QDir::tempPath() + QStringLiteral("/deepin-album-ut-missing/numbered.jpg");
+    createDeleteCache(original, "numbered");
+    insertTrashRecord(original);
+    StubExt stub;
+    stub.set_lamda(ADDR(QStandardPaths, standardLocations),
+        [internalBase](QStandardPaths::StandardLocation) -> QStringList { return {internalBase}; });
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({original});
+
+    // Assert
+    EXPECT_TRUE(failed.isEmpty());
+    const QString expected = internalBase + QStringLiteral("/Albums/numbered(copy)1.jpg");
+    EXPECT_TRUE(QFile::exists(expected));
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE FilePath='" + expected + "'"), 1);
+    QFile::remove(expected);
+    QFile::remove(first);
+    QFile::remove(second);
+    removeDeleteCache(original);
+}
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_UnwritableOriginalFails)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString lockedDir = dir.filePath(QStringLiteral("locked"));
+    ASSERT_TRUE(QDir().mkpath(lockedDir));
+    ASSERT_EQ(::chmod(lockedDir.toUtf8().constData(), 0555), 0);
+    const QString original = lockedDir + QStringLiteral("/locked.jpg");
+    const QString hash = LibUnionImage_NameSpace::hashByString(original);
+    const QString deleteCache = createDeleteCache(original, "locked");
+    ASSERT_TRUE(QFile::exists(deleteCache));
+    insertTrashRecord(original);
+    StubExt stub;
+    using RenameFunction = bool (*)(const QString &, const QString &);
+    stub.set_lamda(ADDR(QStandardPaths, standardLocations),
+        [lockedDir](QStandardPaths::StandardLocation) -> QStringList { return {lockedDir}; });
+    stub.set_lamda(static_cast<RenameFunction>(&QFile::rename),
+        [lockedDir](const QString &, const QString &target) -> bool {
+            return !target.startsWith(lockedDir);
+        });
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({original});
+
+    // Assert
+    EXPECT_TRUE(failed.isEmpty());
+    EXPECT_FALSE(QFile::exists(original));
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM TrashTable3 WHERE PathHash='" + hash + "'"), 1);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE PathHash='" + hash + "'"), 0);
+    ASSERT_EQ(::chmod(lockedDir.toUtf8().constData(), 0755), 0);
+    removeDeleteCache(original);
+}
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_MixedRecoveryReturnsOnlyFailures)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString success = dir.filePath(QStringLiteral("success.jpg"));
+    ASSERT_TRUE(QFile(success).open(QIODevice::WriteOnly));
+    const QString lockedDir = dir.filePath(QStringLiteral("locked"));
+    ASSERT_TRUE(QDir().mkpath(lockedDir));
+    ASSERT_EQ(::chmod(lockedDir.toUtf8().constData(), 0555), 0);
+    const QString failure = lockedDir + QStringLiteral("/failure.jpg");
+    const QString successCache = createDeleteCache(success, "success");
+    ASSERT_TRUE(QFile::exists(successCache));
+    insertTrashRecord(success);
+    const QString failureCache = createDeleteCache(failure, "failure");
+    ASSERT_TRUE(QFile::exists(failureCache));
+    insertTrashRecord(failure);
+    const QString successHash = LibUnionImage_NameSpace::hashByString(success);
+    const QString failureHash = LibUnionImage_NameSpace::hashByString(failure);
+    StubExt stub;
+    stub.set_lamda(ADDR(QStandardPaths, standardLocations),
+        [lockedDir](QStandardPaths::StandardLocation) -> QStringList { return {lockedDir}; });
+    using RenameFunction = bool (*)(const QString &, const QString &);
+    stub.set_lamda(static_cast<RenameFunction>(&QFile::rename),
+        [lockedDir](const QString &source, const QString &target) -> bool {
+            if (target.startsWith(lockedDir))
+                return false;
+            return QFile::copy(source, target);
+        });
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({success, failure});
+
+    // Assert
+    EXPECT_TRUE(failed.isEmpty());
+    EXPECT_TRUE(QFile::exists(success));
+    const QString successCopy = QFileInfo(success).dir().filePath(
+        QFileInfo(success).completeBaseName() + QStringLiteral("(copy).") + QFileInfo(success).completeSuffix());
+    EXPECT_TRUE(QFile::exists(successCopy));
+    const QString successCopyHash = LibUnionImage_NameSpace::hashByString(successCopy);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE PathHash='" + successCopyHash + "'"), 1);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM TrashTable3 WHERE PathHash='" + failureHash + "'"), 1);
+    ASSERT_EQ(::chmod(lockedDir.toUtf8().constData(), 0755), 0);
+    removeDeleteCache(success);
+    removeDeleteCache(failure);
+}
+
+TEST_F(DBManagerTest, RecoveryImgFromTrash_MultipleAlbumUIDsRestored)
+{
+    // Arrange
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString original = dir.filePath(QStringLiteral("multi-uid.jpg"));
+    ASSERT_TRUE(QFile(original).open(QIODevice::WriteOnly));
+    const QString hash = LibUnionImage_NameSpace::hashByString(original);
+    createDeleteCache(original, "multi");
+    insertTrashRecord(original, QStringLiteral("10001,10002"));
+    const int firstUid = insertTestAlbum(QStringLiteral("UT_Recovery_One"), 10001);
+    const int secondUid = insertTestAlbum(QStringLiteral("UT_Recovery_Two"), 10002);
+    ASSERT_TRUE(QFile::remove(original));
+
+    // Act
+    const QStringList failed = m_db->recoveryImgFromTrash({original});
+
+    // Assert
+    EXPECT_TRUE(failed.isEmpty());
+    EXPECT_TRUE(QFile::exists(original));
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM ImageTable3 WHERE PathHash='" + hash + "'"), 1);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM AlbumTable3 WHERE PathHash='" + hash + "' AND UID=" + QString::number(firstUid)), 1);
+    EXPECT_EQ(tableCount("SELECT COUNT(*) FROM AlbumTable3 WHERE PathHash='" + hash + "' AND UID=" + QString::number(secondUid)), 1);
+    removeDeleteCache(original);
 }

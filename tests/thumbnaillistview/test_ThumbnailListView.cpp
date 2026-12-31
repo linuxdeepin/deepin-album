@@ -12,7 +12,7 @@
 // | isAllSelected | high | complexity:8 | 3 | 4 |
 // | onThumbnailSizeLevelChanged | high | complexity:12 | 3 | 4 |
 // | timeLimeFloatBtnClicked | high | complexity:16 | 3 | 4 |
-// | updateMenuContents | high | complexity:35 | 3 | 4 |
+// | updateMenuContents | high | complexity:35 | 3 | 14 |
 // | updateThumbnailViewAfterDelete | high | complexity:13 | 3 | 4 |
 // | updatetimeLimeBtnText | high | complexity:14 | 3 | 4 |
 // | eventFilter | high | complexity:8 | 3 | 4 |
@@ -65,9 +65,26 @@
 // B2: m_imageType==COMMON_STR_TRASH + 1 path + ItemTypePic → Photo info visible
 // B3: m_imageType==COMMON_STR_TRASH + 1 path + non-Pic → Video info visible
 // B4: m_imageType==COMMON_STR_TRASH + multiple paths → both info hidden
-// B5: non-trash + 1 path + file not exist → disable actions, return
+// B5: non-trash + 1 path + file not exist → disable actions, insert album menu, return
 // B6: non-trash + multiple paths → hide View/Fullscreen
-// 用例映射: B1→EmptyPathsReturn, B2→TrashSinglePic, B4→TrashMultiplePaths, B5→NonTrashNonExistentFile
+// B7: SetWallpaperConfig.visible()==false → hide wallpaper
+// B8: non-trash multi-select + all video → hide Print/Slide show/Export
+// B9: non-trash multi-select + any image → show Slide show
+// B10: isAllSelectedSupportRotate()==false → hide rotate
+// B11: isAllSelectedSupportRotate()==true → show rotate
+// B12: batch widget exists or all favorite → show Unfavorite
+// B13: custom album + Custom type → show Remove from album
+// B14: custom album + AutoImport type → hide Remove from album
+// B15: single favorite → hide Favorite; single unfavorite → hide Unfavorite
+// B16: non-existent single file + favorite → hide Favorite and disable Unfavorite
+// B17: QFileInfo::ReadOwner missing → hide/disable wallpaper
+// B18: non-null createAlbumMenu → insertMenu before Export
+// 用例映射: B1→EmptyPathsReturn, B2→TrashSinglePic, B3→TrashSingleVideo, B4→TrashMultiplePaths,
+//           B5→NonTrashNonExistentFile, B6→MultipleVideos/MultipleImages, B7→DConfigHidden,
+//           B8→MultipleVideos, B9→MultipleImages, B10→MultipleVideos, B11→MultipleImages,
+//           B12→BatchWidgetOverridesFavoriteState, B13/B14→Custom/AutoImportAlbumType,
+//           B15→SingleFavorite/SingleUnfavoriteFile, B16→NonTrashNonExistentFile,
+//           B17→UnreadOwnerFile, B18→ExistingAlbumMenu
 
 // 分支清单映射（updateThumbnailViewAfterDelete complexity=13 ≥ 10，必须列出）：
 // B1: AllPicViewType/Custom/Favorite/TimeLine/Import + path match → removeRow, break
@@ -142,6 +159,8 @@ ACCESS_PRIVATE_FIELD(ThumbnailListView, MenuActionMap, m_MenuActionMap)
 ACCESS_PRIVATE_FIELD(ThumbnailListView, DMenu *, m_albumMenu)
 ACCESS_PRIVATE_FIELD(ThumbnailListView, DMenu *, m_pMenu)
 ACCESS_PRIVATE_FIELD(ThumbnailListView, int, m_currentUID)
+using BatchOperateWidgetPtr = BatchOperateWidget *;
+ACCESS_PRIVATE_FIELD(ThumbnailListView, BatchOperateWidgetPtr, m_batchOperateWidget)
 
 // New private function accessors
 ACCESS_PRIVATE_FUN(ThumbnailListView, void(), onThumbnailSizeLevelChanged)
@@ -1636,4 +1655,366 @@ TEST_F(ThumbnailListViewTest, UpdateMenuContents_DConfigVisible_WallpaperActionS
 
     // Assert - DConfig visible with readable pic file should show "Set as wallpaper"
     EXPECT_TRUE(wallpaperAction->isVisible());
+}
+// ============ updateMenuContents extended branches ============
+
+struct MenuActions
+{
+    QAction *view = nullptr;
+    QAction *fullscreen = nullptr;
+    QAction *slideShow = nullptr;
+    QAction *exportAction = nullptr;
+    QAction *copy = nullptr;
+    QAction *deleteAction = nullptr;
+    QAction *removeFromAlbum = nullptr;
+    QAction *favorite = nullptr;
+    QAction *unfavorite = nullptr;
+    QAction *rotateCw = nullptr;
+    QAction *rotateCcw = nullptr;
+    QAction *wallpaper = nullptr;
+    QAction *display = nullptr;
+    QAction *print = nullptr;
+    QAction *photoInfo = nullptr;
+    QAction *videoInfo = nullptr;
+};
+
+static MenuActions makeMenuActions(ThumbnailListView *view)
+{
+    MenuActions actions;
+    actions.view = new QAction(view);
+    actions.fullscreen = new QAction(view);
+    actions.slideShow = new QAction(view);
+    actions.exportAction = new QAction(view);
+    actions.copy = new QAction(view);
+    actions.deleteAction = new QAction(view);
+    actions.removeFromAlbum = new QAction(view);
+    actions.favorite = new QAction(view);
+    actions.unfavorite = new QAction(view);
+    actions.rotateCw = new QAction(view);
+    actions.rotateCcw = new QAction(view);
+    actions.wallpaper = new QAction(view);
+    actions.display = new QAction(view);
+    actions.print = new QAction(view);
+    actions.photoInfo = new QAction(view);
+    actions.videoInfo = new QAction(view);
+
+    auto &map = access_private_field::ThumbnailListViewm_MenuActionMap(*view);
+    map.insert(QStringLiteral("View"), actions.view);
+    map.insert(QStringLiteral("Fullscreen"), actions.fullscreen);
+    map.insert(QStringLiteral("Slide show"), actions.slideShow);
+    map.insert(QStringLiteral("Export"), actions.exportAction);
+    map.insert(QStringLiteral("Copy"), actions.copy);
+    map.insert(QStringLiteral("Delete"), actions.deleteAction);
+    map.insert(QStringLiteral("Remove from album"), actions.removeFromAlbum);
+    map.insert(QStringLiteral("Favorite"), actions.favorite);
+    map.insert(QStringLiteral("Unfavorite"), actions.unfavorite);
+    map.insert(QStringLiteral("Rotate clockwise"), actions.rotateCw);
+    map.insert(QStringLiteral("Rotate counterclockwise"), actions.rotateCcw);
+    map.insert(QStringLiteral("Set as wallpaper"), actions.wallpaper);
+    map.insert(QStringLiteral("Display in file manager"), actions.display);
+    map.insert(QStringLiteral("Print"), actions.print);
+    map.insert(QStringLiteral("Photo info"), actions.photoInfo);
+    map.insert(QStringLiteral("Video info"), actions.videoInfo);
+    return actions;
+}
+
+static void setupMenuActionStubs(StubExt &stub,
+                                 bool canDelete = true,
+                                 bool allRotate = true,
+                                 bool allFavorite = false,
+                                 AlbumDBType albumType = AlbumDBType::Custom)
+{
+    stub.set_lamda(ADDR(SetWallpaperConfig, visible),
+        [](SetWallpaperConfig *) -> bool { return true; });
+    stub.set_lamda(get_private_fun::ThumbnailListViewcreateAlbumMenu(),
+        [](ThumbnailListView *) -> DMenu * { return nullptr; });
+    stub.set_lamda(ADDR(DBManager, instance),
+        []() -> DBManager * { return reinterpret_cast<DBManager *>(0x1); });
+    stub.set_lamda(ADDR(DBManager, isImgExistInAlbum),
+        [](DBManager *, int, const QString &) -> bool { return false; });
+    stub.set_lamda(ADDR(DBManager, isAllImgExistInAlbum),
+        [allFavorite](DBManager *, int, const QStringList &, AlbumDBType) -> bool { return allFavorite; });
+    stub.set_lamda(ADDR(DBManager, getAlbumDBTypeFromUID),
+        [albumType](DBManager *, int) -> AlbumDBType { return albumType; });
+    stub.set_lamda(ADDR(ThumbnailListView, isSelectedCanUseDelete),
+        [canDelete](ThumbnailListView *) -> bool { return canDelete; });
+    stub.set_lamda(ADDR(ThumbnailListView, isAllSelectedSupportRotate),
+        [allRotate](ThumbnailListView *) -> bool { return allRotate; });
+    stub.set_lamda(ADDR(LibUnionImage_NameSpace, isImageSupportRotate),
+        [](const QString &) -> bool { return true; });
+    stub.set_lamda(ADDR(Libutils::base, isSupportWallpaper),
+        [](const QString &) -> bool { return true; });
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_MultipleVideos_HidesImageOnlyActions)
+{
+    // Arrange
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo("video1.mp4", ItemTypeVideo));
+    appendRow(model, makeInfo("video2.mp4", ItemTypeVideo));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    view->selectionModel()->select(model->index(1, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, true, false, false);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [](ThumbnailListView *) -> QStringList {
+            return {QStringLiteral("video1.mp4"), QStringLiteral("video2.mp4")};
+        });
+    stub.set_lamda(ADDR(LibUnionImage_NameSpace, isVideo),
+        [](QString) -> bool { return true; });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_FALSE(actions.view->isVisible());
+    EXPECT_FALSE(actions.fullscreen->isVisible());
+    EXPECT_FALSE(actions.display->isVisible());
+    EXPECT_FALSE(actions.photoInfo->isVisible());
+    EXPECT_FALSE(actions.videoInfo->isVisible());
+    EXPECT_FALSE(actions.print->isVisible());
+    EXPECT_FALSE(actions.slideShow->isVisible());
+    EXPECT_FALSE(actions.exportAction->isVisible());
+    EXPECT_FALSE(actions.rotateCw->isVisible());
+    EXPECT_FALSE(actions.rotateCcw->isVisible());
+    EXPECT_TRUE(actions.deleteAction->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_MultipleImages_KeepsSlideShowAndRotate)
+{
+    // Arrange
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo("image1.jpg", ItemTypePic));
+    appendRow(model, makeInfo("image2.jpg", ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    view->selectionModel()->select(model->index(1, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, false, true, false);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [](ThumbnailListView *) -> QStringList {
+            return {QStringLiteral("image1.jpg"), QStringLiteral("image2.jpg")};
+        });
+    stub.set_lamda(ADDR(LibUnionImage_NameSpace, isVideo),
+        [](QString) -> bool { return false; });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_FALSE(actions.view->isVisible());
+    EXPECT_FALSE(actions.fullscreen->isVisible());
+    EXPECT_FALSE(actions.deleteAction->isVisible());
+    EXPECT_TRUE(actions.favorite->isVisible());
+    EXPECT_FALSE(actions.unfavorite->isVisible());
+    EXPECT_TRUE(actions.slideShow->isVisible());
+    EXPECT_TRUE(actions.rotateCw->isVisible());
+    EXPECT_TRUE(actions.rotateCcw->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_MultiSelectAllFavorite_ShowsUnfavorite)
+{
+    // Arrange
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo("favorite1.jpg", ItemTypePic));
+    appendRow(model, makeInfo("favorite2.jpg", ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    view->selectionModel()->select(model->index(1, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, true, true, true);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [](ThumbnailListView *) -> QStringList {
+            return {QStringLiteral("favorite1.jpg"), QStringLiteral("favorite2.jpg")};
+        });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_FALSE(actions.favorite->isVisible());
+    EXPECT_TRUE(actions.unfavorite->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_BatchWidgetOverridesFavoriteState)
+{
+    // Arrange
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo("batch1.jpg", ItemTypePic));
+    appendRow(model, makeInfo("batch2.jpg", ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    view->selectionModel()->select(model->index(1, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    access_private_field::ThumbnailListViewm_batchOperateWidget(*view) =
+        reinterpret_cast<BatchOperateWidget *>(0x1);
+    setupMenuActionStubs(stub, true, true, false);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [](ThumbnailListView *) -> QStringList {
+            return {QStringLiteral("batch1.jpg"), QStringLiteral("batch2.jpg")};
+        });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+    access_private_field::ThumbnailListViewm_batchOperateWidget(*view) = nullptr;
+
+    // Assert
+    EXPECT_FALSE(actions.favorite->isVisible());
+    EXPECT_TRUE(actions.unfavorite->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_CustomAlbumType_ShowsRemoveFromAlbum)
+{
+    // Arrange
+    QTemporaryFile file;
+    ASSERT_TRUE(file.open());
+    const QString path = file.fileName();
+    file.close();
+    auto view = createView(ThumbnailDelegate::AlbumViewCustomType);
+    setDelegateType(view.get(), ThumbnailDelegate::AlbumViewCustomType);
+    access_private_field::ThumbnailListViewm_currentUID(*view) = 10001;
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo(path, ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, true, true, false, AlbumDBType::Custom);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [path](ThumbnailListView *) -> QStringList { return {path}; });
+    ASSERT_EQ(access_private_field::ThumbnailListViewm_delegatetype(*view), ThumbnailDelegate::AlbumViewCustomType);
+    ASSERT_EQ(DBManager::instance()->getAlbumDBTypeFromUID(10001), AlbumDBType::Custom);
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_TRUE(actions.removeFromAlbum->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_AutoImportAlbumType_HidesRemoveFromAlbum)
+{
+    // Arrange
+    QTemporaryFile file;
+    ASSERT_TRUE(file.open());
+    const QString path = file.fileName();
+    file.close();
+    auto view = createView(ThumbnailDelegate::AlbumViewCustomType);
+    setDelegateType(view.get(), ThumbnailDelegate::AlbumViewCustomType);
+    access_private_field::ThumbnailListViewm_currentUID(*view) = 10001;
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo(path, ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, true, true, false, AlbumDBType::AutoImport);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [path](ThumbnailListView *) -> QStringList { return {path}; });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_FALSE(actions.removeFromAlbum->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_SingleFavoriteFile_HidesFavorite)
+{
+    // Arrange
+    QTemporaryFile file;
+    ASSERT_TRUE(file.open());
+    const QString path = file.fileName();
+    file.close();
+
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo(path, ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, true, true, false);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [path](ThumbnailListView *) -> QStringList { return {path}; });
+    stub.set_lamda(ADDR(DBManager, isImgExistInAlbum),
+        [](DBManager *, int, const QString &) -> bool { return true; });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_FALSE(actions.favorite->isVisible());
+    EXPECT_TRUE(actions.unfavorite->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_SingleUnfavoriteFile_HidesUnfavorite)
+{
+    // Arrange
+    QTemporaryFile file;
+    ASSERT_TRUE(file.open());
+    const QString path = file.fileName();
+    file.close();
+
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo(path, ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, true, true, false);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [path](ThumbnailListView *) -> QStringList { return {path}; });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_FALSE(actions.unfavorite->isVisible());
+    EXPECT_TRUE(actions.favorite->isVisible());
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_UnreadOwnerFile_HidesWallpaper)
+{
+    // Arrange
+    QTemporaryFile file;
+    ASSERT_TRUE(file.open());
+    const QString path = file.fileName();
+    file.close();
+    ASSERT_TRUE(QFile::setPermissions(path, QFile::WriteOwner));
+
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo(path, ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    setupMenuActionStubs(stub, true, true, false);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [path](ThumbnailListView *) -> QStringList { return {path}; });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_FALSE(actions.wallpaper->isVisible());
+    QFile::setPermissions(path, QFile::ReadOwner | QFile::WriteOwner);
+}
+
+TEST_F(ThumbnailListViewTest, UpdateMenuContents_ExistingAlbumMenu_IsInsertedBeforeExport)
+{
+    // Arrange
+    auto view = createView(ThumbnailDelegate::AllPicViewType);
+    auto *model = getModel(view.get());
+    appendRow(model, makeInfo("menu.jpg", ItemTypePic));
+    view->selectionModel()->select(model->index(0, 0), QItemSelectionModel::Select);
+    MenuActions actions = makeMenuActions(view.get());
+    auto *albumMenu = new DMenu(view.get());
+    setupMenuActionStubs(stub, true, true, false);
+    stub.set_lamda(ADDR(ThumbnailListView, selectedPaths),
+        [](ThumbnailListView *) -> QStringList { return {QStringLiteral("menu.jpg")}; });
+    stub.set_lamda(get_private_fun::ThumbnailListViewcreateAlbumMenu(),
+        [albumMenu](ThumbnailListView *) -> DMenu * { return albumMenu; });
+
+    // Act
+    call_private_fun::ThumbnailListViewupdateMenuContents(*view);
+
+    // Assert
+    EXPECT_EQ(access_private_field::ThumbnailListViewm_albumMenu(*view), albumMenu);
+    EXPECT_FALSE(albumMenu->isEnabled());
+    const QList<QAction *> menuActions = access_private_field::ThumbnailListViewm_pMenu(*view)->actions();
+    EXPECT_TRUE(menuActions.contains(albumMenu->menuAction()));
 }
