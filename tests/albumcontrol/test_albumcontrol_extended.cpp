@@ -5,12 +5,20 @@
 // Extended unit tests for AlbumControl covering previously untested interfaces
 // and signal verification (issue V-10320).
 // Self-contained: own ACCESS_PRIVATE_FIELD/FUN macros, stub data, and fixture.
+//
+// 用例计数声明（self-check-structural 验证此块）：
+// | method | level | factors | min | actual |
+// |--------|-------|---------|-----|--------|
+// | importFromMountDevice | high | complexity:14 | 3 | 7 |
+// ─── 生成后填入 actual 列，低于 min 即违规 ───
 
 #include <gtest/gtest.h>
 #include <QGuiApplication>
 #include <QApplication>
 #include <QSignalSpy>
 #include <QThread>
+#include <QSet>
+#include <future>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QDir>
@@ -73,6 +81,7 @@ ACCESS_PRIVATE_FIELD(AlbumControl, std::atomic_bool, m_mountDeviceImportRunning)
 ACCESS_PRIVATE_FIELD(AlbumControl, bool, m_unmountingDevice)
 ACCESS_PRIVATE_FUN(AlbumControl, QJsonObject(), createShorcutJson)
 ACCESS_PRIVATE_FUN(AlbumControl, void(const QString &), doUnmountDevice)
+ACCESS_PRIVATE_STATIC_FUN(QThread, QThread *(std::future<void> &&), createThreadImpl)
 
 // ---- Shared stub data ----
 static DBImgInfoList g_allPicInfos;
@@ -1207,6 +1216,216 @@ TEST_F(AlbumControlExtendedTest, SigInvalidFormat_EmittedWhenNoValidFiles)
     EXPECT_EQ(activeSpy.count(), 1);
     EXPECT_EQ(invalidSpy.count(), 1);
     EXPECT_EQ(openSpy.count(), 0);
+}
+
+// =========================================================================
+// importFromMountDevice extended branches
+//
+// B1: empty paths → return before sigImportStart
+// B2: m_mountDeviceImportRunning is true → re-entry returns
+// B3: QThread::create/createThreadImpl returns nullptr → sigImportFailed(paths.size())
+// B4: unreadable source → progress + sigImportFailed(1), no target saved
+// B5: existing database target → sigRepeatUrls, no failed signal
+// B6: getDBInfo returns ItemTypeNull → copy is removed and import fails
+// B7: valid source with index > 0 → insert, refresh custom album, sigImportFinished
+// 用例映射: B1→EmptyPathsDoesNotStartImport, B2→RunningImportIgnoresReentry,
+//           B3→NullThreadEmitsFailure, B4→UnreadableSourceEmitsFailure,
+//           B5→ExistingTargetEmitsRepeatUrls, B6→NullDBInfoEmitsFailure,
+//           B7→ValidSourceWithCustomAlbumFinishes
+// =========================================================================
+
+static QSet<QString> g_mountExistingTargetPaths;
+
+static void setupMountImportStubs(StubExt &stub)
+{
+    stub.set_lamda(ADDR(DBManager, getAllPaths),
+        [](DBManager *, ItemType) -> const QStringList { return {}; });
+}
+
+static bool waitForImportIdle(AlbumControl &control)
+{
+    auto &running = access_private_field::AlbumControlm_mountDeviceImportRunning(control);
+    for (int i = 0; i < 500 && running.load(); ++i)
+        QTest::qWait(10);
+    return !running.load();
+}
+
+static QString mountTargetPath(const QString &suffix = QStringLiteral("jpg"))
+{
+    return QDir::cleanPath(QDir::homePath() + QStringLiteral("/Pictures/Pictures/dummyhash.") + suffix);
+}
+
+TEST_F(AlbumControlExtendedTest, EmptyPathsDoesNotStartImport)
+{
+    // Arrange
+    auto ac = createAC();
+    QSignalSpy startSpy(ac.get(), &AlbumControl::sigImportStart);
+    QSignalSpy failedSpy(ac.get(), &AlbumControl::sigImportFailed);
+
+    // Act
+    ac->importFromMountDevice({}, 0);
+
+    // Assert
+    EXPECT_EQ(startSpy.count(), 0);
+    EXPECT_EQ(failedSpy.count(), 0);
+    EXPECT_FALSE(access_private_field::AlbumControlm_mountDeviceImportRunning(*ac).load());
+}
+
+TEST_F(AlbumControlExtendedTest, RunningImportIgnoresReentry)
+{
+    // Arrange
+    auto ac = createAC();
+    access_private_field::AlbumControlm_mountDeviceImportRunning(*ac).store(true);
+    QSignalSpy startSpy(ac.get(), &AlbumControl::sigImportStart);
+
+    // Act
+    ac->importFromMountDevice({QUrl::fromLocalFile(QStringLiteral("/tmp/reentry.jpg")).toString()}, 0);
+    access_private_field::AlbumControlm_mountDeviceImportRunning(*ac).store(false);
+
+    // Assert
+    EXPECT_EQ(startSpy.count(), 0);
+}
+
+TEST_F(AlbumControlExtendedTest, NullThreadEmitsFailure)
+{
+    // Arrange
+    auto ac = createAC();
+    QSignalSpy startSpy(ac.get(), &AlbumControl::sigImportStart);
+    QSignalSpy failedSpy(ac.get(), &AlbumControl::sigImportFailed);
+    stub.set_lamda(get_private_static_fun::QThread::QThreadcreateThreadImpl(),
+        [](std::future<void> &) -> QThread * { return nullptr; });
+
+    // Act
+    ac->importFromMountDevice({QUrl::fromLocalFile(QStringLiteral("/tmp/null-thread.jpg")).toString()}, 0);
+
+    // Assert
+    EXPECT_EQ(startSpy.count(), 1);
+    ASSERT_EQ(failedSpy.count(), 1);
+    EXPECT_EQ(failedSpy.at(0).at(0).toInt(), 1);
+    EXPECT_FALSE(access_private_field::AlbumControlm_mountDeviceImportRunning(*ac).load());
+    EXPECT_FALSE(access_private_field::AlbumControlm_bneedstop(*ac).load());
+}
+
+TEST_F(AlbumControlExtendedTest, UnreadableSourceEmitsFailure)
+{
+    // Arrange
+    QTemporaryFile source;
+    ASSERT_TRUE(source.open());
+    source.write("unreadable");
+    source.close();
+    ASSERT_TRUE(QFile::setPermissions(source.fileName(), QFile::WriteOwner));
+    auto ac = createAC();
+    setupMountImportStubs(stub);
+    QSignalSpy progressSpy(ac.get(), &AlbumControl::sigImportProgress);
+    QSignalSpy failedSpy(ac.get(), &AlbumControl::sigImportFailed);
+    QSignalSpy finishedSpy(ac.get(), &AlbumControl::sigImportFinished);
+
+    // Act
+    ac->importFromMountDevice({QUrl::fromLocalFile(source.fileName()).toString()}, 0);
+    ASSERT_TRUE(waitForImportIdle(*ac));
+
+    // Assert
+    EXPECT_EQ(progressSpy.count(), 1);
+    EXPECT_EQ(failedSpy.count(), 1);
+    EXPECT_EQ(failedSpy.at(0).at(0).toInt(), 1);
+    EXPECT_EQ(finishedSpy.count(), 0);
+    EXPECT_FALSE(QFile::exists(mountTargetPath()));
+    QFile::setPermissions(source.fileName(), QFile::ReadOwner | QFile::WriteOwner);
+}
+
+TEST_F(AlbumControlExtendedTest, ExistingTargetEmitsRepeatUrls)
+{
+    // Arrange
+    QTemporaryFile source;
+    ASSERT_TRUE(source.open());
+    source.write("repeat");
+    source.close();
+    g_mountExistingTargetPaths.insert(
+        mountTargetPath(QFileInfo(source.fileName()).completeSuffix()));
+    auto ac = createAC();
+    setupMountImportStubs(stub);
+    stub.set_lamda(ADDR(DBManager, getExistingPaths),
+        [](DBManager *, const QStringList &) -> QSet<QString> { return g_mountExistingTargetPaths; });
+    QSignalSpy repeatSpy(ac.get(), &AlbumControl::sigRepeatUrls);
+    QSignalSpy failedSpy(ac.get(), &AlbumControl::sigImportFailed);
+
+    // Act
+    ac->importFromMountDevice({QUrl::fromLocalFile(source.fileName()).toString()}, 0);
+    ASSERT_TRUE(waitForImportIdle(*ac));
+
+    // Assert
+    ASSERT_EQ(repeatSpy.count(), 1);
+    EXPECT_EQ(repeatSpy.at(0).at(0).toStringList(), QStringList{QUrl::fromLocalFile(source.fileName()).toString()});
+    EXPECT_EQ(failedSpy.count(), 0);
+    EXPECT_FALSE(QFile::exists(mountTargetPath()));
+    g_mountExistingTargetPaths.clear();
+}
+
+TEST_F(AlbumControlExtendedTest, NullDBInfoEmitsFailure)
+{
+    // Arrange
+    QTemporaryFile source;
+    ASSERT_TRUE(source.open());
+    source.write("invalid");
+    source.close();
+    auto ac = createAC();
+    setupMountImportStubs(stub);
+    stub.set_lamda(ADDR(AlbumControl, getDBInfo),
+        [](AlbumControl *, const QString &, bool) -> DBImgInfo { return DBImgInfo(); });
+    QSignalSpy failedSpy(ac.get(), &AlbumControl::sigImportFailed);
+    QSignalSpy finishedSpy(ac.get(), &AlbumControl::sigImportFinished);
+
+    // Act
+    ac->importFromMountDevice({QUrl::fromLocalFile(source.fileName()).toString()}, 0);
+    ASSERT_TRUE(waitForImportIdle(*ac));
+
+    // Assert
+    EXPECT_EQ(failedSpy.count(), 1);
+    EXPECT_EQ(finishedSpy.count(), 0);
+    EXPECT_FALSE(QFile::exists(mountTargetPath()));
+}
+
+TEST_F(AlbumControlExtendedTest, ValidSourceWithCustomAlbumFinishes)
+{
+    // Arrange
+    QTemporaryFile source;
+    ASSERT_TRUE(source.open());
+    source.write("valid");
+    source.close();
+    auto ac = createAC();
+    setupMountImportStubs(stub);
+    stub.set_lamda(ADDR(AlbumControl, getDBInfo),
+        [](AlbumControl *, const QString &path, bool) -> DBImgInfo {
+            DBImgInfo info;
+            info.filePath = path;
+            info.itemType = ItemTypePic;
+            return info;
+        });
+    stub.set_lamda(ADDR(DBManager, getInfoByPath),
+        [](DBManager *, const QString &path) -> const DBImgInfo {
+            DBImgInfo info;
+            info.filePath = path;
+            info.itemType = ItemTypePic;
+            return info;
+        });
+    QSignalSpy progressSpy(ac.get(), &AlbumControl::sigImportProgress);
+    QSignalSpy finishedSpy(ac.get(), &AlbumControl::sigImportFinished);
+    QSignalSpy failedSpy(ac.get(), &AlbumControl::sigImportFailed);
+    QSignalSpy refreshSpy(ac.get(), &AlbumControl::sigRefreshCustomAlbum);
+    QSignalSpy allSpy(ac.get(), &AlbumControl::sigRefreshAllCollection);
+
+    // Act
+    ac->importFromMountDevice({QUrl::fromLocalFile(source.fileName()).toString()}, 1);
+    ASSERT_TRUE(waitForImportIdle(*ac));
+
+    // Assert
+    EXPECT_EQ(progressSpy.count(), 1);
+    EXPECT_EQ(finishedSpy.count(), 1);
+    EXPECT_EQ(failedSpy.count(), 0);
+    ASSERT_EQ(refreshSpy.count(), 1);
+    EXPECT_EQ(refreshSpy.at(0).at(0).toInt(), 1);
+    EXPECT_EQ(allSpy.count(), 1);
+    QFile::remove(mountTargetPath(QFileInfo(source.fileName()).completeSuffix()));
 }
 
 // ---- Custom main: create QGuiApplication before any test runs ----
