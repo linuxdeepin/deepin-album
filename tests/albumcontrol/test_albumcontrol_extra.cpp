@@ -1465,7 +1465,7 @@ TEST_F(AlbumControlExtraTest, GetNewAlbumName_FindsGap)
 
 // =========================================================================
 //  albumControl.cpp — saveAsImage paths and size helper branches
-//  用例计数: 23; 最小清单: saveAsImage index 0-6 + standard/copy errors,
+//  用例计数: 18; 最小清单: saveAsImage index 0-6 + standard/copy errors,
 //  sizeString 裁剪, formatSize 进位/单位/精度/forceUnit
 // =========================================================================
 

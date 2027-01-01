@@ -1176,7 +1176,7 @@ TEST_F(UnionImageExtraTest, getOrientation_IcoPngEntryReadsExifOrientation)
 
 // =========================================================================
 //  unionimage.cpp — exports, EXIF positioning and private fallbacks
-//  用例计数: 24; 最小清单: creatNewImage/size2Human/support*/version/none/
+//  用例计数: 19; 最小清单: creatNewImage/size2Human/support*/version/none/
 //  LibUnionImage_NameSpace::adjustImageToRealPosition(1-8)/rotateImageFIle/PrivateDetect/load errors
 // =========================================================================
 
