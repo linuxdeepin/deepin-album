@@ -1,6 +1,13 @@
 // SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+/*
+ * 用例计数: 新增 19; 本文件合计 102。
+ * 最小清单: creatNewImage depth 8/16/other; size2Human; supportStatic/
+ * supportMovie; unionImageVersion; noneQImage/isNoneQImage;
+ * adjustImageToRealPosition orientation 1-8; rotateImageFIle;
+ * PrivateDetectImageFormat; loadStaticImageFromFile fallback/error/unmount。
+ */
 
 #include <gtest/gtest.h>
 #include <QGuiApplication>
@@ -34,6 +41,9 @@
 #include "unionimage/unionimage_global.h"
 #include "unionimage/baseutils.h"
 #include "unionimage/imageutils.h"
+#include "utils/devicehelper.h"
+
+#include "stubext.h"
 
 // =========================================================================
 //  Test fixture
@@ -1162,4 +1172,226 @@ TEST_F(UnionImageExtraTest, getOrientation_IcoPngEntryReadsExifOrientation)
 
     const QString path = createRawFile("oriented.ico", ico);
     EXPECT_EQ(LibUnionImage_NameSpace::getOrientation(path), 6);
+}
+
+// =========================================================================
+//  unionimage.cpp — exports, EXIF positioning and private fallbacks
+//  用例计数: 19; 最小清单: creatNewImage/size2Human/support*/version/none/
+//  LibUnionImage_NameSpace::adjustImageToRealPosition(1-8)/rotateImageFIle/PrivateDetect/load errors
+// =========================================================================
+
+namespace LibUnionImage_NameSpace {
+QString PrivateDetectImageFormat(const QString &filepath);
+QString size2Human(const qlonglong bytes);
+QImage noneQImage();
+QImage adjustImageToRealPosition(const QImage &image, int orientation);
+}
+
+namespace LibUnionImage_NameSpace {
+QString size2Human(const qlonglong bytes);
+QImage noneQImage();
+}
+
+static QImage makePositionImage()
+{
+    QImage image(2, 2, QImage::Format_RGB32);
+    image.fill(Qt::red);
+    image.setPixel(1, 0, QColor(Qt::green).rgb());
+    image.setPixel(0, 1, QColor(Qt::blue).rgb());
+    image.setPixel(1, 1, QColor(Qt::yellow).rgb());
+    return image;
+}
+
+static QImage makeMarkerImage()
+{
+    QImage image(2, 1, QImage::Format_RGB32);
+    image.fill(Qt::red);
+    image.setPixel(1, 0, QColor(Qt::blue).rgb());
+    return image;
+}
+
+TEST_F(UnionImageExtraTest, CreatNewImage_Depth8_CreatesRgb888)
+{
+    QImage result;
+    EXPECT_TRUE(LibUnionImage_NameSpace::creatNewImage(result, 3, 4, 8,
+        LibUnionImage_NameSpace::UNKNOWNTYPE));
+    ASSERT_FALSE(result.isNull());
+    EXPECT_EQ(result.width(), 3);
+    EXPECT_EQ(result.height(), 4);
+    EXPECT_EQ(result.format(), QImage::Format_RGB888);
+}
+
+TEST_F(UnionImageExtraTest, CreatNewImage_Depth16_CreatesRgb16)
+{
+    QImage result;
+    EXPECT_TRUE(LibUnionImage_NameSpace::creatNewImage(result, 3, 4, 16,
+        LibUnionImage_NameSpace::UNKNOWNTYPE));
+    ASSERT_FALSE(result.isNull());
+    EXPECT_EQ(result.format(), QImage::Format_RGB16);
+}
+
+TEST_F(UnionImageExtraTest, CreatNewImage_OtherDepth_CreatesRgb32)
+{
+    QImage result;
+    EXPECT_TRUE(LibUnionImage_NameSpace::creatNewImage(result, 3, 4, 0,
+        LibUnionImage_NameSpace::UNKNOWNTYPE));
+    ASSERT_FALSE(result.isNull());
+    EXPECT_EQ(result.format(), QImage::Format_RGB32);
+}
+
+TEST_F(UnionImageExtraTest, Size2Human_ByteAndDecimalUnits)
+{
+    EXPECT_EQ(LibUnionImage_NameSpace::size2Human(0), QStringLiteral("0 B"));
+    EXPECT_EQ(LibUnionImage_NameSpace::size2Human(1), QStringLiteral("1 B"));
+    EXPECT_EQ(LibUnionImage_NameSpace::size2Human(1023), QStringLiteral("1023 B"));
+    EXPECT_EQ(LibUnionImage_NameSpace::size2Human(1024), QStringLiteral("1 KB"));
+    EXPECT_EQ(LibUnionImage_NameSpace::size2Human(1024 * 1024), QStringLiteral("1 MB"));
+    EXPECT_EQ(LibUnionImage_NameSpace::size2Human(2LL * 1024 * 1024 * 1024), QStringLiteral("2 GB"));
+    EXPECT_EQ(LibUnionImage_NameSpace::size2Human(1LL * 1024 * 1024 * 1024 * 1024), QStringLiteral("1024 GB"));
+}
+
+TEST_F(UnionImageExtraTest, SupportFormats_ReturnExpectedTypesAndEntries)
+{
+    const QStringList staticFormats = LibUnionImage_NameSpace::supportStaticFormat();
+    const QStringList movieFormats = LibUnionImage_NameSpace::supportMovieFormat();
+    EXPECT_FALSE(staticFormats.isEmpty());
+    EXPECT_TRUE(staticFormats.contains(QStringLiteral("PNG"), Qt::CaseInsensitive)
+                || staticFormats.contains(QStringLiteral("JPG"), Qt::CaseInsensitive));
+    EXPECT_FALSE(movieFormats.contains(QStringLiteral("")));
+}
+
+TEST_F(UnionImageExtraTest, VersionAndNoneImage_AreStable)
+{
+    EXPECT_FALSE(LibUnionImage_NameSpace::unionImageVersion().isEmpty());
+    EXPECT_EQ(LibUnionImage_NameSpace::unionImageVersion(),
+              LibUnionImage_NameSpace::unionImageVersion());
+
+    const QImage empty = LibUnionImage_NameSpace::noneQImage();
+    EXPECT_TRUE(empty.isNull());
+    EXPECT_TRUE(LibUnionImage_NameSpace::isNoneQImage(empty));
+    EXPECT_TRUE(LibUnionImage_NameSpace::isNoneQImage(LibUnionImage_NameSpace::noneQImage()));
+    EXPECT_FALSE(LibUnionImage_NameSpace::isNoneQImage(QImage(1, 1, QImage::Format_RGB32)));
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation1AndDefault_NoChange)
+{
+    const QImage source = makePositionImage();
+    EXPECT_EQ(LibUnionImage_NameSpace::adjustImageToRealPosition(source, 1), source);
+    EXPECT_EQ(LibUnionImage_NameSpace::adjustImageToRealPosition(source, 99), source);
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation2_HorizontalMirror)
+{
+    const QImage source = makePositionImage();
+    const QImage result = LibUnionImage_NameSpace::adjustImageToRealPosition(source, 2);
+    EXPECT_EQ(result, source.mirrored(true, false));
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation3_Rotate180)
+{
+    const QImage source = makePositionImage();
+    const QImage result = LibUnionImage_NameSpace::adjustImageToRealPosition(source, 3);
+    EXPECT_EQ(result, source.mirrored(true, true));
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation4_VerticalMirror)
+{
+    const QImage source = makePositionImage();
+    const QImage result = LibUnionImage_NameSpace::adjustImageToRealPosition(source, 4);
+    EXPECT_EQ(result, source.mirrored(false, true));
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation5_RotateAndHorizontalMirror)
+{
+    const QImage source = makePositionImage();
+    QImage rotated = source;
+    ASSERT_TRUE(LibUnionImage_NameSpace::rotateImage(90, rotated));
+    const QImage result = LibUnionImage_NameSpace::adjustImageToRealPosition(source, 5);
+    EXPECT_EQ(result, rotated.mirrored(true, false));
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation6_Rotate90)
+{
+    const QImage source = makePositionImage();
+    QImage rotated = source;
+    ASSERT_TRUE(LibUnionImage_NameSpace::rotateImage(90, rotated));
+    EXPECT_EQ(LibUnionImage_NameSpace::adjustImageToRealPosition(source, 6), rotated);
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation7_RotateAndVerticalMirror)
+{
+    const QImage source = makePositionImage();
+    QImage rotated = source;
+    ASSERT_TRUE(LibUnionImage_NameSpace::rotateImage(90, rotated));
+    const QImage result = LibUnionImage_NameSpace::adjustImageToRealPosition(source, 7);
+    EXPECT_EQ(result, rotated.mirrored(false, true));
+}
+
+TEST_F(UnionImageExtraTest, AdjustImageToRealPosition_Orientation8_Rotate270)
+{
+    const QImage source = makePositionImage();
+    QImage rotated = source;
+    ASSERT_TRUE(LibUnionImage_NameSpace::rotateImage(-90, rotated));
+    EXPECT_EQ(LibUnionImage_NameSpace::adjustImageToRealPosition(source, 8), rotated);
+}
+
+TEST_F(UnionImageExtraTest, RotateImageFile_NonSvgAngles_UpdatesFile)
+{
+    const QString path = createPngImage(QStringLiteral("rotate_angles.png"), 8, 4);
+    QString error;
+    EXPECT_TRUE(LibUnionImage_NameSpace::rotateImageFIle(90, path, error));
+    EXPECT_TRUE(QFile::exists(path));
+    EXPECT_TRUE(LibUnionImage_NameSpace::rotateImageFIle(-90, path, error));
+    EXPECT_TRUE(LibUnionImage_NameSpace::rotateImageFIle(270, path, error));
+}
+
+TEST_F(UnionImageExtraTest, PrivateDetectImageFormat_MagicBytes_AreRecognized)
+{
+    const QString bmp = createRawFile(QStringLiteral("magic.dat"),
+        QByteArrayLiteral("BM") + QByteArray(24, '\0'));
+    const QString png = createRawFile(QStringLiteral("magic2.dat"),
+        QByteArrayLiteral("\x89PNG\r\n\x1a\n") + QByteArray(24, '\0'));
+    const QString gif = createRawFile(QStringLiteral("magic3.dat"),
+        QByteArrayLiteral("GIF89a") + QByteArray(24, '\0'));
+    EXPECT_EQ(LibUnionImage_NameSpace::PrivateDetectImageFormat(bmp), QStringLiteral("bmp"));
+    EXPECT_EQ(LibUnionImage_NameSpace::PrivateDetectImageFormat(png), QStringLiteral("png"));
+    EXPECT_EQ(LibUnionImage_NameSpace::PrivateDetectImageFormat(gif), QStringLiteral("gif"));
+    EXPECT_TRUE(LibUnionImage_NameSpace::PrivateDetectImageFormat(QString()).isEmpty());
+}
+
+TEST_F(UnionImageExtraTest, LoadStaticImageFromFile_FormatBarFallback_UsesPrivateDetection)
+{
+    const QString path = createPngImage(QStringLiteral("fallback.png"), 2, 1);
+    QImage result;
+    QString error;
+    EXPECT_TRUE(LibUnionImage_NameSpace::loadStaticImageFromFile(path, result, error,
+        QStringLiteral("bogus")));
+    EXPECT_FALSE(result.isNull());
+    EXPECT_EQ(result.size(), QSize(2, 1));
+}
+
+TEST_F(UnionImageExtraTest, LoadStaticImageFromFile_EmptyFile_ReportsErrorFile)
+{
+    const QString path = createRawFile(QStringLiteral("empty.dat"), QByteArray());
+    QImage result(1, 1, QImage::Format_RGB32);
+    QString error;
+    EXPECT_FALSE(LibUnionImage_NameSpace::loadStaticImageFromFile(path, result, error));
+    EXPECT_TRUE(result.isNull());
+    EXPECT_EQ(error, QStringLiteral("error file!"));
+}
+
+TEST_F(UnionImageExtraTest, LoadStaticImageFromFile_UnmountingDevice_ReportsUnmounting)
+{
+    const QString path = createRawFile(QStringLiteral("unmount.dat"),
+        QByteArrayLiteral("BM") + QByteArray(24, '\0'));
+    stub_ext::StubExt stub;
+    stub.set_lamda(ADDR(DeviceHelper, tryBeginRead),
+        [](const QString &) -> bool { return false; });
+    stub.set_lamda(ADDR(DeviceHelper, endRead),
+        [](const QString &) {});
+    QImage result(1, 1, QImage::Format_RGB32);
+    QString error;
+    EXPECT_FALSE(LibUnionImage_NameSpace::loadStaticImageFromFile(path, result, error));
+    EXPECT_TRUE(result.isNull());
+    EXPECT_EQ(error, QStringLiteral("device unmounting!"));
 }

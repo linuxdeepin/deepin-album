@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /*
+ * 用例计数: 新增 8; 本文件合计 93。
+ * 最小清单: compareByFileInfo same-path/order; UrlInfo existing, missing,
+ * line-column suffix, empty, remote, invalid fallback。
+ */
+/*
  * Supplementary unit tests for FileControl — covers methods not exercised
  * by test_filecontrol.cpp: path/info, file operations, judgment overloads,
  * config & state, shortcut panel, and signals.
@@ -89,6 +94,15 @@
 #include "stubext.h"
 
 using namespace stub_ext;
+
+static QString createFile(const QString &path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) return QString();
+    file.write(QStringLiteral("data").toUtf8());
+    file.close();
+    return path;
+}
 
 DCORE_USE_NAMESPACE
 
@@ -1442,4 +1456,103 @@ TEST_F(FileControlExtraTest, Signal_ImageFileChanged_ForwardedFromWatcher)
         }
     }
     EXPECT_TRUE(found);
+}
+
+// =========================================================================
+//  filecontrol.cpp — comparator and command line URL helper
+//  用例计数: 8; 最小清单: compareByFileInfo equal/order, UrlInfo existing/
+//  missing/line-column/empty/remote fallback
+// =========================================================================
+
+extern bool compareByFileInfo(const QFileInfo &str1, const QFileInfo &str2);
+extern QUrl UrlInfo(QString path);
+
+TEST_F(FileControlExtraTest, CompareByFileInfo_SamePath_ReturnsFalse)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString path = tempDir.filePath(QStringLiteral("same.txt"));
+    QFile file(path);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+    file.write("data");
+    file.close();
+    const QFileInfo info(path);
+    EXPECT_FALSE(compareByFileInfo(info, info));
+}
+
+TEST_F(FileControlExtraTest, CompareByFileInfo_OrdersByBaseNameEvenWhenTimesDiffer)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString latePath = createFile(tempDir.filePath(QStringLiteral("b.txt")));
+    const QString earlyPath = createFile(tempDir.filePath(QStringLiteral("a.txt")));
+    const QDateTime stamp(QDate(2026, 1, 1), QTime(12, 0));
+    QFile lateFile(latePath);
+    ASSERT_TRUE(lateFile.open(QIODevice::ReadWrite));
+    ASSERT_TRUE(lateFile.setFileTime(stamp, QFileDevice::FileModificationTime));
+    QFile earlyFile(earlyPath);
+    ASSERT_TRUE(earlyFile.open(QIODevice::ReadWrite));
+    ASSERT_TRUE(earlyFile.setFileTime(stamp.addSecs(60), QFileDevice::FileModificationTime));
+    const QFileInfo early(earlyPath);
+    const QFileInfo late(latePath);
+    EXPECT_TRUE(compareByFileInfo(early, late));
+    EXPECT_FALSE(compareByFileInfo(late, early));
+}
+
+TEST_F(FileControlExtraTest, UrlInfo_ExistingLocalPath_ReturnsLocalFile)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString path = tempDir.filePath(QStringLiteral("exists.txt"));
+    QFile file(path);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+    file.write("data");
+    file.close();
+
+    const QUrl result = UrlInfo(path);
+    EXPECT_TRUE(result.isValid());
+    EXPECT_TRUE(result.isLocalFile());
+    EXPECT_EQ(result.toLocalFile(), path);
+}
+
+TEST_F(FileControlExtraTest, UrlInfo_MissingLocalPath_ReturnsValidLocalFallback)
+{
+    const QString path = QDir::current().absoluteFilePath(QStringLiteral("ut_missing.txt"));
+    const QUrl result = UrlInfo(path);
+    EXPECT_TRUE(result.isValid());
+    EXPECT_TRUE(result.isLocalFile());
+    EXPECT_EQ(result.toLocalFile(), path);
+}
+
+TEST_F(FileControlExtraTest, UrlInfo_LineColumnSuffix_RemovesSuffix)
+{
+    const QString path = QDir::current().absoluteFilePath(QStringLiteral("ut_missing.txt"));
+    const QUrl result = UrlInfo(QStringLiteral("file://") + path + QStringLiteral(":12:34"));
+    EXPECT_TRUE(result.isValid());
+    EXPECT_FALSE(result.toString().endsWith(QStringLiteral(":12:34")));
+    EXPECT_FALSE(result.toLocalFile().endsWith(QStringLiteral(":12:34")));
+}
+
+TEST_F(FileControlExtraTest, UrlInfo_EmptyPath_FallsBackToCurrentDirectory)
+{
+    const QUrl result = UrlInfo(QString());
+    EXPECT_TRUE(result.isValid());
+    EXPECT_TRUE(result.isLocalFile());
+    EXPECT_EQ(QDir::cleanPath(result.toLocalFile()), QDir::currentPath());
+}
+
+TEST_F(FileControlExtraTest, UrlInfo_RemoteInput_DoesNotTruncate)
+{
+    const QUrl result = UrlInfo(QStringLiteral("http://example.com/ut.jpg"));
+    EXPECT_TRUE(result.isValid());
+    EXPECT_FALSE(result.toString().isEmpty());
+}
+
+TEST_F(FileControlExtraTest, UrlInfo_InvalidInput_FallsBackToLocalFile)
+{
+    const QString path = QDir::current().absoluteFilePath(QStringLiteral("ut fallback.txt"));
+    const QUrl result = UrlInfo(path);
+    EXPECT_TRUE(result.isValid());
+    EXPECT_TRUE(result.isLocalFile());
+    EXPECT_EQ(result.toLocalFile(), path);
 }
