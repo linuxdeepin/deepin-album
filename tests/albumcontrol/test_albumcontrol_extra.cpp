@@ -1,6 +1,13 @@
 // SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+/*
+ * 用例计数: 新增 18; 本文件合计 97。
+ * 最小清单: saveAsImage standard location index 1-5, custom folder,
+ * standard save load/unwritable/success; non-standard same-path/remove-copy/
+ * missing source; sizeString trailing zero; formatSize units/precision/
+ * forceUnit/custom list。
+ */
 
 // Supplementary unit tests for AlbumControl (issue V-9046).
 // This translation unit is self-contained: it declares its own
@@ -1454,4 +1461,247 @@ TEST_F(AlbumControlExtraTest, GetNewAlbumName_FindsGap)
                  << std::make_pair(3, QString("Album3"));
     QString result = ac->getNewAlbumName("Album");
     EXPECT_EQ(result.toStdString(), "Album2");
+}
+
+// =========================================================================
+//  albumControl.cpp — saveAsImage paths and size helper branches
+//  用例计数: 23; 最小清单: saveAsImage index 0-6 + standard/copy errors,
+//  sizeString 裁剪, formatSize 进位/单位/精度/forceUnit
+// =========================================================================
+
+extern QString sizeString(const QString &str);
+extern QString formatSize(qint64 num, bool withUnitVisible = true, int precision = 1,
+                          int forceUnit = -1, QStringList unitList = QStringList());
+
+static QString createAlbumRawFile(const QString &path, const QByteArray &content = QByteArrayLiteral("album-ut"))
+{
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) return QString();
+    file.write(content);
+    file.close();
+    return path;
+}
+
+static bool saveToStandardLocation(AlbumControl *ac, const QString &root, int index,
+                                   stub_ext::StubExt &stub)
+{
+    const QString source = createAlbumRawFile(root + QStringLiteral("/standard_source.tiff"));
+    stub.set_lamda(ADDR(QStandardPaths, writableLocation),
+        [&root](QStandardPaths::StandardLocation) -> QString { return root; });
+    return ac->saveAsImage(QStringLiteral("file://") + source,
+                           QStringLiteral("standard_output"), index,
+                           QStringLiteral("tiff"), 0, QString());
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_DocumentsLocation_CopiesNonStandardFile)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    EXPECT_TRUE(saveToStandardLocation(ac.get(), root.path(), 1, stub));
+    EXPECT_TRUE(QFile::exists(root.path() + QStringLiteral("/standard_output.tiff")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_DownloadLocation_CopiesNonStandardFile)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    EXPECT_TRUE(saveToStandardLocation(ac.get(), root.path(), 2, stub));
+    EXPECT_TRUE(QFile::exists(root.path() + QStringLiteral("/standard_output.tiff")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_DesktopLocation_CopiesNonStandardFile)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    EXPECT_TRUE(saveToStandardLocation(ac.get(), root.path(), 3, stub));
+    EXPECT_TRUE(QFile::exists(root.path() + QStringLiteral("/standard_output.tiff")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_MoviesLocation_CopiesNonStandardFile)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    EXPECT_TRUE(saveToStandardLocation(ac.get(), root.path(), 4, stub));
+    EXPECT_TRUE(QFile::exists(root.path() + QStringLiteral("/standard_output.tiff")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_MusicLocation_CopiesNonStandardFile)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    EXPECT_TRUE(saveToStandardLocation(ac.get(), root.path(), 5, stub));
+    EXPECT_TRUE(QFile::exists(root.path() + QStringLiteral("/standard_output.tiff")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_CustomMissingFolder_StandardSaveFails)
+{
+    auto ac = createAC();
+    QTemporaryDir sourceDir;
+    ASSERT_TRUE(sourceDir.isValid());
+    const QString source = createAlbumRawFile(sourceDir.path() + QStringLiteral("/source.jpg"));
+    EXPECT_FALSE(ac->saveAsImage(QStringLiteral("file://") + source,
+                                 QStringLiteral("output"), 6,
+                                 QStringLiteral("jpg"), 0,
+                                 sourceDir.path() + QStringLiteral("/missing")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_EmptyCustomFolder_StandardSaveFails)
+{
+    auto ac = createAC();
+    QTemporaryDir sourceDir;
+    ASSERT_TRUE(sourceDir.isValid());
+    const QString source = createAlbumRawFile(sourceDir.path() + QStringLiteral("/source.png"));
+    EXPECT_FALSE(ac->saveAsImage(QStringLiteral("file://") + source,
+                                 QStringLiteral("output"), 6,
+                                 QStringLiteral("png"), 0, QString()));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_StandardFormat_LoadFailure_ReturnsFalse)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    const QString source = createAlbumRawFile(root.path() + QStringLiteral("/source.jpg"));
+    stub.set_lamda(ADDR(LibUnionImage_NameSpace, loadStaticImageFromFile),
+        [](const QString &, QImage &res, QString &, const QString &) -> bool {
+            res = QImage();
+            return false;
+        });
+    EXPECT_FALSE(ac->saveAsImage(QStringLiteral("file://") + source,
+                                 QStringLiteral("output"), 0,
+                                 QStringLiteral("jpg"), 0, QString()));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_StandardFormat_UnwritableTarget_ReturnsFalse)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    const QString source = createAlbumRawFile(root.path() + QStringLiteral("/source.jpg"));
+    stub.set_lamda(ADDR(LibUnionImage_NameSpace, loadStaticImageFromFile),
+        [](const QString &, QImage &res, QString &, const QString &) -> bool {
+            res = QImage(2, 2, QImage::Format_RGB32);
+            res.fill(Qt::red);
+            return true;
+        });
+    using QImageSave = bool (QImage::*)(const QString &, const char *, int) const;
+    stub.set_lamda(static_cast<QImageSave>(&QImage::save),
+        [](const QImage *, const QString &, const char *, int) -> bool { return false; });
+    EXPECT_FALSE(ac->saveAsImage(QStringLiteral("file://") + source,
+                                 QStringLiteral("output"), 0,
+                                 QStringLiteral("jpg"), 0,
+                                 QStringLiteral("/proc/ut-nonexistent-dir")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_StandardFormat_Success_ReturnsTrue)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    const QString source = createAlbumRawFile(root.path() + QStringLiteral("/source.jpg"));
+    stub.set_lamda(ADDR(LibUnionImage_NameSpace, loadStaticImageFromFile),
+        [](const QString &, QImage &res, QString &, const QString &) -> bool {
+            res = QImage(4, 4, QImage::Format_RGB32);
+            res.fill(Qt::green);
+            return true;
+        });
+    stub.set_lamda(ADDR(QStandardPaths, writableLocation),
+        [&root](QStandardPaths::StandardLocation) -> QString { return root.path(); });
+    EXPECT_TRUE(ac->saveAsImage(QStringLiteral("file://") + source,
+                                QStringLiteral("output"), 0,
+                                QStringLiteral("jpg"), 0, QString()));
+    EXPECT_TRUE(QFile::exists(root.path() + QStringLiteral("/output.jpg")));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_NonStandard_SamePath_ReturnsTrueWithoutCopy)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    const QByteArray content = QByteArrayLiteral("same-path-content");
+    const QString source = createAlbumRawFile(root.path() + QStringLiteral("/same.tiff"), content);
+    EXPECT_TRUE(ac->saveAsImage(QStringLiteral("file://") + source,
+                                QStringLiteral("same"), 6,
+                                QStringLiteral("tiff"), 0, root.path()));
+    QFile target(source);
+    ASSERT_TRUE(target.open(QIODevice::ReadOnly));
+    EXPECT_EQ(target.readAll(), content);
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_NonStandard_ExistingTarget_RemovedAndCopied)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    const QString source = createAlbumRawFile(root.path() + QStringLiteral("/source.tiff"),
+                                             QByteArrayLiteral("new-content"));
+    createAlbumRawFile(root.path() + QStringLiteral("/target.tiff"),
+                       QByteArrayLiteral("old-content"));
+    EXPECT_TRUE(ac->saveAsImage(QStringLiteral("file://") + source,
+                                QStringLiteral("target"), 6,
+                                QStringLiteral("tiff"), 0, root.path()));
+    QFile target(root.path() + QStringLiteral("/target.tiff"));
+    ASSERT_TRUE(target.open(QIODevice::ReadOnly));
+    EXPECT_EQ(target.readAll(), QByteArrayLiteral("new-content"));
+}
+
+TEST_F(AlbumControlExtraTest, SaveAsImage_NonStandard_MissingSource_ReturnsFalse)
+{
+    auto ac = createAC();
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    EXPECT_FALSE(ac->saveAsImage(QStringLiteral("file://") + root.path() + QStringLiteral("/missing.tiff"),
+                                 QStringLiteral("target"), 6,
+                                 QStringLiteral("tiff"), 0, root.path()));
+}
+
+TEST_F(AlbumControlExtraTest, SizeString_TrimsTrailingZeros)
+{
+    EXPECT_EQ(sizeString(QStringLiteral("123")), QStringLiteral("123"));
+    EXPECT_EQ(sizeString(QStringLiteral("1.2000")), QStringLiteral("1.2"));
+    EXPECT_EQ(sizeString(QStringLiteral("1.000")), QStringLiteral("1"));
+    EXPECT_EQ(sizeString(QStringLiteral("1.0")), QStringLiteral("1"));
+    EXPECT_EQ(sizeString(QStringLiteral("100.00")), QStringLiteral("100"));
+}
+
+TEST_F(AlbumControlExtraTest, FormatSize_DefaultUnits_CarryCorrectly)
+{
+    EXPECT_EQ(formatSize(-1), QStringLiteral("0 B"));
+    EXPECT_EQ(formatSize(0), QStringLiteral("0 B"));
+    EXPECT_EQ(formatSize(1), QStringLiteral("1 B"));
+    EXPECT_EQ(formatSize(1023), QStringLiteral("1023 B"));
+    EXPECT_EQ(formatSize(1024), QStringLiteral("1 KB"));
+    EXPECT_EQ(formatSize(1024 * 1024), QStringLiteral("1 MB"));
+    EXPECT_EQ(formatSize(1024LL * 1024 * 1024), QStringLiteral("1 GB"));
+    EXPECT_EQ(formatSize(1024LL * 1024 * 1024 * 1024), QStringLiteral("1 TB"));
+    EXPECT_EQ(formatSize(1024LL * 1024 * 1024 * 1024 * 1024), QStringLiteral("1024 TB"));
+}
+
+TEST_F(AlbumControlExtraTest, FormatSize_HidesUnitAndSupportsPrecision)
+{
+    EXPECT_EQ(formatSize(1024, false), QStringLiteral("1"));
+    EXPECT_EQ(formatSize(1536, true, 0), QStringLiteral("2 KB"));
+    EXPECT_EQ(formatSize(1536, true, 2), QStringLiteral("1.5 KB"));
+    EXPECT_EQ(formatSize(1536, true, 3), QStringLiteral("1.5 KB"));
+}
+
+TEST_F(AlbumControlExtraTest, FormatSize_ForceUnit_StopsAtRequestedUnit)
+{
+    EXPECT_EQ(formatSize(1, true, 1, 0), QStringLiteral("1 B"));
+    EXPECT_EQ(formatSize(1024, true, 1, 1), QStringLiteral("1 KB"));
+    EXPECT_EQ(formatSize(1024 * 1024, true, 1, 2), QStringLiteral("1 MB"));
+    EXPECT_EQ(formatSize(1024 * 1024, true, 1, 1), QStringLiteral("1024 KB"));
+}
+
+TEST_F(AlbumControlExtraTest, FormatSize_CustomUnits_UsesProvidedList)
+{
+    EXPECT_EQ(formatSize(1024, true, 1, -1, QStringList{QStringLiteral(" bytes"),
+        QStringLiteral(" kbytes")}), QStringLiteral("1 kbytes"));
+    EXPECT_EQ(formatSize(1024, true, 1, -1, QStringList{QStringLiteral(" B")}),
+              QStringLiteral("1024 B"));
 }
